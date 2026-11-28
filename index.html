@@ -1788,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v216";
+const GAMEVER="v217";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1879,7 +1879,7 @@ function render(){
   on("bop",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.op=null;render()});
   on("bbrk",()=>{S.phase="play";S.mode="explore";S.bk=null;render()});
   on("btimmy",()=>{S.phase="play";S.mode="explore";S.wm=null;render()});
-  on("bagain",()=>{nuova();S.phase="brief";render()});
+  on("bagain",()=>{try{location.reload()}catch(_){nuova();render()}});
   on("bpost",()=>{theme(false);S.phase="post";S.pi=0;S.pf=0;S.pz=0;S.pdark=0;S.pT=0;S.pLine=0;S.gz=0;render()});
   const crr=document.querySelector(".credits .cr");if(crr){const toPost=()=>{if(S.phase==="end"){theme(false);S.phase="post";S.pi=0;S.pf=0;S.pz=0;S.pdark=0;S.pT=0;S.pLine=0;S.gz=0;sfx("blip");render()}};crr.addEventListener("animationend",toPost,{once:true});const cw=crr.parentElement,lp=crr.lastElementChild;const chk=()=>{if(S.phase!=="end"||!lp||!lp.isConnected)return;if(lp.getBoundingClientRect().bottom<cw.getBoundingClientRect().top+1){setTimeout(toPost,350);return}requestAnimationFrame(chk)};requestAnimationFrame(chk)}
   const rd=$("brdone");if(rd)rd.onclick=e=>{e.stopPropagation();endRadio()};
