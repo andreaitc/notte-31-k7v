@@ -358,7 +358,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .vbub::after{content:"";position:absolute;left:50%;bottom:-.95em;width:1em;height:1em;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
 .shout{position:absolute;left:3%;top:22%;z-index:21;pointer-events:none;background:#ffd23c;color:#c0283a;padding:1.1em 1.6em;clip-path:polygon(0 18%,12% 22%,8% 0,30% 16%,42% 2%,52% 18%,70% 0,74% 20%,96% 8%,88% 34%,100% 48%,86% 60%,98% 84%,74% 76%,70% 100%,52% 80%,38% 98%,30% 78%,8% 92%,14% 70%,0 58%,10% 42%);animation:shk .12s steps(2) infinite}
 .vtail{position:absolute;right:.5%;top:18%;width:17%;height:11%;z-index:20;pointer-events:none;background:#ffd23c;clip-path:polygon(0 0,100% 50%,0 100%);animation:shk .12s steps(2) infinite}
-.prcap{position:absolute;left:var(--cx);width:var(--cw);bottom:calc(100% - var(--cy) - var(--ch));z-index:25;pointer-events:none;background:rgba(0,0,0,.78);color:#f4f0e0;text-align:center;padding:.5em 1em;font-size:.8em;line-height:1.4}.prcap b{font-family:var(--pix);font-weight:400;color:#ffd23c;font-size:.75em}
+.prcap{position:absolute;left:50%;transform:translateX(-50%);width:min(90%,calc(var(--cw)*.9));top:calc(var(--cy) + var(--ch)*.03);z-index:25;pointer-events:none;background:#ffd23c;color:#1a1a1a;border:3px solid #1a1a1a;box-shadow:0 .3em 0 rgba(0,0,0,.5);text-align:center;padding:.6em 1em;font-size:1.05em;line-height:1.4;font-weight:600}.prcap b{display:block;font-family:var(--pix);font-weight:400;color:#c0283a;font-size:.8em;margin-bottom:.2em}
 .shout span{font-family:var(--pix);font-size:1.1em;white-space:nowrap}
 @keyframes shk{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(2px,-1px) rotate(-1deg)}}
 .gear{position:absolute;left:.4em;top:.4em;z-index:70;width:2em;height:2em;font-size:1.1em;line-height:1;color:var(--bianco);background:rgba(11,15,42,.85);border:2px solid var(--linea);display:grid;place-items:center}
@@ -1788,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v208";
+const GAMEVER="v209";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2152,7 +2152,7 @@ function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT
   if(fight&&l[3]&&!S.zT)for(let k=0;k<3;k++){const a=F*.3+k*2.1;r(150+Math.cos(a)*90,40+Math.sin(a*1.3)*10,4,1,"#ffd23c")}
   g.restore()}
 /* EASTER EGG: il presepe dell'Argine (tre tocchi sulla bandiera della Palestina nell'ufficio di Jessica) */
-const PRES_R={aurora:"il Bambin Gesù",maria:"",giuseppe:"",bonazzi:"Erode, affacciato al suo castello",paolucci:"lo Stupito",valentino:"spazza la grotta prima che arrivino i Magi",
+const PRES_R={aurora:"il Bambin Gesù",maria:"",giuseppe:"",bonazzi:"Erode, affacciato al suo castello",valentino:"spazza la grotta prima che arrivino i Magi",
  micaela:"l'angelo dell'annuncio",gloria:"regge lo striscione. Chi altri?",monia:"l'angelo che canta",stella:"angelo sui tessuti aerei",clio:"angelo sui tessuti aerei",gio:"dirige il coro degli angeli",
  vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",jessica:"Re Magio: porta l'incenso, in perfetto orario",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
  igor:"pastore al fuoco (e alla sigaretta)",cavrini:"pastore al fuoco (e alla sigaretta)",william:"pastore ex fumatore: sta lontano dal fuoco",carlo:"il pastore dormiente: è in pensione",
@@ -2237,7 +2237,6 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
   prFig(H,"martina",134,201,.56,null,null,()=>{disc(19,-14,3.4,"#e8d8a0");r(16,-14,6,.6,"#7a5a2a")});
   prFig(H,"gio",146,196,.5,{armOut:8});
   /* davanti alla grotta */
-  prFig(H,"paolucci",168,201,.58,{up:1});
   prFig(H,"valentino",188,203,.58,null,null,()=>{r(19,-16,1.4,16,"#c8a070");box(16,-2,10,3,"#e8e8e8")});
   prFig(H,"patty",208,201+Math.abs(Math.sin(t*4))*-3,.56,(F>>2)%2?{up:1}:{armOut:7});
   prFig(H,"irene",226,201,.56,null,null,()=>{poly([[19,-16],[26,-19],[26,-11],[19,-13]],"#e8e8e8")});
@@ -2253,7 +2252,7 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
 }
 function presClick(e){const[x,y]=toLogic(e),H=(S.prs0&&S.prs0.H)||[];let hit=null;for(let i=H.length-1;i>=0;i--){const b=H[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){hit=b.id;break}}
   if(hit){S.prs0.sel=hit;sfx("blip");render()}}
-function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presName(id))}</b>${PRES_R[id]?" · "+esc(PRES_R[id]):""}`:`<b>IL PRESEPE DELL'ARGINE</b> · tocca i personaggi`;
+function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presName(id))}</b>${PRES_R[id]?esc(PRES_R[id]):"&nbsp;"}`:`<b>IL PRESEPE DELL'ARGINE</b>Tocca i personaggi`;
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
@@ -3226,7 +3225,10 @@ function look(i){
   else if(stepObjIndex(k)===i){spend(COST.guarda);sfx("clue");
     if(s.note){S.note=Object.assign({},s.note);S.step++;S.sub=false;setTimeout(newGoal,200)}
     else{const it=ITEMS[s.item];S.found.push(s.item);S.note={t1:it.t1,txt:it.txt+(it.after?" "+it.after:""),letter:it.letter,th:it.th,clue:s.item,back:s.objRoom==="scaffe"?"sfront":null};S.step++;S.sub=false;setTimeout(newGoal,200)}}
-  else if(o.pal){const now=performance.now();if(!S.palT||now-S.palT>2500)S.palc=0;S.palT=now;S.palc=(S.palc||0)+1;if(S.palc>=3){S.palc=0;startPresepe();return}sfx("blip");render();return}
+  else if(o.pal){S.palc=(S.palc||0)+1;sfx("blip");
+    S.note=[{t1:"LA BANDIERA",txt:"Una piccola bandiera della Palestina, attaccata in mezzo al collage di Jessica. Bianca, nera, verde e rossa.",th:"Palestina... tan lejos y tan cerca."},
+      {t1:"LA BANDIERA",txt:"Sotto la bandiera c'è un biglietto scritto a mano: «Grazie, amici dell'Argine! Al-Harah Theater». È la compagnia palestinese amica del teatro.",th:"¡Al-Harah! Los amigos palestinos."},
+      {t1:"LA BANDIERA",txt:"Valentino si gratta la testa. Al-Harah... ma di che città erano? Gliel'hanno detto mille volte.",th:"¿De dónde eran? Una città con una estrella... Belén... ¡BETLEMME!",pres:1}][Math.min(2,S.palc-1)];if(S.palc>=3)S.palc=0}
   else if(k==="magazzino"&&o.n==="la cassetta del pronto soccorso"){S.prs=(S.prs||0)+1;if(S.prs>=4){S.prs=0;startOp();return}spend(COST.guarda);sfx("blip");
     S.note=[{t1:"JACK",txt:"«Hai bisogno della cassetta del pronto soccorso? Stai bene?»",th:"Sì, sì... estoy bien."},{t1:"JACK",txt:"«Non mi sembra tu abbia una bella cera.»",th:"¿La cera? La cera la passo yo, sul pavimento."},{t1:"JACK",txt:"«Forse faresti bene a sederti.»",th:"Ay... me gira la testa..."}][S.prs-1]}
   else if(k==="direzione"&&o.n==="l'Apeatro"){S.apec=(S.apec||0)+1;if(S.apec>=4){S.apec=0;startApe();return}spend(COST.guarda);sfx("blip");
@@ -3310,7 +3312,7 @@ function cafPan(){const t=cafT(),f=Math.min(1,(t-CAF.walk)/(CAF.pan-CAF.walk)),d
   if(!CACHE.room_sfront)layer("room_sfront",STUDIO.sfront);if(!CACHE.room_scaffe)layer("room_scaffe",STUDIO.scaffe);
   g.setTransform(1,0,0,1,0,0);g.drawImage(CACHE.room_sfront,Math.round(-dx*2),0);g.drawImage(CACHE.room_scaffe,Math.round((384-dx)*2),0);g.setTransform(2,0,0,2,0,0);
   light("sfront",spec("sfront")||SPEC2.sfront);const a=Math.sin(f*Math.PI);al(.35*a,()=>{for(let i=0;i<40;i++)r(hs(i,F)*384,hs(F,i)*216,30+hs(i,2)*60,.6,"#ffffff")})}
-function closeNote(){const go_=S.note&&S.note.go,back=S.note&&S.note.back;S.note=null;S.mode="explore";if(back){enter(back);if(back==="sfront")startBackCut()}else if(go_)go(go_);else render()}
+function closeNote(){if(S.note&&S.note.pres){S.note=null;S.mode="explore";startPresepe();return}const go_=S.note&&S.note.go,back=S.note&&S.note.back;S.note=null;S.mode="explore";if(back){enter(back);if(back==="sfront")startBackCut()}else if(go_)go(go_);else render()}
 
 /* mappa e viaggi */
 function openMap(){S.mode="map";sfx("blip");render()}
