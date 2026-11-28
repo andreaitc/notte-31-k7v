@@ -1788,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v210";
+const GAMEVER="v211";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2152,7 +2152,7 @@ function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT
   if(fight&&l[3]&&!S.zT)for(let k=0;k<3;k++){const a=F*.3+k*2.1;r(150+Math.cos(a)*90,40+Math.sin(a*1.3)*10,4,1,"#ffd23c")}
   g.restore()}
 /* EASTER EGG: il presepe dell'Argine (tre tocchi sulla bandiera della Palestina nell'ufficio di Jessica) */
-const PRES_R={aurora:"il Bambin Gesù",jessica:"Maria",ivo:"marito di Jessica. U else?",bonazzi:"Erode, affacciato al suo castello",valentino:"spazza la grotta prima che arrivino i Magi",
+const PRES_R={aurora:"il Bambin Gesù",jessica:"Maria",belle:"cane di Jessica: fa il bue",schizzo:"cane di Izzo: fa l'asinello",ivo:"marito di Jessica. U else?",bonazzi:"Erode, affacciato al suo castello",valentino:"spazza la grotta prima che arrivino i Magi",
  micaela:"l'angelo dell'annuncio",gloria:"regge lo striscione. Chi altri?",monia:"l'angelo che canta",stella:"angelo sui tessuti aerei",clio:"angelo sui tessuti aerei",gio:"dirige il coro degli angeli",
  vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
  igor:"pastore al fuoco (e alla sigaretta)",cavrini:"pastore al fuoco (e alla sigaretta)",william:"pastore ex fumatore: sta lontano dal fuoco",carlo:"il pastore dormiente: è in pensione",
@@ -2162,7 +2162,7 @@ const PRES_R={aurora:"il Bambin Gesù",jessica:"Maria",ivo:"marito di Jessica. U
  laura:"riporta le pecore all'ovile, con la frusta",giulia:"la scout che pianta la tenda",patty:"balla davanti alla grotta",irene:"la regista del presepe"};
 function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
 function presLook(id){if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
-function presName(id){return id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":PID[id].n}
+function presName(id){return id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":id==="belle"?"Belle":id==="schizzo"?"Schizzo":PID[id].n}
 function prFig(H,id,x,y,s,ex,pre,post){g.save();g.translate(x,y);g.scale(s,s);if(pre)pre();person(0,0,Object.assign({},presLook(id),ex||{}),false);if(post)post();g.restore();H.push({id,x:x-2*s,y:y-54*s,w:24*s,h:56*s})}
 const PRW=()=>{poly([[1,-24],[-9,-34],[-11,-20],[-3,-14]],"#f4f4ff");poly([[19,-24],[29,-34],[31,-20],[23,-14]],"#e4e4f4")};
 const PRH=()=>{al(.8,()=>{r(5,-43,10,1,"#ffd23c");r(4,-42,1,1,"#ffd23c");r(15,-42,1,1,"#ffd23c")})};
@@ -2193,9 +2193,13 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
   poly([[134,176],[140,110],[160,80],[196,70],[232,82],[250,112],[256,176]],"#4a3e36");poly([[146,176],[152,118],[170,96],[196,90],[222,98],[238,120],[244,176]],"#5a4c42");
   poly([[160,176],[164,122],[180,104],[196,100],[212,104],[228,122],[232,176]],"#1e1612");
   al(.25+.08*Math.sin(t*2),()=>disc(196,150,30,"#ffd27a"));
-  /* bue e asinello */
-  box(166,128,20,12,"#7a4a2a");box(160,124,9,9,"#8a5a3a");r(159,122,2,3,"#e8dcc8");r(166,122,2,3,"#e8dcc8");r(162,127,1,1,"#000");
-  box(208,128,18,11,"#8a8a90");box(223,122,8,9,"#9a9aa0");r(224,117,2,6,"#9a9aa0");r(228,117,2,6,"#9a9aa0");r(228,125,1,1,"#000");
+  /* bue e asinello: Belle e Schizzo */
+  {const dog=(x,y,c,d,f,ex)=>{const w=t*6+x;box(x,y,18,8,c);r(x+2,y+8,2,6,d);r(x+14,y+8,2,6,d);r(x+5,y+8,2,6,c);r(x+11,y+8,2,6,c);
+     const hx=f>0?x+15:x-6;box(hx,y-6,9,8,c);r(f>0?hx+8:hx-2,y-2,3,3,c);r(f>0?hx+10:hx-2,y-2,1,1,"#1a1a1a");r(f>0?hx+5:hx+3,y-4,1,1,"#1a1a1a");
+     const tx=f>0?x-3:x+18;r(tx,y-2+Math.sin(w)*1.5,3,2,c);ex(hx,y)};
+   dog(162,132,"#c89a5a","#a07a42",1,(hx,y)=>{r(hx+1,y-9,1.5,3,"#f4eee0");r(hx+6,y-9,1.5,3,"#f4eee0");r(hx+2,y-6,2,4,"#a07a42")});
+   dog(212,132,"#3a3a3e","#26262a",-1,(hx,y)=>{r(hx+1,y-13,2,8,"#3a3a3e");r(hx+5,y-13,2,8,"#3a3a3e");r(hx+1.5,y-12,1,5,"#d8a0a0");r(hx+3,y-5,3,3,"#f4f4f4")});
+   H.push({id:"belle",x:160,y:122,w:28,h:26},{id:"schizzo",x:204,y:118,w:30,h:30})}
   /* Maria e Giuseppe */
   prFig(H,"jessica",168,172,.5,{body:"#3a5ab0",legs:"#3a5ab0",dress:"#3a5ab0"},null,()=>{const v="#e8e8f4";r(3,-43,14,3,v);r(2,-41,3,19,v);r(15,-41,3,19,v)});
   prFig(H,"ivo",212,172,.5,{body:"#8a5a2a",hair:"#141414",goatee:"#141414",legs:"#6a4a2a"},null,()=>{r(21,-30,1.5,30,"#a07a4a")});
