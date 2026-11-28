@@ -358,6 +358,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .vbub::after{content:"";position:absolute;left:50%;bottom:-.95em;width:1em;height:1em;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
 .shout{position:absolute;left:3%;top:22%;z-index:21;pointer-events:none;background:#ffd23c;color:#c0283a;padding:1.1em 1.6em;clip-path:polygon(0 18%,12% 22%,8% 0,30% 16%,42% 2%,52% 18%,70% 0,74% 20%,96% 8%,88% 34%,100% 48%,86% 60%,98% 84%,74% 76%,70% 100%,52% 80%,38% 98%,30% 78%,8% 92%,14% 70%,0 58%,10% 42%);animation:shk .12s steps(2) infinite}
 .vtail{position:absolute;right:.5%;top:18%;width:17%;height:11%;z-index:20;pointer-events:none;background:#ffd23c;clip-path:polygon(0 0,100% 50%,0 100%);animation:shk .12s steps(2) infinite}
+.prcap{position:absolute;left:var(--cx);width:var(--cw);bottom:calc(100% - var(--cy) - var(--ch));z-index:25;pointer-events:none;background:rgba(0,0,0,.78);color:#f4f0e0;text-align:center;padding:.5em 1em;font-size:.8em;line-height:1.4}.prcap b{font-family:var(--pix);font-weight:400;color:#ffd23c;font-size:.75em}
 .shout span{font-family:var(--pix);font-size:1.1em;white-space:nowrap}
 @keyframes shk{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(2px,-1px) rotate(-1deg)}}
 .gear{position:absolute;left:.4em;top:.4em;z-index:70;width:2em;height:2em;font-size:1.1em;line-height:1;color:var(--bianco);background:rgba(11,15,42,.85);border:2px solid var(--linea);display:grid;place-items:center}
@@ -480,7 +481,7 @@ const ROOMS = {
       strano:"«Qualcuno ha spostato una freccia sul mio calendario. Nessuno tocca il mio calendario.»",
       aiuto:"«Gentile, ma qui è tutto in ordine. Al massimo svuota il cestino: c'è dentro una cosa che non ho buttato io.»",
       clue:{cappello:"«Questo non è in nessun inventario. E gli inventari io li so a memoria.»",biglietto:"«“Happy new ear”. Conosco una sola persona che scrive così. E non è Paolucci.»",timbro:"«Un biglietto del bus obliterato oggi? L'unico bus qui è nel cortile. E non parte da anni.»"}},{img:IMGD.jessica_32})],
-    objs:[{n:"il cestino della carta",b:[4,154,28,34],main:1},{n:"il calendario",b:[96,114,18,15],txt:"Tutte le frecce puntano al 31. Una, a matita, esce dal foglio e punta verso il cortile.",th:"¿Verso el cortile?"},{n:"la fotocopiatrice",b:[186.4,100,55.2,46],txt:"La fotocopiatrice. È ancora calda: qualcuno ha fotocopiato qualcosa da poco.",th:"Qualchedunos ha fotocopiado da poco."}]},
+    objs:[{n:"il cestino della carta",b:[4,154,28,34],main:1},{n:"la bandiera della Palestina",b:[42,78,18,14],pal:1},{n:"il calendario",b:[96,114,18,15],txt:"Tutte le frecce puntano al 31. Una, a matita, esce dal foglio e punta verso il cortile.",th:"¿Verso el cortile?"},{n:"la fotocopiatrice",b:[186.4,100,55.2,46],txt:"La fotocopiatrice. È ancora calda: qualcuno ha fotocopiato qualcosa da poco.",th:"Qualchedunos ha fotocopiado da poco."}]},
   amministrazione:{n:"Amministrazione",m:"Amministr.",z:"itc",wall:"#4a4a5a",
     ppl:[P("vittoriaA","Vittoria A.","capa dei soldi",{body:"#7a2a4a",hair:"#4a2a1a",long:1},148,{
       greet:["Valentino. Se sei qui per un rimborso, il modulo è quello giallo."],again:["Il modulo giallo, Valentino. Sempre quello."],
@@ -1721,6 +1722,7 @@ function draw(){
   if(ph==="bj"){bjScene();return}
   if(ph==="cc"){ccScene();return}
   if(ph==="seats"){seatScene();return}
+  if(ph==="presepe"){presScene();return}
   if(ph==="scossa"){scossaDraw();return}
   if(ph==="vint"){vintDraw();return}
   if(ph==="sgc"){sgcScene();return}
@@ -1786,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v207";
+const GAMEVER="v208";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1838,6 +1840,7 @@ function render(){
   else if(ph==="scossa")h=scossaHTML();
   else if(ph==="op"){const O=S.op;h=O.end?`<div class="ov rev2 tm"><p><b>OPERAZIONE VALENTINO</b></p><p class="big">${O.end===2?"Operazione riuscita!":"Il paziente si è svegliato."}</p><p>${O.end===2?"Valentino si alza, si tocca il naso e torna a pulire. «¡Gracias, doctor!»":"«¡Ay! ¿Qué cosa mi state facendo?» Valentino si toglie il nasone e se ne va."}</p><button class="go gold" id="bop" type="button">TORNA AL GIOCO</button></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
   else if(ph==="seats"){h=`<button class="hb eggx" id="bseatx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
+  else if(ph==="presepe"){h=presepeHTML()}
   else if(ph==="bj"){const A=S.bj;h=A.end?`<div class="ov rev2 tm"><p><b>BULB JACK</b></p><p class="big">${A.end===2?"Hai acceso tutte le lampadine!":"Le falene hanno vinto."}</p><p>PUNTI ${A.score} · IN ORDINE ${A.litN}</p><p>${A.end===2?"Lea si guarda allo specchio: «Finalmente una luce decente.»":"Ida dal corridoio: «Valentino, le falene! Chiudi la finestra!»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bbj2" type="button">RIPROVA</button><button class="go gold" id="bbj" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button><div class="bjpad"><button class="hb" id="bjL" type="button" aria-label="Sinistra">◀</button><button class="hb" id="bjR" type="button" aria-label="Destra">▶</button><button class="hb bjj" id="bjJ" type="button" aria-label="Salta">SALTA</button></div>`}
   else if(ph==="cc"){const A=S.cc;h=A.end?`<div class="ov rev2 tm"><p><b>CIRCUS VALENTINO</b></p><p class="big">${A.end===2?"Hai attraversato il circo!":"Il leone si è stufato."}</p><p>PUNTI ${A.score}${A.end===2?" · BONUS "+A.bonus:""}</p><p>${A.end===2?"Martina applaude da sola: «Valentino, domani ti mettiamo in cartellone.»":"Martina: «Valentino, scendi dal leone. E spegni quel vaso, che qui è tutto di tela!»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bcc2" type="button">RIPROVA</button><button class="go gold" id="bcc" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button><div class="bjpad"><button class="hb" id="ccL" type="button" aria-label="Indietro">◀</button><button class="hb" id="ccR" type="button" aria-label="Avanti">▶</button><button class="hb bjj" id="ccJ" type="button" aria-label="Salta">SALTA</button></div>`}
   else if(ph==="pac"){const A=S.pac;h=A.end?`<div class="ov rev2 tm"><p><b>POLPETTA-MAN</b></p><p class="big">${A.end===2?"Hai mangiato tutte le polpette!":"Le polpette hanno vinto."}</p><p>PUNTI ${A.score}</p><p>${A.end===2?"Martina conta il vassoio vuoto: «Zero. Le ho contate due volte.»":"«Te l'avevo detto, Valentino: stanotte le polpette ti vengono a cercare.»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bpac2" type="button">RIPROVA</button><button class="go gold" id="bpac" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
@@ -1862,6 +1865,7 @@ function render(){
   on("bfine",()=>{const v=$("vid");if(v)v.pause();if(unlockAudio.el)unlockAudio.el.play().catch(()=>{});S.phase="fuga";S.f=0;sfx("engine");render()});
   on("beggx",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.wm=null;S.bk=null;S.op=null;S.ape=null;S.pac=null;S.bj=null;S.cc=null;theme(false);render()});
   on("bseatx",()=>{S.phase="play";S.mode="talk";S.se=null;render()});
+  on("bprsx",()=>{S.phase="play";S.prs0=null;S.palc=0;render()});
   on("bpac",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.pac=null;render()});
   on("bpac2",()=>startPac());
   on("bbj",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.bj=null;render()});
@@ -2147,6 +2151,110 @@ function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT
     for(let yy=by+2;yy<108;yy+=4)r(hx-.5,yy,1,2,"#f4f4ff")}
   if(fight&&l[3]&&!S.zT)for(let k=0;k<3;k++){const a=F*.3+k*2.1;r(150+Math.cos(a)*90,40+Math.sin(a*1.3)*10,4,1,"#ffd23c")}
   g.restore()}
+/* EASTER EGG: il presepe dell'Argine (tre tocchi sulla bandiera della Palestina nell'ufficio di Jessica) */
+const PRES_R={aurora:"il Bambin Gesù",maria:"",giuseppe:"",bonazzi:"Erode, affacciato al suo castello",paolucci:"lo Stupito",valentino:"spazza la grotta prima che arrivino i Magi",
+ micaela:"l'angelo dell'annuncio",gloria:"regge lo striscione. Chi altri?",monia:"l'angelo che canta",stella:"angelo sui tessuti aerei",clio:"angelo sui tessuti aerei",gio:"dirige il coro degli angeli",
+ vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",jessica:"Re Magio: porta l'incenso, in perfetto orario",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
+ igor:"pastore al fuoco (e alla sigaretta)",cavrini:"pastore al fuoco (e alla sigaretta)",william:"pastore ex fumatore: sta lontano dal fuoco",carlo:"il pastore dormiente: è in pensione",
+ mario:"lo zampognaro, ma suona Marracash",martina:"col tamburello, anche lei Marracash",sonia:"la locandiera: «Non c'è posto. E comunque ci fai fattura»",cristina:"la funzionaria del censimento",
+ giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"scrive il copione della notte",ida:"la lavandaia, con tutta la forza dell'Abruzzo",izzo:"il pescivendolo",mattia:"il pescatore",
+ jack:"il fabbro",paolo:"il venditore di caldarroste",bagnara:"il banco del caffè",jessichina:"il banco del caffè: la macchinetta fa le bizze",biljana:"la pastorella con la pecora",
+ laura:"riporta le pecore all'ovile, con la frusta",giulia:"la scout che pianta la tenda",patty:"balla davanti alla grotta",irene:"la regista del presepe"};
+function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
+function presLook(id){if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
+function presName(id){return id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="maria"?"Maria":id==="giuseppe"?"Giuseppe":PID[id].n}
+function prFig(H,id,x,y,s,ex,pre,post){g.save();g.translate(x,y);g.scale(s,s);if(pre)pre();person(0,0,Object.assign({},presLook(id),ex||{}),false);if(post)post();g.restore();H.push({id,x:x-2*s,y:y-54*s,w:24*s,h:56*s})}
+const PRW=()=>{poly([[1,-24],[-9,-34],[-11,-20],[-3,-14]],"#f4f4ff");poly([[19,-24],[29,-34],[31,-20],[23,-14]],"#e4e4f4")};
+const PRH=()=>{al(.8,()=>{r(5,-43,10,1,"#ffd23c");r(4,-42,1,1,"#ffd23c");r(15,-42,1,1,"#ffd23c")})};
+const PRC=()=>{r(4,-41,12,3,"#e8b830");r(4,-44,2,3,"#e8b830");r(9,-45,2,4,"#e8b830");r(14,-44,2,3,"#e8b830");r(9,-40,2,1,"#c0283a")};
+function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
+  /* cielo */
+  for(let i=0;i<12;i++)r(0,i*10,384,10,toh([12+i*2,14+i*2.4,40+i*4]));
+  for(let i=0;i<60;i++){const x=hs(i,3)*384,y=hs(i,7)*100;if((F+i*7)%40>2)r(x,y,hs(i,9)>.8?1.5:1,hs(i,9)>.8?1.5:1,"#fff6d0")}
+  /* stella cometa */
+  {const cx=196,cy=18;al(.35,()=>poly([[cx,cy-2],[cx+70,cy-26],[cx+76,cy-18],[cx,cy+2]],"#fff3b0"));al(.6,()=>poly([[cx,cy-1],[cx+50,cy-16],[cx+52,cy-12],[cx,cy+1]],"#fff8d8"));
+   disc(cx,cy,4,"#fff3b0");r(cx-9,cy-.5,18,1,"#fffbe8");r(cx-.5,cy-9,1,18,"#fffbe8");disc(cx,cy,2,"#ffffff")}
+  /* colline */
+  poly([[0,112],[60,92],[130,104],[200,88],[270,100],[330,86],[384,98],[384,216],[0,216]],"#1c3a34");
+  poly([[0,138],[80,124],[150,132],[240,122],[320,130],[384,120],[384,216],[0,216]],"#24493a");
+  poly([[0,172],[120,160],[260,166],[384,158],[384,216],[0,216]],"#2e5a3c");
+  r(0,196,384,20,"#3a6a44");for(let i=0;i<40;i++)r(hs(i,2)*384,150+hs(i,5)*64,2,1,"#4a7a4a");
+  /* fiume a destra */
+  poly([[240,188],[384,180],[384,192],[244,198]],"#2a5a8a");for(let i=0;i<8;i++)r(250+i*17+((F>>1)%6),187-i*.8,6,.6,"#8ac0e8");
+  /* tessuti aerei */
+  r(327,0,3,62,"#c0283a");r(359,0,3,56,"#8a3ab0");
+  /* castello di Erode */
+  box(6,58,52,48,"#5a5a6a");box(4,46,14,60,"#6a6a7a");box(46,46,14,60,"#6a6a7a");for(const x of[4,9,14,46,51,56])r(x,42,3,4,"#6a6a7a");r(26,84,12,22,"#2a2a34");box(24,66,16,12,"#ffd27a");
+  g.save();g.beginPath();g.rect(24,66,16,12);g.clip();prFig(H,"bonazzi",26,92,.5);g.restore();
+  /* locanda */
+  box(64,104,58,40,"#8a6a4a");poly([[60,104],[93,88],[126,104]],"#6a3a2a");r(98,118,14,26,"#3a2618");box(70,112,12,10,"#ffd27a");box(66,94,24,7,"#e8dcc8");txt("COMPLETO",78,97.5,2.6,"#c0283a");
+  prFig(H,"sonia",92,146,.5);
+  /* grotta */
+  poly([[134,176],[140,110],[160,80],[196,70],[232,82],[250,112],[256,176]],"#4a3e36");poly([[146,176],[152,118],[170,96],[196,90],[222,98],[238,120],[244,176]],"#5a4c42");
+  poly([[160,176],[164,122],[180,104],[196,100],[212,104],[228,122],[232,176]],"#1e1612");
+  al(.25+.08*Math.sin(t*2),()=>disc(196,150,30,"#ffd27a"));
+  /* bue e asinello */
+  box(166,128,20,12,"#7a4a2a");box(160,124,9,9,"#8a5a3a");r(159,122,2,3,"#e8dcc8");r(166,122,2,3,"#e8dcc8");r(162,127,1,1,"#000");
+  box(208,128,18,11,"#8a8a90");box(223,122,8,9,"#9a9aa0");r(224,117,2,6,"#9a9aa0");r(228,117,2,6,"#9a9aa0");r(228,125,1,1,"#000");
+  /* Maria e Giuseppe */
+  prFig(H,"maria",168,172,.5,{body:"#3a5ab0",hair:"#2a1a12",long:1,f:1,legs:"#3a5ab0"},null,()=>{const v="#e8e8f4";r(3,-43,14,3,v);r(2,-41,3,19,v);r(15,-41,3,19,v)});
+  prFig(H,"giuseppe",212,172,.5,{body:"#8a5a2a",hair:"#5a4a3a",beard:"#5a4a3a",legs:"#6a4a2a"},null,()=>{r(21,-30,1.5,30,"#a07a4a")});
+  /* mangiatoia e Aurora */
+  box(186,154,22,8,"#a0783a");r(188,162,2,6,"#7a5a2a");r(204,162,2,6,"#7a5a2a");r(186,152,22,2,"#e8c870");
+  disc(197,151,5,"#f8f4ee");disc(193,149,3,"#f0c8a0");r(192,148,1,1,"#3a2a1a");al(.7+.3*Math.sin(t*3),()=>{r(188,143,10,1,"#ffd23c");r(187,144,1,1,"#ffd23c");r(197,144,1,1,"#ffd23c")});
+  H.push({id:"aurora",x:184,y:140,w:26,h:22});
+  /* angeli */
+  prFig(H,"micaela",188,74,.42,{up:1},PRW,PRH);
+  {const y=40+Math.sin(t*2)*1.5;box(128,y,124,9,"#f8f0d8");txt("GLORIA IN EXCELSIS",190,y+5,4,"#c0283a");prFig(H,"gloria",116,y+30,.42,{up:1},PRW,PRH);prFig(H,"monia",246,y+30,.42,{up:1},PRW,PRH)}
+  prFig(H,"stella",324,70+Math.sin(t*1.5)*3,.42,{up:1},PRW);prFig(H,"clio",356,64+Math.sin(t*1.5+1)*3,.42,{up:1},PRW);
+  /* collina dietro: scout e pecore */
+  poly([[290,108],[302,96],[314,108]],"#d8a040");r(300,100,4,8,"#6a4a2a");prFig(H,"giulia",276,112,.36);
+  /* Magi */
+  prFig(H,"vittoriaA",262,160,.5,null,null,()=>{PRC();box(19,-16,6,5,"#e8b830")});
+  prFig(H,"jessica",282,158,.5,null,null,()=>{PRC();box(19,-16,5,6,"#9a6a3a");al(.5,()=>r(20,-24,2,7,"#d8d8e0"))});
+  prFig(H,"deca",302,156,.5,null,null,()=>{PRC();box(19,-16,5,6,"#6a2a6a")});
+  /* la Tacconi in collegamento */
+  box(322,134,26,20,"#1a1a1a");r(324,136,22,15,"#0d1a3a");g.save();g.beginPath();g.rect(324,136,22,15);g.clip();g.translate(326,170);g.scale(.85,.85);person(0,0,PID.tacconi.c,false);g.restore();r(333,154,4,8,"#2a2a2a");txt("SIENA",335,159,2.2,"#5ee68a");
+  H.push({id:"tacconi",x:322,y:134,w:26,h:28});
+  /* pecore, Biliana, Laura */
+  for(const [x,y] of[[346,148],[356,152],[366,147]]){disc(x,y,3.4,"#f4f4ee");r(x+2,y-1,2,2,"#2a2a2a")}
+  prFig(H,"biljana",352,160,.45);prFig(H,"laura",370,158,.45,null,null,()=>{r(18,-14,1,1,"#2a1a10");r(19,-15,6,.8,"#2a1a10");r(25,-18,.8,4,"#2a1a10")});
+  /* sinistra media: filatrice, copione, censimento, ufficio stampa */
+  prFig(H,"lea",8,160,.45,null,null,()=>{r(20,-16,1,14,"#a07a4a");disc(21,-17,2.2,"#e8e0d0")});
+  prFig(H,"caterina",26,162,.45,null,null,()=>{box(14,-18,8,6,"#f4f4f4")});
+  prFig(H,"cristina",124,170,.45,null,null,()=>{box(14,-20,7,9,"#f0e0b0")});
+  prFig(H,"giuliappi",140,176,.45,null,null,()=>{box(15,-20,6,4,"#2a2a2a");if((F%30)<2)al(.8,()=>disc(18,-19,6,"#fff"))});
+  /* fuoco dei pastori */
+  {const fx=52,fy=189;r(fx-6,fy,12,2,"#5a3a1a");for(let i=0;i<5;i++)disc(fx-3+i*1.5,fy-2-hs(i,F)*5,1.8+hs(F,i),i%2?"#ffd23c":"#ff7a2a")}
+  prFig(H,"william",40,176,.48);
+  prFig(H,"igor",22,195,.56,null,null,()=>{r(18,-15,4,.8,"#f4f4f4");if(F%8<5)al(.5,()=>disc(24,-18-(F%8),1.5,"#c8c8d0"))});
+  prFig(H,"cavrini",62,195,.56,null,null,()=>{r(-2,-15,4,.8,"#f4f4f4");if((F+4)%8<5)al(.5,()=>disc(-3,-18-((F+4)%8),1.5,"#c8c8d0"))});
+  /* Carlo dorme */
+  g.save();g.translate(92,195);g.rotate(-Math.PI/2);g.scale(.5,.5);person(0,0,PID.carlo.c,false);g.restore();H.push({id:"carlo",x:86,y:181,w:30,h:14});
+  txt("Z",114,175-(F%20)*.3,3,"#e8e8f4");txt("z",118,169-(F%20)*.3,2.4,"#e8e8f4");
+  /* musicanti e coro */
+  prFig(H,"mario",118,199,.56,null,null,()=>{box(14,-18,9,7,"#7a4a2a");r(22,-20,1.5,10,"#3a2a1a")});
+  prFig(H,"martina",134,201,.56,null,null,()=>{disc(19,-14,3.4,"#e8d8a0");r(16,-14,6,.6,"#7a5a2a")});
+  prFig(H,"gio",146,196,.5,{armOut:8});
+  /* davanti alla grotta */
+  prFig(H,"paolucci",168,201,.58,{up:1});
+  prFig(H,"valentino",188,203,.58,null,null,()=>{r(19,-16,1.4,16,"#c8a070");box(16,-2,10,3,"#e8e8e8")});
+  prFig(H,"patty",208,201+Math.abs(Math.sin(t*4))*-3,.56,(F>>2)%2?{up:1}:{armOut:7});
+  prFig(H,"irene",226,201,.56,null,null,()=>{poly([[19,-16],[26,-19],[26,-11],[19,-13]],"#e8e8e8")});
+  /* fiume: lavandaia, pesce, pesca, fabbro, caldarroste, caffè */
+  prFig(H,"ida",246,201,.52,null,null,()=>{box(12,-6,10,5,"#8a6a4a");r(13,-5,8,1.5,"#f4f4f4")});
+  prFig(H,"izzo",264,201,.52,null,null,()=>{box(14,-12,10,4,"#a0783a");r(15,-13,3,1.5,"#b8c8d8");r(19,-13,3,1.5,"#b8c8d8")});
+  prFig(H,"mattia",280,193,.5,null,null,()=>{g.strokeStyle="#8a6a4a";g.lineWidth=1;g.beginPath();g.moveTo(19,-14);g.lineTo(40,-34);g.stroke();r(40,-34,.6,24,"#d8d8d8")});
+  prFig(H,"jack",302,201,.52,null,null,()=>{box(18,-6,10,6,"#3a3a40");r(19,-18,1.4,10,"#7a5a3a");box(17,-20,5,3,"#5a5a60");if(F%10<2)r(24,-8,2,2,"#ffd23c")});
+  prFig(H,"paolo",320,201,.52,null,null,()=>{box(16,-6,10,6,"#2a2a2a");for(let i=0;i<3;i++)disc(18+i*3,-7,1.3,"#7a3a1a");al(.4,()=>disc(22,-11-(F%10)*.4,1.6,"#d8d8e0"))});
+  box(340,179,40,8,"#a0783a");r(342,187,2,14,"#7a5a2a");r(376,187,2,14,"#7a5a2a");box(355,172,10,7,"#8a8a90");r(358,169,4,3,"#3a2a1a");
+  prFig(H,"bagnara",338,201,.5);prFig(H,"jessichina",364,201,.5);
+  S.prs0.H=H;
+}
+function presClick(e){const[x,y]=toLogic(e),H=(S.prs0&&S.prs0.H)||[];let hit=null;for(let i=H.length-1;i>=0;i--){const b=H[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){hit=b.id;break}}
+  if(hit){S.prs0.sel=hit;sfx("blip");render()}}
+function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presName(id))}</b>${PRES_R[id]?" · "+esc(PRES_R[id]):""}`:`<b>IL PRESEPE DELL'ARGINE</b> · tocca i personaggi`;
+  return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
   {const cb=S.seq[S.seqI];if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
@@ -2933,7 +3041,7 @@ const RC={organizzatrici:10,direzione:11,amministrazione:12,biglietteria:13,foye
 const SC=i=>30+i, PC=pid=>100+PEOPLE.findIndex(p=>p.id===pid);
 const QN={pao:1,wa:2,strano:3,radio:3,brin:4,scar:4,foto:5,si:6,start:6};
 function svcCode(){const ph=S.phase;
-  if(ph==="title")return"1";if(ph==="scossa")return S.sf<48?"69":S.sf<75?"69.d":"70."+((S.si||0)+1);if(ph==="vint")return"3";if(ph==="timmy")return"54";if(ph==="brk")return"55";if(ph==="op")return"56";if(ph==="ape")return"57";if(ph==="pac")return"58";if(ph==="bj")return"59";if(ph==="cc")return"60";if(ph==="seats")return"35.s";if(ph==="brief")return"2";
+  if(ph==="title")return"1";if(ph==="scossa")return S.sf<48?"69":S.sf<75?"69.d":"70."+((S.si||0)+1);if(ph==="vint")return"3";if(ph==="timmy")return"54";if(ph==="brk")return"55";if(ph==="op")return"56";if(ph==="ape")return"57";if(ph==="pac")return"58";if(ph==="bj")return"59";if(ph==="cc")return"60";if(ph==="seats")return"35.s";if(ph==="presepe")return"63";if(ph==="brief")return"2";
   if(ph==="win")return(S.wf||0)<185?"60":"61";if(ph==="video")return"62";
   if(ph==="fuga")return S.f<190?"63":"64";if(ph==="end")return"65";
   if(ph==="post")return(S.pf||0)<36?"66":"67."+(S.pi+1);if(ph==="sgc")return"34.c"+(S.ci+1);if(ph==="sgi")return"34.i";if(ph==="tbc")return"68";
@@ -3118,6 +3226,7 @@ function look(i){
   else if(stepObjIndex(k)===i){spend(COST.guarda);sfx("clue");
     if(s.note){S.note=Object.assign({},s.note);S.step++;S.sub=false;setTimeout(newGoal,200)}
     else{const it=ITEMS[s.item];S.found.push(s.item);S.note={t1:it.t1,txt:it.txt+(it.after?" "+it.after:""),letter:it.letter,th:it.th,clue:s.item,back:s.objRoom==="scaffe"?"sfront":null};S.step++;S.sub=false;setTimeout(newGoal,200)}}
+  else if(o.pal){const now=performance.now();if(!S.palT||now-S.palT>2500)S.palc=0;S.palT=now;S.palc=(S.palc||0)+1;if(S.palc>=3){S.palc=0;startPresepe();return}sfx("blip");render();return}
   else if(k==="magazzino"&&o.n==="la cassetta del pronto soccorso"){S.prs=(S.prs||0)+1;if(S.prs>=4){S.prs=0;startOp();return}spend(COST.guarda);sfx("blip");
     S.note=[{t1:"JACK",txt:"«Hai bisogno della cassetta del pronto soccorso? Stai bene?»",th:"Sì, sì... estoy bien."},{t1:"JACK",txt:"«Non mi sembra tu abbia una bella cera.»",th:"¿La cera? La cera la passo yo, sul pavimento."},{t1:"JACK",txt:"«Forse faresti bene a sederti.»",th:"Ay... me gira la testa..."}][S.prs-1]}
   else if(k==="direzione"&&o.n==="l'Apeatro"){S.apec=(S.apec||0)+1;if(S.apec>=4){S.apec=0;startApe();return}spend(COST.guarda);sfx("blip");
@@ -3254,6 +3363,7 @@ $("screen").addEventListener("click",e=>{
   if(S.phase==="vint"){vintNext();return}
   if(S.phase==="timmy"){const[x,y]=toLogic(e);timmyHit(x,y);return}
   if(S.phase==="seats"){seatClick(e);return}
+  if(S.phase==="presepe"){presClick(e);return}
   if(S.phase==="brk"){brkMove(e);brkLaunch();return}
   if(S.phase==="op"||S.phase==="ape"||S.phase==="pac"||S.phase==="bj"||S.phase==="cc")return;
   if(S.phase==="sgi"){const el=(performance.now()-S.iT)/1000;if(el<SGI.bong-.2){S.iT=performance.now()-(SGI.bong-.2)*1000;S.iE=SGI.k.length}return}
