@@ -358,7 +358,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .vbub::after{content:"";position:absolute;left:50%;bottom:-.95em;width:1em;height:1em;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
 .shout{position:absolute;left:3%;top:22%;z-index:21;pointer-events:none;background:#ffd23c;color:#c0283a;padding:1.1em 1.6em;clip-path:polygon(0 18%,12% 22%,8% 0,30% 16%,42% 2%,52% 18%,70% 0,74% 20%,96% 8%,88% 34%,100% 48%,86% 60%,98% 84%,74% 76%,70% 100%,52% 80%,38% 98%,30% 78%,8% 92%,14% 70%,0 58%,10% 42%);animation:shk .12s steps(2) infinite}
 .vtail{position:absolute;right:.5%;top:18%;width:17%;height:11%;z-index:20;pointer-events:none;background:#ffd23c;clip-path:polygon(0 0,100% 50%,0 100%);animation:shk .12s steps(2) infinite}
-.prcap{position:absolute;left:50%;transform:translateX(-50%);width:min(90%,calc(var(--cw)*.9));top:calc(var(--cy) + var(--ch)*.03);z-index:25;pointer-events:none;background:#ffd23c;color:#1a1a1a;border:3px solid #1a1a1a;box-shadow:0 .3em 0 rgba(0,0,0,.5);text-align:center;padding:.6em 1em;font-size:1.05em;line-height:1.4;font-weight:600}.prcap b{display:block;font-family:var(--pix);font-weight:400;color:#c0283a;font-size:.8em;margin-bottom:.2em}
+.prcap{position:absolute;left:50%;transform:translateX(-50%);width:min(80%,calc(var(--cw)*.8));bottom:calc(100% - var(--cy) - var(--ch) + var(--ch)*.02);z-index:25;pointer-events:none;background:#ffd23c;color:#1a1a1a;border:2px solid #1a1a1a;text-align:center;padding:.35em .8em;font-size:.8em;line-height:1.35;font-weight:600}.prcap b{font-family:var(--pix);font-weight:400;color:#c0283a;font-size:.75em;margin-right:.6em}
 .shout span{font-family:var(--pix);font-size:1.1em;white-space:nowrap}
 @keyframes shk{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(2px,-1px) rotate(-1deg)}}
 .gear{position:absolute;left:.4em;top:.4em;z-index:70;width:2em;height:2em;font-size:1.1em;line-height:1;color:var(--bianco);background:rgba(11,15,42,.85);border:2px solid var(--linea);display:grid;place-items:center}
@@ -1788,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v209";
+const GAMEVER="v210";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2152,17 +2152,17 @@ function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT
   if(fight&&l[3]&&!S.zT)for(let k=0;k<3;k++){const a=F*.3+k*2.1;r(150+Math.cos(a)*90,40+Math.sin(a*1.3)*10,4,1,"#ffd23c")}
   g.restore()}
 /* EASTER EGG: il presepe dell'Argine (tre tocchi sulla bandiera della Palestina nell'ufficio di Jessica) */
-const PRES_R={aurora:"il Bambin Gesù",maria:"",giuseppe:"",bonazzi:"Erode, affacciato al suo castello",valentino:"spazza la grotta prima che arrivino i Magi",
+const PRES_R={aurora:"il Bambin Gesù",jessica:"Maria",ivo:"marito di Jessica. U else?",bonazzi:"Erode, affacciato al suo castello",valentino:"spazza la grotta prima che arrivino i Magi",
  micaela:"l'angelo dell'annuncio",gloria:"regge lo striscione. Chi altri?",monia:"l'angelo che canta",stella:"angelo sui tessuti aerei",clio:"angelo sui tessuti aerei",gio:"dirige il coro degli angeli",
- vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",jessica:"Re Magio: porta l'incenso, in perfetto orario",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
+ vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
  igor:"pastore al fuoco (e alla sigaretta)",cavrini:"pastore al fuoco (e alla sigaretta)",william:"pastore ex fumatore: sta lontano dal fuoco",carlo:"il pastore dormiente: è in pensione",
- mario:"lo zampognaro, ma suona Marracash",martina:"col tamburello, anche lei Marracash",sonia:"la locandiera: «Non c'è posto. E comunque ci fai fattura»",cristina:"la funzionaria del censimento",
+ mario:"lo zampognaro, ma suona Marracash",martina:"col tamburello, anche lei Marracash",sonia:"la locandiera: «Non c'è posto. Però vi faccio fattura»",cristina:"Re Magio: porta l'incenso, da vicecapa presidenziale",
  giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"scrive il copione della notte",ida:"la lavandaia, con tutta la forza dell'Abruzzo",izzo:"il pescivendolo",mattia:"il pescatore",
  jack:"il fabbro",paolo:"il venditore di caldarroste",bagnara:"il banco del caffè",jessichina:"il banco del caffè: la macchinetta fa le bizze",biljana:"la pastorella con la pecora",
  laura:"riporta le pecore all'ovile, con la frusta",giulia:"la scout che pianta la tenda",patty:"balla davanti alla grotta",irene:"la regista del presepe"};
 function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
 function presLook(id){if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
-function presName(id){return id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="maria"?"Maria":id==="giuseppe"?"Giuseppe":PID[id].n}
+function presName(id){return id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":PID[id].n}
 function prFig(H,id,x,y,s,ex,pre,post){g.save();g.translate(x,y);g.scale(s,s);if(pre)pre();person(0,0,Object.assign({},presLook(id),ex||{}),false);if(post)post();g.restore();H.push({id,x:x-2*s,y:y-54*s,w:24*s,h:56*s})}
 const PRW=()=>{poly([[1,-24],[-9,-34],[-11,-20],[-3,-14]],"#f4f4ff");poly([[19,-24],[29,-34],[31,-20],[23,-14]],"#e4e4f4")};
 const PRH=()=>{al(.8,()=>{r(5,-43,10,1,"#ffd23c");r(4,-42,1,1,"#ffd23c");r(15,-42,1,1,"#ffd23c")})};
@@ -2197,8 +2197,8 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
   box(166,128,20,12,"#7a4a2a");box(160,124,9,9,"#8a5a3a");r(159,122,2,3,"#e8dcc8");r(166,122,2,3,"#e8dcc8");r(162,127,1,1,"#000");
   box(208,128,18,11,"#8a8a90");box(223,122,8,9,"#9a9aa0");r(224,117,2,6,"#9a9aa0");r(228,117,2,6,"#9a9aa0");r(228,125,1,1,"#000");
   /* Maria e Giuseppe */
-  prFig(H,"maria",168,172,.5,{body:"#3a5ab0",hair:"#2a1a12",long:1,f:1,legs:"#3a5ab0"},null,()=>{const v="#e8e8f4";r(3,-43,14,3,v);r(2,-41,3,19,v);r(15,-41,3,19,v)});
-  prFig(H,"giuseppe",212,172,.5,{body:"#8a5a2a",hair:"#5a4a3a",beard:"#5a4a3a",legs:"#6a4a2a"},null,()=>{r(21,-30,1.5,30,"#a07a4a")});
+  prFig(H,"jessica",168,172,.5,{body:"#3a5ab0",legs:"#3a5ab0",dress:"#3a5ab0"},null,()=>{const v="#e8e8f4";r(3,-43,14,3,v);r(2,-41,3,19,v);r(15,-41,3,19,v)});
+  prFig(H,"ivo",212,172,.5,{body:"#8a5a2a",hair:"#141414",goatee:"#141414",legs:"#6a4a2a"},null,()=>{r(21,-30,1.5,30,"#a07a4a")});
   /* mangiatoia e Aurora */
   box(186,154,22,8,"#a0783a");r(188,162,2,6,"#7a5a2a");r(204,162,2,6,"#7a5a2a");r(186,152,22,2,"#e8c870");
   disc(197,151,5,"#f8f4ee");disc(193,149,3,"#f0c8a0");r(192,148,1,1,"#3a2a1a");al(.7+.3*Math.sin(t*3),()=>{r(188,143,10,1,"#ffd23c");r(187,144,1,1,"#ffd23c");r(197,144,1,1,"#ffd23c")});
@@ -2211,7 +2211,7 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
   poly([[290,108],[302,96],[314,108]],"#d8a040");r(300,100,4,8,"#6a4a2a");prFig(H,"giulia",276,112,.36);
   /* Magi */
   prFig(H,"vittoriaA",262,160,.5,null,null,()=>{PRC();box(19,-16,6,5,"#e8b830")});
-  prFig(H,"jessica",282,158,.5,null,null,()=>{PRC();box(19,-16,5,6,"#9a6a3a");al(.5,()=>r(20,-24,2,7,"#d8d8e0"))});
+  prFig(H,"cristina",282,158,.5,null,null,()=>{PRC();box(19,-16,5,6,"#9a6a3a");al(.5,()=>r(20,-24,2,7,"#d8d8e0"))});
   prFig(H,"deca",302,156,.5,null,null,()=>{PRC();box(19,-16,5,6,"#6a2a6a")});
   /* la Tacconi in collegamento */
   box(322,134,26,20,"#1a1a1a");r(324,136,22,15,"#0d1a3a");g.save();g.beginPath();g.rect(324,136,22,15);g.clip();g.translate(326,170);g.scale(.85,.85);person(0,0,PID.tacconi.c,false);g.restore();r(333,154,4,8,"#2a2a2a");txt("SIENA",335,159,2.2,"#5ee68a");
@@ -2222,7 +2222,6 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;
   /* sinistra media: filatrice, copione, censimento, ufficio stampa */
   prFig(H,"lea",8,160,.45,null,null,()=>{r(20,-16,1,14,"#a07a4a");disc(21,-17,2.2,"#e8e0d0")});
   prFig(H,"caterina",26,162,.45,null,null,()=>{box(14,-18,8,6,"#f4f4f4")});
-  prFig(H,"cristina",124,170,.45,null,null,()=>{box(14,-20,7,9,"#f0e0b0")});
   prFig(H,"giuliappi",140,176,.45,null,null,()=>{box(15,-20,6,4,"#2a2a2a");if((F%30)<2)al(.8,()=>disc(18,-19,6,"#fff"))});
   /* fuoco dei pastori */
   {const fx=52,fy=189;r(fx-6,fy,12,2,"#5a3a1a");for(let i=0;i<5;i++)disc(fx-3+i*1.5,fy-2-hs(i,F)*5,1.8+hs(F,i),i%2?"#ffd23c":"#ff7a2a")}
