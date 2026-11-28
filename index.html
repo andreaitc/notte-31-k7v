@@ -1788,7 +1788,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v217";
+const GAMEVER="v218";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0)S.bicoT0=Date.now();
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1814,7 +1814,7 @@ function render(){
     <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU IPHONE GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:""}`;
   else if(ph==="brief")h=`<div class="ov crawl"><div class="cw"><div class="ct">
     <h4>EPISODIO XXXII</h4><h3>WHERE IN THE WORLD IS THE PRESIDENT?</h3>
-    <p>È la sera del 31 dicembre. Al Teatro dell'Argine tutta la squadra aspetta il tradizionale discorso di fine anno del presidente.</p>
+    <p>È la sera del 31 dicembre. All'ITC Teatro tutta la squadra aspetta il tradizionale discorso di fine anno del presidente.</p>
     <p>La telecamera è accesa. Il leggio è pronto. Lo spumante è quasi finito.</p>
     <p>Ma Paolucci è sparito nel nulla. Nessuno sa dove sia. Nessuno sa con chi sia. Il telefono squilla a vuoto.</p>
     <p>Mentre tutti si agitano, un solo uomo mantiene la calma. Ha le chiavi di ogni porta, conosce ogni cestino e nota tutto ciò che è fuori posto.</p>
