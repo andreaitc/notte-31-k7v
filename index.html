@@ -365,7 +365,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .gear:hover{color:var(--giallo);border-color:var(--giallo)}
 .hud{left:calc(1.5% + 2.6em)!important}
 /* Mac a tutto schermo col mouse: in alto compare la barra del sistema, quindi l'interfaccia scende */
-html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm .bico{top:calc(3.1em + 90px)}html.fsm .bweb{top:calc(4.65em + 90px)}html.fsm .goal{top:calc(13% + 90px)}
+html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm .bico{top:calc(3.1em + 90px)}html.fsm{--bt:calc(3.1em + 90px)}html.fsm .goal{top:calc(13% + 90px)}
 .menu{inset:4% 6%;z-index:69;background:var(--pannello);border:4px solid var(--bianco);box-shadow:0 0 0 4px #000;padding:1em 1.2em;display:flex;flex-direction:column;gap:.6em}
 .menu .mh{display:flex;justify-content:space-between;align-items:center;font-family:var(--pix);font-size:.7em;color:var(--giallo)}
 .menu .go{align-self:flex-start}
@@ -402,15 +402,11 @@ html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm 
 @keyframes bshrink{0%{transform:none;opacity:1}100%{transform:translate(10.5%,-2%) scale(.07);opacity:.4}}
 .bico{position:absolute;right:.6em;top:3.1em;z-index:16;width:4.4em;height:3.3em;padding:0;background:linear-gradient(#c8ccd4,#9aa0aa);border:2px solid #6a707a;box-shadow:0 .2em 0 #000;cursor:pointer;animation:bpop .4s cubic-bezier(.3,1.6,.5,1) both}
 .bico:hover{border-color:var(--giallo)}
-.bico.bfly{pointer-events:none;right:auto;left:calc(100% - 5em);animation:bfly 1.3s linear both}
-@keyframes bfly{0%{left:-6em;transform:rotate(-25deg) scale(.8)}36%{left:calc(100% - 5em);transform:rotate(8deg) scale(1.15)}46%{transform:rotate(-4deg) scale(.95)}56%,100%{left:calc(100% - 5em);transform:none}}
-.bweb{position:absolute;left:0;top:calc(3.1em + 1.55em);height:3px;z-index:15;pointer-events:none;background:repeating-linear-gradient(90deg,#fff 0 7px,#d8dce8 7px 9px);box-shadow:0 0 3px #fff;width:0;animation:bweb 1.3s linear both}
-@keyframes bweb{0%{width:0}36%,62%{width:calc(100% - 5em)}95%,100%{width:0}}
-.uah{position:absolute;left:1.5%;top:calc(var(--cy) + var(--ch)*.45);z-index:22;pointer-events:none;background:#f4f4ff;color:#1a1a24;font-family:var(--pix);font-size:.9em;padding:.7em 1em;border:3px solid #1a1a24;animation:shk .2s steps(2) infinite}
-.uah::before{content:"";position:absolute;left:-1.1em;top:30%;border:.6em solid transparent;border-right:.9em solid #1a1a24}
-.pres.love span{font-family:var(--pix);font-size:1.4em;color:#e0407a;line-height:1.3}
-.pres.love{overflow:visible}.pres .lh{position:absolute;font-style:normal;color:#ff5a8a;font-size:1.5em;text-shadow:0 2px 0 #7a1030;pointer-events:none;animation:lhb 1.4s ease-in-out infinite}
-@keyframes lhb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.35em) scale(1.25)}}
+.bico.bfly{pointer-events:none;right:auto;height:auto;aspect-ratio:4/3;animation:bfly 1.8s both}
+@keyframes bfly{0%{width:0;left:50%;top:50%;transform:translate(-50%,-50%) rotate(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+ 34%{width:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(1440deg)}
+ 62%{width:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(1440deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}
+ 100%{width:4.4em;left:calc(100% - 2.8em);top:calc(var(--bt,3.1em) + 1.65em);transform:translate(-50%,-50%) rotate(1440deg)}}
 .bico .pp{position:absolute;inset:.28em;background:#f4f1e6;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:.14em;padding:.18em;box-sizing:border-box}
 .bico .pp b{grid-column:1/-1;background:#2a2a30;height:.22em;align-self:center}
 .bico .pp i{display:block;border-radius:1px}
@@ -1797,7 +1793,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v219";
+const GAMEVER="v220";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2289,14 +2285,13 @@ const gphT=()=>(performance.now()-S.gph.t0)/1000,gphC=()=>S.gph.tc?(performance.
 function gphTick(){if(!S.gph){S.gph={t0:performance.now()};sfx("whoosh")}const el=gphT(),c=gphC();
   if(el>=GPH.rise&&!S.gph.w){S.gph.w=1;render()}
   if(c>=GPH.flash&&!S.gph.f){S.gph.f=1;sfx("shutter");render()}if(c>=GPH.photo&&!S.gph.s){S.gph.s=1;render()}}
-/* la bacheca arriva: la Jessica la spara con la ragnatela da fuori campo a sinistra */
-const BIN={land:.55,back:1.25,uah:1.35,end:3.1};
-const LOVEH=`<i class="lh" style="left:-6%;top:-30%">♥</i><i class="lh" style="left:20%;top:-45%;animation-delay:-.4s">♥</i><i class="lh" style="left:48%;top:-38%;animation-delay:-.9s">♥</i><i class="lh" style="left:78%;top:-44%;animation-delay:-.2s">♥</i><i class="lh" style="left:100%;top:-10%;animation-delay:-.7s">♥</i><i class="lh" style="left:96%;top:70%;animation-delay:-1.1s">♥</i><i class="lh" style="left:-8%;top:62%;animation-delay:-.5s">♥</i>`;
+/* la bacheca arriva: nasce al centro, cresce ruotando, si ferma mezzo secondo, vola in alto a destra */
+const BIN={end:1.8};
 function binTick(){if(!S.bin){S.bin={t0:performance.now()};sfx("whoosh");render();return}const el=(performance.now()-S.bin.t0)/1000;
-  if(el>=BIN.land&&!S.bin.l){S.bin.l=1;sfx("blip")}if(el>=BIN.uah&&!S.bin.u){S.bin.u=1;sfx("cry");render()}
+  if(el>=.62&&!S.bin.l){S.bin.l=1;sfx("blip")}if(el>=1.15&&!S.bin.w){S.bin.w=1;sfx("whoosh")}
   if(el>=BIN.end&&!S.bin.done){S.bin.done=1;advance()}}
 function binHTML(){if(!S.bin)return"";const el=performance.now()-S.bin.t0,C=BSALE.map(x=>x[3]||"#d8d4c8");
-  return `<div class="bweb" style="animation-delay:-${el}ms"></div><div class="bico bfly" style="animation-delay:-${el}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></div>`+(S.bin.u?`<div class="uah">Uah... Uah!</div>`:"")}
+  return `<div class="bico bfly" style="animation-delay:-${el}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></div>`}
 function gphShoot(){if(!S.gph||S.gph.tc)return;S.gph.tc=performance.now();sfx("blip");render()}
 function gphHTML(){if(!S.gph)return"";if(S.gph.f&&!S.gph.s)return `<div class="gflash"></div>`;if(S.gph.s)return `<div class="gflash out"></div><div class="gph"><div class="ig"><div class="igbar"><i></i></div><div class="igh"><span class="av">G</span><b>giuliappi</b><em>adesso</em></div><img src="${VALFOTO}" alt="Valentino"><div class="igcap">Il nostro Valentino 🎉 #capodanno #ITC</div><div class="igf"><span class="msg">Invia messaggio</span><span>♡</span><span>➤</span></div><div class="flo">${["❤️","👍","❤️","❤️","👍","❤️","👍","❤️","❤️","👍"].map((e,i)=>`<span style="left:${8+((i*37)%80)}%;animation-delay:${(i*.33).toFixed(2)}s;font-size:${1.1+(i%3)*.35}em">${e}</span>`).join("")}</div></div></div><div class="tap">TOCCA PER CONTINUARE</div>`;
   if(S.gph.w&&!S.gph.tc)return `<div class="gchz"><b>GIULIAPPI</b><span>«Valentino, di' cheese!»</span><button class="hb big" id="bqueso" type="button">¡QUEEEEESO!</button></div>`;return""}
@@ -2321,7 +2316,7 @@ function balloon(pid,txt,extra,cls){
   const gl=S.mode==="say"&&S.say&&S.say.glitch&&pid===S.say.pid;
   return `<div class="pres ${isV?"val":""} ${gl?"glitch":""} ${cls||""}" style="left:calc(var(--cx) + var(--cw) * ${left/100})"><img src="${isV?VALIMG():portraitSrc(p)}" alt=""><div><b>${isV?"VALENTINO":esc(p.n.toUpperCase())}</b><span>${esc(txt)}</span>${extra||""}</div></div>`}
 function presHTML(){
-  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();if(b.love)return balloon(b.who,b.txt,LOVEH,"love")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`;return balloon(b.who,b.txt,"",b.urlo?"urlo":"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
+  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?"urlo":"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
   if(S.mode==="say"&&S.say)return balloon(S.say.pid,S.say.txt,(PID[S.say.pid]&&PID[S.say.pid].hang)||/^5[23]/.test(S.say.code||"")?"":`<button class="hb" id="bask" type="button">FAI UNA DOMANDA</button>`)+`<div class="tap">TOCCA LA SCENA PER CHIUDERE</div>`;
   return"";
 }
@@ -3318,7 +3313,7 @@ function noteClick(){const N=S.note;if(N&&N.shown<N.len){N.shown=N.len;clearInte
 const CAF={walk:1.8,pan:2.5,end:3.7};
 function startBackCut(){const x0=S.cafCut&&S.cafCut.vx0||80;S.backCut={t0:performance.now(),vx0:x0};S.vx=x0;S.seq=[];S.mode="explore";render();
   const L=()=>{const J=S.backCut;if(!J||J.done)return;if((performance.now()-J.t0)/1000>=1.2){J.done=1;
-    S.bagSaid=1;S.seq=[{who:"bagnara",txt:"Vai dalla Patty: è sicuramente in una delle aule, ma non ricordo quale. Guarda la bacheca nel corridoio."},{who:"bagnara",txt:"JESSICAAAAA!",urlo:1},{who:"bagnara",txt:"",fx:"bach",now:1},{who:"val",txt:"¡Aurorita!",love:1,now:1}];S.seqI=0;S.seqT=0;S.mode="arrive";render();return}
+    S.bagSaid=1;S.seq=[{who:"bagnara",txt:"Vai dalla Patty: è sicuramente in una delle aule, ma non ricordo quale. Guarda la bacheca nel corridoio."},{who:"bagnara",txt:"",fx:"bach",now:1}];S.seqI=0;S.seqT=0;S.mode="arrive";render();return}
     draw();requestAnimationFrame(L)};requestAnimationFrame(L)}
 function backValDraw(){const J=S.backCut,f=Math.min(1,(performance.now()-J.t0)/1000/1.2),e=f*f*(3-2*f),q=1-e,x=J.vx0+(150-J.vx0)*q,y=NPCY+4+90*q*q,sc=1+1.7*q*q;
   cart(J.vx0+24,NPCY+4);g.save();g.translate(x,y);g.scale(sc,sc);person(0,0,Object.assign({},VAL,{back:1}),f<1);g.restore()}
