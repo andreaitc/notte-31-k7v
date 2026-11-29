@@ -1795,7 +1795,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v223";
+const GAMEVER="v224";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2849,11 +2849,11 @@ function vintHTML(){const V=S.vi;if(V.end||V.hide)return"";if(V.f>=134){const n=
   return`<div class="vbub" style="left:calc(var(--cx) + var(--cw) * .5);top:calc(var(--cy) + var(--ch) * ${top/100})"><span>${esc(cur[1].slice(0,n))}</span></div>`}
 /* MENU IMPOSTAZIONI (ingranaggio) */
 function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-label="Impostazioni">&#9881;</button>`;if(!S.menu)return h;
-  const items=STEPS.map((s,i)=>{const who=s.who?PID[s.who].n:(s.final?"Apertura del Teatrobus":"Teatrobus chiuso");return`<button type="button" class="mj" data-j="${i}"><b>${SC(i)}</b> ${esc(who)} <i>${esc(ROOMS[s.room].n)}</i></button>`}).join("");
+  const items=STEPS.map((s,i)=>{const who=s.who?PID[s.who].n:(s.final?"Apertura del Teatrobus":"Teatrobus chiuso");return`<button type="button" class="mj" data-j="${i}"><b>${SC(i)}</b> ${esc(who)} <i>${esc(ROOMS[s.room].n)}</i></button>`+(i===17?`<button type="button" class="mj" data-x="chiavi"><b>${SCN.chiavi}.c</b> Il quadro delle chiavi <i>Amministrazione</i></button>`:"")}).join("");
   return h+`<div class="ov menu" id="menu"><div class="mh"><span>IMPOSTAZIONI <small style="opacity:.6">${GAMEVER}</small></span><button class="hb" id="bmclose" type="button">CHIUDI</button></div>
     <button type="button" class="go" id="breset">RICOMINCIA DALL'INIZIO</button>
     <p class="ml">SALTA A UNA TAPPA <i>(tutto quello che viene prima è già risolto)</i></p>
-    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="chiavi"><b>47.c</b> Amministrazione: il quadro delle chiavi</button><button type="button" class="mj" data-x="win"><b>60</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>65</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>66</b> Dopo i titoli</button></div></div>`}
+    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>23</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>28</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>29</b> Dopo i titoli</button><button type="button" class="mj" data-x="scossa"><b>31</b> Scossaaa! L'isola</button></div></div>`}
 function jumpTo(i){jumpTo0(i);if(cur().who==="patty"){S.pAule=[];S.pattyAt=null;S.pGvis=0}if(S.step>=PIDX())S.bagSaid=1}
 function jumpTo0(i){hdStop();theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();S.phase="play";S.menu=false;
   S.step=i;S.found=[];if(i>2)S.found.push("b1");if(i>5)S.found.push("b2");if(i>10)S.found.push("b3");if(i>17)S.found.push("chiavi");
@@ -3065,19 +3065,22 @@ function hdDraw(k,t){const cam=Math.sin(t*.15)*30;
 
 /* NUMERI DI SERVIZIO: per indicare a Claude cosa correggere */
 const SERVICE=true;
-const RC={organizzatrici:10,direzione:11,amministrazione:12,biglietteria:13,foyer:14,sala:15,camerini:16,magazzino:17,corridoi:18,cortile:19,lab:20,tin:21,bus:22,sfront:23,sa:24,sg:25,sb:26,sc:27,sd:28,se:29,sf:30,scaffe:31,sottoscala:32};
-const SC=i=>30+i, PC=pid=>100+PEOPLE.findIndex(p=>p.id===pid);
+const RC={organizzatrici:"S1",direzione:"S2",amministrazione:"S3",biglietteria:"S4",foyer:"S5",sala:"S6",camerini:"S7",magazzino:"S8",corridoi:"S9",cortile:"S10",lab:"S11",tin:"S12",bus:"S13",sfront:"S14",sa:"S15",sg:"S16",sb:"S17",sc:"S18",sd:"S19",se:"S20",sf:"S21",scaffe:"S22",sottoscala:"S23"};
+const SC=i=>4+i, PC=pid=>"P"+(PEOPLE.findIndex(p=>p.id===pid)+1);
+/* numerazione delle scene in ordine di gioco: 1 titolo, 2 crawl, 3 corridoio, 4-22 tappe, 23-33 finale; E = easter egg */
+const SCN={mattia:SC(4),william:SC(5),chiavi:SC(17)};
 const QN={pao:1,wa:2,strano:3,radio:3,brin:4,scar:4,foto:5,si:6,start:6};
 function svcCode(){const ph=S.phase;
-  if(ph==="title")return"1";if(ph==="scossa")return S.sf<48?"69":S.sf<75?"69.d":"70."+((S.si||0)+1);if(ph==="vint")return"3";if(ph==="timmy")return"54";if(ph==="brk")return"55";if(ph==="op")return"56";if(ph==="ape")return"57";if(ph==="pac")return"58";if(ph==="bj")return"59";if(ph==="cc")return"60";if(ph==="seats")return"35.s";if(ph==="presepe")return"63";if(ph==="brief")return"2";
-  if(ph==="win")return(S.wf||0)<185?"60":"61";if(ph==="video")return"62";
-  if(ph==="fuga")return S.f<190?"63":"64";if(ph==="end")return"65";
-  if(ph==="post")return(S.pf||0)<36?"66":"67."+(S.pi+1);if(ph==="sgc")return"34.c"+(S.ci+1);if(ph==="sgi")return"34.i";if(ph==="tbc")return"68";
+  if(ph==="title")return"1";if(ph==="brief")return"2";if(ph==="vint")return"3";
+  if(ph==="seats")return SCN.william+".s";if(ph==="sgi")return SCN.mattia+".i";if(ph==="sgc")return SCN.mattia+".c"+(S.ci+1);
+  if(ph==="win")return(S.wf||0)<185?"23":"24";if(ph==="video")return"25";if(ph==="fuga")return S.f<190?"26":"27";if(ph==="end")return"28";
+  if(ph==="post")return(S.pf||0)<36?"29":"30."+(S.pi+1);if(ph==="scossa")return S.sf<48?"31":S.sf<75?"31.d":"32."+((S.si||0)+1);if(ph==="tbc")return"33";
+  if(ph==="timmy")return"E1";if(ph==="brk")return"E2";if(ph==="op")return"E3";if(ph==="ape")return"E4";if(ph==="pac")return"E5";if(ph==="bj")return"E6";if(ph==="cc")return"E7";if(ph==="presepe")return"E8";
   if(ph!=="play")return"";const m=S.mode;
-  if(m==="travel")return"26";if(m==="map")return"27";if(m==="radio")return"50";
+  if(m==="travel")return"V";if(m==="map")return S.bach&&bachecaOn()?"BACHECA":"MAPPA";if(m==="radio")return"RADIO";
   if(m==="talk"&&S.talk)return S.talk.code||"";
   if(m==="look"&&S.note)return S.note.code||"";
-  if(m==="arrive")return S.seqEnd?"51."+(S.seqI+1):RC[S.loc]+".P"+(S.seqI+1);
+  if(m==="arrive")return S.seqEnd?SC(S.step)+".f"+(S.seqI+1):RC[S.loc]+".P"+(S.seqI+1);
   if(m==="say"&&S.say)return S.say.code||"";
   return RC[S.loc]+" · obiettivo "+SC(S.step)+".g"}
 
@@ -3099,7 +3102,7 @@ function hintTail0(pid){const h=hintFor(pid);if(!h)return"";let i;do{i=Math.floo
   return HCON[i]+(isName?h:lc(h))}
 const TACC=["...pi... krrr... ù... f...orte!","An...cora pi...ù f... krrr... orte, mam...mo...letta!","Tut...to qui? krrr... Pro...va...ci an...cora, se... hai co... krrr... raggio!"];
 function circost(pid){if(S.loc==="sg"&&S.sgLook&&["biljana","izzo","caterina","gio","mattia"].includes(pid)&&!S.sgHi){S.sgOpen=S.sgHi?null:"«Ciao Valentino! Che ci fai qui di sera?»";S.sgHi=1;return openTalk(pid)}
-if(pid==="tacconi"&&S.step>6){S.tacN=S.tacN||0;if(S.tacN>=TACC.length){S.tacN=0;startTimmy();return}S.mode="say";S.say={pid,txt:TACC[S.tacN],code:"53."+(S.tacN+1),glitch:1};crackle(2600);voice(TACC[S.tacN],"tac");S.tacN++;render();return}
+if(pid==="tacconi"&&S.step>6){S.tacN=S.tacN||0;if(S.tacN>=TACC.length){S.tacN=0;startTimmy();return}S.mode="say";S.say={pid,txt:TACC[S.tacN],code:"E1."+(S.tacN+1),glitch:1};crackle(2600);voice(TACC[S.tacN],"tac");S.tacN++;render();return}
 const t=hintFor(pid);if(t)S.sgOpen="«"+t.replace(/^«|»$/g,"")+"»";openTalk(pid)}
 
 /* INTERROGATORIO: fascia 1 chi parla, fascia 2 Valentino, fascia 3 le domande */
@@ -3228,7 +3231,7 @@ function radioHTML(){const R=S.radio;const lines=RADIO_TXT.slice(0,R.i).concat(R
   return `<div class="ov radio"><div class="wt"><div class="ant"></div><div class="lcd">CH 14 <i class="${R.end?"":"blink"}">●</i></div><div class="spk"></div></div>
    <div class="rtx">${lines.map(l=>`<p class="${l==="BONK!"?"bonk":""}">${esc(l)}</p>`).join("")}${R.end?`<button class="go" id="brdone" type="button">SPEGNI LA RADIOLINA &gt;</button>`:""}</div></div>`}
 function endRadio(){const s=cur();S.found.push("b2");S.step++;S.sub=false;S.radio=null;sfx("clue");
-  S.note={t1:ITEMS.b2.t1,txt:s.post,th:"La signora en rojo...",clue:"b2",code:"50.n"};S.mode="look";render();newGoal()}
+  S.note={t1:ITEMS.b2.t1,txt:s.post,th:"La signora en rojo...",clue:"b2",code:SC(5)+".n"};S.mode="look";render();newGoal()}
 const SILWAV="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";let UNL=0;function unlockAudio(){try{if(SND){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running"){AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}}catch(e){}
   if(unlockAudio.el&&unlockAudio.el.paused&&S&&S.phase!=="video")unlockAudio.el.play().catch(()=>{});
   if(UNL)return;UNL=1;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
