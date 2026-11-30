@@ -1757,7 +1757,6 @@ function busWall(){
     r(x,60,w,74,"#4a4d58");for(let k=0;k<w;k+=9){const hh=70+((k*7+i*13)%6);r(x+k,60,3,hh,"#5d616d");r(x+k+1,60,1,hh,"#6c707c");r(x+k+5,60,2.4,hh,"#3a3d46");r(x+k+7.4,60,1.6,hh,"#444751")}
     r(x,60,w,2.4,"#3a3c44");for(let k=4;k<w;k+=9)poly([[x+k-2,62],[x+k+2,62],[x+k,67]],"#3e414a");
     r(x,131+(i%2),w,3,"#2c2e35")});
-  al(.8,()=>r(331,61,1.5,66,"#8ad8f0"));
   for(const x of[46,148,250,350]){r(x-2,60,6,76,"#1c1a1a");disc(x+1,66,2.6,"#c8ccd4");disc(x+1,66,1.5,"#3a3c44")}
   r(0,134,384,16,"#24202a");al(.25,()=>r(60,138,200,8,"#5a3a6a"));
   const bench=(x0,x1,top,low)=>{r(x0,top,x1-x0,7,"#e0141a");r(x0,top,x1-x0,1.4,"#ff4a3a");for(let x=x0+40;x<x1;x+=52)r(x,top+1,.6,6,"#a80c12");
@@ -1804,7 +1803,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v227";
+const GAMEVER="v228";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
