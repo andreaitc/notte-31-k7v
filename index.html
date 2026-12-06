@@ -695,7 +695,7 @@ function sfx(n){ if(!SND) return; try{
     o.type="sawtooth";f.type="bandpass";f.frequency.value=1100;f.Q.value=1.4;const a=t+d;
     o.frequency.setValueAtTime(420,a);o.frequency.linearRampToValueAtTime(640,a+L*.35);o.frequency.linearRampToValueAtTime(470,a+L);
     v.frequency.value=9;vg.gain.value=18;v.connect(vg);vg.connect(o.frequency);
-    gg.gain.setValueAtTime(0,a);gg.gain.linearRampToValueAtTime(.16,a+.05);gg.gain.setValueAtTime(.16,a+L*.7);gg.gain.linearRampToValueAtTime(0,a+L);
+    gg.gain.setValueAtTime(0,a);gg.gain.linearRampToValueAtTime(S.loc==="tin"?.05:.16,a+.05);gg.gain.setValueAtTime(S.loc==="tin"?.05:.16,a+L*.7);gg.gain.linearRampToValueAtTime(0,a+L);
     o.connect(f);f.connect(gg);gg.connect(AC.destination);o.start(a);v.start(a);o.stop(a+L+.05);v.stop(a+L+.05)})}
   if(n==="step"){tone(220,t,.05,"square",.04);tone(170,t+.09,.05,"square",.04)}
   if(n==="talk"){tone(440,t,.06,"square",.04);tone(520,t+.08,.06,"square",.04);tone(470,t+.16,.06,"square",.04)}
@@ -1809,7 +1809,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v238";
+const GAMEVER="v239";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2283,7 +2283,7 @@ function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presNam
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
-  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="rise"&&S.mode==="arrive"){if(!S.risc||!S.risc.done)return;S.risc=null}else if(cb&&cb.fx==="bino"&&S.mode==="arrive"){if(!S.binoc||!S.binoc.done)return;S.binoc=null}else if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
+  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="res"&&S.mode==="arrive"){if(!S.resc||!S.resc.done)return;S.resc=null}else if(cb&&cb.fx==="rise"&&S.mode==="arrive"){if(!S.risc||!S.risc.done)return;S.risc=null}else if(cb&&cb.fx==="bino"&&S.mode==="arrive"){if(!S.binoc||!S.binoc.done)return;S.binoc=null}else if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
   if(!presReady()){S.vx=stopX();const b0=S.seq[S.seqI];if(b0&&b0.call)S.called[b0.call]=30;render();return}
   S.seqI++;S.seqT=0;sfx("blip");const nb=S.seq[S.seqI];if(nb&&nb.urlo)sfx("shout");if(nb&&nb.turn)S.turned=Object.assign({},S.turned,{[nb.who]:1});if(nb&&nb.call&&S.called[nb.call]==null){S.called[nb.call]=0;sfx("whoosh")}
   if(S.seqI>=S.seq.length&&S.exitG){S.exitG=0;S.walkOut={to:FROMR[S.loc]?440:-60};S.mode="walk";render();return}
@@ -2339,7 +2339,7 @@ function balloon(pid,txt,extra,cls){
   const gl=S.mode==="say"&&S.say&&S.say.glitch&&pid===S.say.pid;
   return `<div class="pres ${isV?"val":""} ${gl?"glitch":""} ${cls||""}" style="left:calc(var(--cx) + var(--cw) * ${left/100})"><img src="${isV?VALIMG():portraitSrc(p)}" alt=""><div><b>${isV?"VALENTINO":esc(p.n.toUpperCase())}</b><span>${esc(txt)}</span>${extra||""}</div></div>`}
 function presHTML(){
-  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino"||b.fx==="rise")return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
+  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino"||b.fx==="rise"||b.fx==="res")return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
   if(S.mode==="say"&&S.say)return balloon(S.say.pid,S.say.txt,(PID[S.say.pid]&&PID[S.say.pid].hang)||/^5[23]/.test(S.say.code||"")?"":`<button class="hb" id="bask" type="button">FAI UNA DOMANDA</button>`)+`<div class="tap">TOCCA LA SCENA PER CHIUDERE</div>`;
   return"";
 }
@@ -3042,17 +3042,17 @@ const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scen
   {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: le polpette sono pronte."},{who:"stella",txt:"CLIOOO! Polpette!"},
   {who:"clio",txt:"Polpette? Arrivo!",call:"clio"},
   {who:"stella",txt:"Valentino! Paolucci? Da lassù l'ho visto verso le otto e mezza, con la signora in rosso, diretti in fondo al cortile. Si è girato verso il foyer e ha fatto un segno, tipo “fotografami”."},
-  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"rise",now:1},{who:"martina",txt:"Adesso vattene, che ho bisogno di concentrarmi per scoprire il ladro.",bino:1,now:1},{who:"martina",txt:"",fx:"aur",now:1}];
+  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"rise",now:1},{who:"martina",txt:"Adesso vattene, che ho bisogno di concentrarmi per scoprire il ladro.",bino:1,now:1},{who:"martina",txt:"",fx:"aur",now:1},{who:"martina",txt:"Cosa è stato?",now:1},{who:"val",txt:"Nada. Rumori dal PalaJuri.",now:1},{who:"val",txt:"(¡Aurorita! ♥)",now:1},{who:"martina",txt:"",fx:"res",now:1}];
 /* Martina scruta col binocolo a sinistra e a destra */
 function binoTick(){if(!S.binoc){S.binoc={t0:performance.now()};return}if((performance.now()-S.binoc.t0)/1000>=3.4&&!S.binoc.done){S.binoc.done=1;advance()}}
 const binoOn=()=>S.loc==="tin";
 function binoDraw(p){const dir=[-1,0,1,0][(F>>3)%4],x=p.x,y=NPCY,c=p.c,sk=c.skin||"#e8b896",bo=c.body||"#444";
-  const ae=S.aurc?(performance.now()-S.aurc.t0)/1000:-1;
-  if(ae>=AUR.low&&ae<AUR.resume){/* abbassa il binocolo, ferma, in ascolto */
+  const ae=S.aurc?(performance.now()-S.aurc.t0)/1000:S.marLow?AUR.low+5:-1;
+  if(S.marLow){/* abbassa il binocolo, ferma, in ascolto */
     const bl=((ae-AUR.low)%1.1)>.95;person(x,y,Object.assign({},c,{gaze:0,noArm:1,shut:bl}),false);
     g.lineCap="round";for(const[w,col]of[[3.6,OL],[2.6,bo]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+4,y-24);g.lineTo(x+7,y-17);g.moveTo(x+16,y-24);g.lineTo(x+13,y-17);g.stroke()}g.lineCap="butt";
     box(x+5,y-19.5,4.6,5,"#1a1a1e");box(x+10.4,y-19.5,4.6,5,"#1a1a1e");r(x+9.6,y-18,.8,2,"#2a2a30");r(x+5.6,y-16.4,2.6,2.6,sk);r(x+11.8,y-16.4,2.6,2.6,sk);
-    if(ae>=AUR.low+.3&&ae<AUR.resume-.2){const qy=y-52-((F>>2)%2);txt("?",x+5,qy,9,"#ffd23c");txt("?",x+15,qy-4,7,"#ffd23c")}return}
+    if(S.aurc&&ae>=AUR.low+.3){const qy=y-52-((F>>2)%2);txt("?",x+5,qy,9,"#ffd23c");txt("?",x+15,qy-4,7,"#ffd23c")}return}
   person(x,y,Object.assign({},c,{gaze:dir,noArm:1}),false);
   const arms=(a,b)=>{g.lineCap="round";for(const[w,col]of[[3.6,OL],[2.6,bo]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+4,y-24);g.lineTo(a[0],a[1]);g.moveTo(x+16,y-24);g.lineTo(b[0],b[1]);g.stroke()}g.lineCap="butt"};
   if(dir===0){/* binocolo di fronte, davanti agli occhi */
@@ -3066,11 +3066,12 @@ function binoDraw(p){const dir=[-1,0,1,0][(F>>3)%4],x=p.x,y=NPCY,c=p.c,sk=c.skin
     r(x+25.4,y-35.6,.9,2.4,"#8ad8f0");r(x+25.4,y-32.6,.9,2.4,"#6ab8d8");
     r(x+13,y-31.4,2.8,3,sk);r(x+20.8,y-31.4,2.8,3,sk);g.restore()}}
 /* da destra, fuori campo: Aurora piange, la ragnatela di Jessica ruba una polpetta, gnam gnam, rutto */
-const AUR=(()=>{const d=0,o={cry:.2,ssh:1.7,web:3.4,hit:3.8,pull:4.15,back:4.7,gnam:4.9,burp:6.4,low:6.6,resume:9.4,end:10.1};for(const k in o)o[k]+=d;o.rise=0;return o})(),AURP=[128,141],AURX=392,AURY=118;
+const AUR=(()=>{const d=0,o={cry:.2,ssh:1.7,web:3.4,hit:3.8,pull:4.15,back:4.7,gnam:4.9,burp:6.4,low:6.6,resume:99,end:8.4};for(const k in o)o[k]+=d;o.rise=0;return o})(),AURP=[128,141],AURX=392,AURY=118;
+function resTick(){if(!S.resc){S.resc={t0:performance.now()};S.marLow=0;return}if((performance.now()-S.resc.t0)/1000>=.8&&!S.resc.done){S.resc.done=1;advance()}}
 function riseTick(){if(!S.risc){S.risc={t0:performance.now()};S.risen=F;sfx("whoosh");return}if((performance.now()-S.risc.t0)/1000>=1.8&&!S.risc.done){S.risc.done=1;advance()}}
 function aurTick(){if(!S.aurc){S.aurc={t0:performance.now()};return}const c=S.aurc,el=(performance.now()-c.t0)/1000;
   if(el>=AUR.cry&&!c.c){c.c=1;sfx("cry")}if(el>=AUR.web&&!c.w){c.w=1;sfx("whoosh")}if(el>=AUR.hit&&!c.h){c.h=1;sfx("blip")}
-  if(el>=AUR.gnam&&!c.g){c.g=1;sfx("talk")}if(el>=AUR.burp&&!c.b){c.b=1;sfx("burp")}if(el>=AUR.end&&!c.done){c.done=1;advance()}}
+  if(el>=AUR.gnam&&!c.g){c.g=1;sfx("talk")}if(el>=AUR.burp&&!c.b){c.b=1;sfx("burp")}if(el>=AUR.low&&!S.marLow)S.marLow=1;if(el>=AUR.end&&!c.done){c.done=1;advance()}}
 function aurDraw(){const c=S.aurc;if(!c)return;const el=(performance.now()-c.t0)/1000,[px,py]=AURP;
   const bub=(t,sz,w,shake)=>{const j=shake?((F%2)?1:-1):0,bx=376-w/2+j,by=88;box(bx-w/2,by-11,w,20,"#f4f4ff");poly([[bx+w/2,by-2],[bx+w/2+10,by+2],[bx+w/2,by+5]],"#f4f4ff");txt(t,bx,by+3.5,sz,"#1a1a24")};
   if(el>=AUR.cry&&el<AUR.ssh)bub(el<AUR.cry+.7?"Ue...":"Ue... Ue!",9,92);
@@ -3290,7 +3291,7 @@ function tick(){F++;if(S.phase==="play"&&S.loc==="sfront"&&S.sub&&curRoom()==="s
   if(S.phase==="play"&&S.mode==="walk"&&S.walkOut&&Math.abs(S.vx-S.walkOut.to)<1){S.walkOut=null;enter("sg")}
   if(S.phase==="play"&&S.mode==="travel"){S.travel.f++;if(S.travel.f>(calmo?3:28)){const k=S.travel.to;S.travel=null;enter(k)}}
   if(S.phase==="play"&&S.mode==="arrive"&&presReady()){
-    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="rise")riseTick();else if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
+    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="res")resTick();else if(b&&b.fx==="rise")riseTick();else if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
   if(S.phase==="fuga"){if(calmo&&S.f<190)S.f=190;S.f++;if(S.f===24)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192)render();if(S.f>=268){S.phase="end";if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
   draw()}
 
