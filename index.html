@@ -466,7 +466,7 @@ const ROOMS = {
       greet:["Valentino, finalmente uno che lavora.","Qui aspettiamo tutti il discorso. Io intanto ascolto Marracash."],again:["Il panettone è sempre lì. Io pure."],
       foto:"«Paolucci? Mi ha detto: tieni d'occhio la porta. Poi dalla porta è uscito lui.»",
       strano:"«È entrato una donna con l'impermeabile rosso, senza biglietto. Gli hanno detto “prego, presidente”. Io ho pensato: guarda, è tornato.»",
-      aiuto:"«Se vuoi aiutare, guarda il tavolo del buffet. Qualcuno ci ha frugato. Non solo io.»"}),P("martina","Martina","organizzazione",{body:"#444",hair:"#222"},140,{greet:["Valentino! Il buffet quest'anno lo facciamo qui nel tendone. Sto sistemando le polpette.","Trecento polpette. Le ho contate. Due volte."],again:["Le polpette sono quasi pronte. Quasi."],wa:"«Mezzano? Io leggo “mezzo chilo”. Di polpette.»",strano:"«Strano? Qualcuno ha già mangiato sei polpette. Sei! E il buffet non è ancora aperto.»",brin:"«Cin cin! Con una polpetta, però.»"}),P("giuliappi","Giuliappi","ufficio stampa",{body:"#7a5a3a",hair:"#1a1a20"},228,{greet:["Valentino! Sorridi, sto facendo una storia per i social.", "Fatta! Stasera ne ho fatte trecento: duecentonovanta sono sfocate, ma dieci sono capolavori. Questa è una delle dieci."],again:["Ancora qui, Valentino? La tua foto sta andando fortissimo.","Valentino! La tua foto ha già quaranta like. Sei la star della serata."],foto:"«Paolucci? Ho tre storie pronte con lui che fa il discorso. Se non arriva le pubblico lo stesso.»",strano:"«Ho fatto una foto al foyer alle nove. Sullo sfondo c'è un cappello rosso. Ingrandisco... sfocato. Come sempre i cattivi.»"})],
+      aiuto:"«Se vuoi aiutare, guarda il tavolo del buffet. Qualcuno ci ha frugato. Non solo io.»"}),P("martina","Martina","organizzazione",{body:"#444",hair:"#222"},140,{greet:["Valentino, stai lontano dal buffet! Qualcuno mi ruba le polpette e io non mi muovo da qui.","Erano trecento. Le ho contate due volte. Adesso sono meno."],again:["Sono di guardia. Nessuno tocca le polpette."],wa:"«Mezzano? Io leggo “mezzo chilo”. Di polpette.»",strano:"«Strano? Qualcuno ha già mangiato sei polpette. Sei! E il buffet non è ancora aperto.»",brin:"«Cin cin! Con una polpetta, però.»"}),P("giuliappi","Giuliappi","ufficio stampa",{body:"#7a5a3a",hair:"#1a1a20"},228,{greet:["Valentino! Sorridi, sto facendo una storia per i social.", "Fatta! Stasera ne ho fatte trecento: duecentonovanta sono sfocate, ma dieci sono capolavori. Questa è una delle dieci."],again:["Ancora qui, Valentino? La tua foto sta andando fortissimo.","Valentino! La tua foto ha già quaranta like. Sei la star della serata."],foto:"«Paolucci? Ho tre storie pronte con lui che fa il discorso. Se non arriva le pubblico lo stesso.»",strano:"«Ho fatto una foto al foyer alle nove. Sullo sfondo c'è un cappello rosso. Ingrandisco... sfocato. Come sempre i cattivi.»"})],
     objs:[{n:"il tavolino",b:[224,128,36,22],txt:"Il buffet quest'anno è nel tendone. Sul tavolino nero del foyer è rimasto solo un panettone, da solo, aperto.",th:"Povero panettone."},{n:"la bacheca",b:[28,92,78,30],txt:"La bacheca della stagione. Tre locandine. Su una, qualcuno ha disegnato a penna un cappello rosso.",th:"Otra volta el cappello."},{n:"il distributore",b:[214,96,35,50],txt:"Il distributore automatico. Valentino ci mette una moneta. Il distributore se la tiene.",th:"Ladrón."},{n:"i due gatti",b:[2,166,40,26],txt:()=>S.catOk?"Marra e Cash, i gatti di Mario, dormono vicini come se niente fosse.":"Due gatti neri si azzuffano in un angolo. Da un bel po'.",th:"Gattos. Miau."},{n:"l'orologio",b:[58,58,20,20],txt:()=>`Sono le ${hhmm(S.t)}. L'orologio del foyer va avanti di due minuti, come sempre.`,th:"Tic, tac."},{n:"la porta a vetri",b:[343,40,41,160],txt:"Fuori, la nebbia. In fondo al cortile, il Teatrobus ha una luce accesa.",th:"¿Una luce en el autobús?"}]},
   biglietteria:{n:"Biglietteria",m:"Bigliett.",z:"itc",wall:"#2a4a5a",
     ppl:[P("gloria","Gloria","organizzazione",{body:"#c05a8a",hair:"#8a2a1a"},186,{
@@ -686,6 +686,10 @@ function nuova(){
 function tone(f,t,d,type,v,f2){const o=AC.createOscillator(),gg=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+d);gg.gain.setValueAtTime(v,t);gg.gain.linearRampToValueAtTime(0,t+d);o.connect(gg);gg.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function sfx(n){ if(!SND) return; try{
   AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime;
+  if(n==="burp"){const o=AC.createOscillator(),f=AC.createBiquadFilter(),gg=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
+    o.type="sawtooth";o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(62,t+.7);l.type="square";l.frequency.value=31;lg.gain.value=22;l.connect(lg);lg.connect(o.frequency);
+    f.type="lowpass";f.frequency.value=650;f.Q.value=4;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(.32,t+.05);gg.gain.setValueAtTime(.3,t+.45);gg.gain.exponentialRampToValueAtTime(.001,t+.75);
+    o.connect(f);f.connect(gg);gg.connect(AC.destination);o.start(t);l.start(t);o.stop(t+.8);l.stop(t+.8);return}
   if(n==="cry"){[[0,.42],[.7,.5]].forEach(([d,L])=>{const o=AC.createOscillator(),f=AC.createBiquadFilter(),gg=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
     o.type="sawtooth";f.type="bandpass";f.frequency.value=1100;f.Q.value=1.4;const a=t+d;
     o.frequency.setValueAtTime(420,a);o.frequency.linearRampToValueAtTime(640,a+L*.35);o.frequency.linearRampToValueAtTime(470,a+L);
@@ -1690,6 +1694,7 @@ function draw(){
     else if(S.backCut&&!S.backCut.done&&k==="sfront")backValDraw();
     else{const vy=k==="bus"?NPCY+8:NPCY+4;if(k!=="scaffe")cart(S.vx+24,vy);person(S.vx,vy,k==="scaffe"?Object.assign({},VAL,{back:1}):VAL,S.vx!==s);}
     if(k==="organizzatrici"&&S.jc&&!S.jc.done)jessCut(PID.jessica,1);
+    if(k==="tin"&&S.aurc)aurDraw();
     auleScene(k,true);
     if(R.z==="fuori"&&k!=="tin")fog();
     const lk=k==="cortile"?"cortileL":k==="bus"?"bus"+(S.found.length===3?1:0):k;light(lk,k==="cortile"?SPEC2.cortileL:(spec(k)||SPEC2[k]));
@@ -1803,7 +1808,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v228";
+const GAMEVER="v229";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1994,7 +1999,7 @@ const STEPS=[
   open:"«Valentino. Hai bisogno di qualcosa?»",
   say:"«Ma perché hai una foto di Stella? Vabbè, comunque... forse è dentro. Chiedi a Martina, sta preparando il buffet.»",say2:{who:"irene",txt:"«Io sono più preoccupata che ne abbia una di Paolucci!!»"},th:"Meglio que no espiego."},
  {room:"tin",who:"martina",goal:"Entra nel tendone e chiedi a Martina",tell:"Martina è dentro il tendone, al buffet. Entra dalla porta.",yes:"Mostra la foto di Stella",
-  open:"«Valentino! Ferma lì: le polpette non si toccano. Sono trecento e le ho contate due volte.»",ov:"Ni una, lo juro. Las miro solamente.",
+  open:"«Valentino! Stai lontano dal buffet! Qualcuno mi sta rubando le polpette e io sono qui di guardia. Erano trecento: ne mancano dodici.»",ov:"¡Yo no fui! Ni una, lo juro.",
   say:"«Stella? Certo! È lassù, in cima ai tessuti. Aspetta, la chiamo io.»",th:"¿Lassù en alto? ¡Madonna santa!",call:1},
  {room:"foyer",who:"giuliappi",goal:"Nel foyer: chiedi a Giuliappi le foto della serata",tell:"Giuliappi, nel foyer, ha fatto foto tutta la sera.",give:"b3",media:"photo",yes:"Chiedi le foto della serata",
   open:"«Valentino! Sei tornato? La tua foto ha già venti like. Ti serve qualcosa?»",ov:"Las fotos... de esta noce...",
@@ -2276,7 +2281,7 @@ function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presNam
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
-  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
+  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
   if(!presReady()){S.vx=stopX();const b0=S.seq[S.seqI];if(b0&&b0.call)S.called[b0.call]=30;render();return}
   S.seqI++;S.seqT=0;sfx("blip");const nb=S.seq[S.seqI];if(nb&&nb.urlo)sfx("shout");if(nb&&nb.turn)S.turned=Object.assign({},S.turned,{[nb.who]:1});if(nb&&nb.call&&S.called[nb.call]==null){S.called[nb.call]=0;sfx("whoosh")}
   if(S.seqI>=S.seq.length&&S.exitG){S.exitG=0;S.walkOut={to:FROMR[S.loc]?440:-60};S.mode="walk";render();return}
@@ -2332,7 +2337,7 @@ function balloon(pid,txt,extra,cls){
   const gl=S.mode==="say"&&S.say&&S.say.glitch&&pid===S.say.pid;
   return `<div class="pres ${isV?"val":""} ${gl?"glitch":""} ${cls||""}" style="left:calc(var(--cx) + var(--cw) * ${left/100})"><img src="${isV?VALIMG():portraitSrc(p)}" alt=""><div><b>${isV?"VALENTINO":esc(p.n.toUpperCase())}</b><span>${esc(txt)}</span>${extra||""}</div></div>`}
 function presHTML(){
-  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?"urlo":"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
+  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur")return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?"urlo":"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
   if(S.mode==="say"&&S.say)return balloon(S.say.pid,S.say.txt,(PID[S.say.pid]&&PID[S.say.pid].hang)||/^5[23]/.test(S.say.code||"")?"":`<button class="hb" id="bask" type="button">FAI UNA DOMANDA</button>`)+`<div class="tap">TOCCA LA SCENA PER CHIUDERE</div>`;
   return"";
 }
@@ -3035,7 +3040,24 @@ const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scen
   {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: le polpette sono pronte."},{who:"stella",txt:"CLIOOO! Polpette!"},
   {who:"clio",txt:"Polpette? Arrivo!",call:"clio"},
   {who:"stella",txt:"Valentino! Paolucci? Da lassù l'ho visto verso le otto e mezza, con la signora in rosso, diretti in fondo al cortile. Si è girato verso il foyer e ha fatto un segno, tipo “fotografami”."},
-  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."}];
+  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"aur",now:1}];
+/* da destra, fuori campo: Aurora piange, la ragnatela di Jessica ruba una polpetta, gnam gnam, rutto */
+const AUR={web:1.8,hit:2.2,pull:2.55,back:3.1,gnam:3.3,burp:4.9,end:6.4},AURP=[128,141],AURX=392,AURY=118;
+function aurTick(){if(!S.aurc){S.aurc={t0:performance.now()};return}const c=S.aurc,el=(performance.now()-c.t0)/1000;
+  if(el>=.2&&!c.c){c.c=1;sfx("cry")}if(el>=AUR.web&&!c.w){c.w=1;sfx("whoosh")}if(el>=AUR.hit&&!c.h){c.h=1;sfx("blip")}
+  if(el>=AUR.gnam&&!c.g){c.g=1;sfx("talk")}if(el>=AUR.burp&&!c.b){c.b=1;sfx("burp")}if(el>=AUR.end&&!c.done){c.done=1;advance()}}
+function aurDraw(){const c=S.aurc;if(!c)return;const el=(performance.now()-c.t0)/1000,[px,py]=AURP;
+  const bub=(t,sz,w,shake)=>{const j=shake?((F%2)?1:-1):0,bx=376-w/2+j,by=88;box(bx-w/2,by-11,w,20,"#f4f4ff");poly([[bx+w/2,by-2],[bx+w/2+10,by+2],[bx+w/2,by+5]],"#f4f4ff");txt(t,bx,by+3.5,sz,"#1a1a24")};
+  if(el<AUR.web)bub(el<1?"Ue...":"Ue... Ue!",9,92);
+  let tip=null,carry=false;
+  if(el>=AUR.web&&el<AUR.hit){const k=(el-AUR.web)/(AUR.hit-AUR.web);tip=[AURX+(px-AURX)*k,AURY+(py-AURY)*k]}
+  else if(el>=AUR.hit&&el<AUR.pull){tip=[px,py];carry=true}
+  else if(el>=AUR.pull&&el<AUR.back){const k=(el-AUR.pull)/(AUR.back-AUR.pull),e=k*k;tip=[px+(AURX-px)*e,py+(AURY-py)*e];carry=true}
+  if(tip){const[tx,ty]=tip;g.strokeStyle="#ffffff";g.lineWidth=1.3;g.beginPath();g.moveTo(AURX,AURY);g.lineTo(tx,ty);g.stroke();
+    for(let k=1;k<5;k++){const qx=AURX+(tx-AURX)*k/5,qy=AURY+(ty-AURY)*k/5;r(qx-.3,qy-1.6,.6,3.2,"#d8d8e8")}
+    r(tx-2,ty-.3,4,.6,"#f4f4ff");r(tx-.3,ty-2,.6,4,"#f4f4ff");if(carry){disc(tx,ty+2.5,2.6,"#8a4a22");disc(tx-.8,ty+1.7,.9,"#a8642e")}}
+  if(el>=AUR.gnam&&el<AUR.burp)bub((F>>2)%2?"Gnam gnam...":"Gnam... gnam",8,110);
+  if(el>=AUR.burp&&el<AUR.end-.2)bub("BUUURP!",12,104,true)}
 function startCall(){S.mode="arrive";S.seq=CALL.slice();S.seqI=0;S.seqT=0;sfx("shout");S.seqEnd="goal";S.vx=Math.max(S.vx,stopX());render()}
 
 /* LA RADIOLINA */
@@ -3242,7 +3264,7 @@ function tick(){F++;if(S.phase==="play"&&S.loc==="sfront"&&S.sub&&curRoom()==="s
   if(S.phase==="play"&&S.mode==="walk"&&S.walkOut&&Math.abs(S.vx-S.walkOut.to)<1){S.walkOut=null;enter("sg")}
   if(S.phase==="play"&&S.mode==="travel"){S.travel.f++;if(S.travel.f>(calmo?3:28)){const k=S.travel.to;S.travel=null;enter(k)}}
   if(S.phase==="play"&&S.mode==="arrive"&&presReady()){
-    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
+    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
   if(S.phase==="fuga"){if(calmo&&S.f<190)S.f=190;S.f++;if(S.f===24)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192)render();if(S.f>=268){S.phase="end";if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
   draw()}
 
