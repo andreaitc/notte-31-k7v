@@ -1686,7 +1686,7 @@ function draw(){
     else{layer("room_"+k,()=>STUDIO[k]?STUDIO[k]():room(k));if(!STUDIO[k])roomAnim(k);if(k==="tin")firePot(318,198);auleScene(k,false)}
     if(k==="foyer")cats();
     const s=stopX();if(S.vx<s)S.vx=Math.min(s,S.vx+(calmo?400:7));else if(S.vx>s)S.vx=Math.max(s,S.vx-(calmo?400:7));
-    const spk=S.mode==="arrive"&&S.seq[S.seqI]&&presReady()?S.seq[S.seqI].who:(S.mode==="say"&&S.say?S.say.pid:null);if(spk&&spk!=="val"){const[hx,hy]=headPos(spk);for(let yy=62;yy<hy-4;yy+=4)r(hx-.5,yy,1,2,"#f4f4ff")}
+    const spk=S.mode==="arrive"&&S.seq[S.seqI]&&S.seq[S.seqI].txt&&presReady()?S.seq[S.seqI].who:(S.mode==="say"&&S.say?S.say.pid:null);if(spk&&spk!=="val"){const[hx,hy]=headPos(spk);for(let yy=62;yy<hy-4;yy+=4)r(hx-.5,yy,1,2,"#f4f4ff")}
     if(k==="sg"){al(.18,()=>poly([[228,34],[236,46],[150,198],[-6,198]],"#fff3c8"));al(.25,()=>{g.fillStyle="#fff3c8";g.beginPath();g.ellipse(68,196,66,10,0,0,6.3);g.fill()})}
     R.ppl.filter(p=>!gone(p.id)).forEach(p=>{if(p.id==="jessica"&&S.jc&&!S.jc.done){jessCut(p,0);return}if(p.screen)screenFace(p);else if(p.hang){const cf=S.called[p.id],dr=S.risen?Math.min(1,(F-S.risen)/18):cf!=null&&cf<30?Math.max(0,1-cf/26):0,sy=NPCY-46+Math.sin(F/6)*1.5-dr*dr*(S.risen?240:120);r(p.x+9,0,2,sy-36,"#d0203a");r(p.x+9.5,0,.5,sy-36,"#ff6a7a");person(p.x,sy,p.c,false);r(p.x+9,sy-24,2,22,"#d0203a")}else if(p.id==="martina"&&binoOn())binoDraw(p);else if(p.id==="cristina"&&S.loc==="direzione")person(p.x,NPCY,!(S.turned&&S.turned.cristina)&&S.visited.direzione?Object.assign({},p.c,{back:1}):p.c,false);else if(p.id==="micaela"&&S.loc==="direzione"){const sw=Math.floor(performance.now()/1600)%2,dm=()=>{person(0,NPCY,Object.assign({},p.c,{tel:1}),false);phone(0,NPCY,p.c);const ty=NPCY-25;r(-.5,ty+10.5,4,6,OL);r(0,ty+11,3,5,"#1a1a24");r(.4,ty+11.6,2.2,2,"#5ee6ff")};g.save();if(sw){g.translate(p.x+20,0);g.scale(-1,1)}else g.translate(p.x,0);dm();g.restore()}else if(sgFight()&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")){const i=p.id==="biljana"?0:p.id==="izzo"?1:2,j=Math.sin(F*1.3+i*2)*1.4,hop=-Math.abs(Math.sin(F/3+i))*3,dir=i===0?1:i===2?-1:((F>>4)%2?1:-1);personSide(p.x+j,NPCY+hop,p.c,dir,(F>>2)%3===i)}else person(p.x,NPCY-plift(p),S.loc==="sg"&&S.sgLook&&S.mode==="arrive"&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")?Object.assign({},p.c,{gaze:1}):p.c,false)});
     if(k==="sg"){const tY=NPCY-15;r(266,tY+3,2,16,"#3a2a20");r(342,tY+3,2,16,"#3a2a20");box(262,tY,86,4,"#6a4a38");r(262,tY+4,86,1,"#3a2a20");box(294,tY-2,22,2,"#f4f4ec");r(322,tY-3,10,3,"#2a2a30");
@@ -1809,7 +1809,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v235";
+const GAMEVER="v236";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2097,7 +2097,7 @@ function enter(k){S.bachT0=0;if(k==="lab"&&PID.carlo)PID.carlo.x=S.step>=12?244:
   if(SCLINE[k]&&!(PID.patty&&R.ppl.includes(PID.patty)&&!gone("patty"))){const[w,L]=SCLINE[k];S.seq=L.map(t=>({who:w,txt:t})).concat(S.seq)}
   if(S.pattyAt===k&&cur().who==="patty"&&!S.heard[S.step])S.seq=[{who:"patty",txt:"Ciao Valentino! Mi dicono che mi stavi cercando."}];
   if(k==="sg"&&S.step<=PIDX())S.seq=[{who:"val",txt:"La sala G. Vacía. ¿Dónde están todos?"}];
-  if(k==="tin"&&cur().who==="martina"&&!S.marIn){S.marIn=1;S.seq=[{who:"martina",txt:"ALTOLÀ! Guai a te se ti avvicini alle polpette!",urlo:1,sm:1},{who:"martina",txt:"È la quarta volta che le conto e continuano a sparire."},{who:"martina",txt:"",fx:"bino",now:1}]}
+  if(k==="tin"&&cur().who==="martina"&&!S.marIn){S.marIn=1;S.seq=[{who:"martina",txt:"ALTOLÀ! Guai a te se ti avvicini alle polpette!",urlo:1,sm:1},{who:"martina",txt:"È la quarta volta che le conto e continuano a sparire."}]}
   if(k==="sg"&&!S.sgcDone&&S.step>PIDX()){S.sgcDone=1;S.vx=80;S.seq=[];S.mode="explore";startSgi();return}
   S.seqI=0;S.seqT=0;sfx("step");if(!S.seq.length)S.mode="explore";render();
 }
@@ -2283,7 +2283,7 @@ function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presNam
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
-  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="bino"&&S.mode==="arrive"){if(!S.binoc||!S.binoc.done)return;S.binoc=null}else if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
+  {const cb=S.seq[S.seqI];if(cb&&cb.fx==="rise"&&S.mode==="arrive"){if(!S.risc||!S.risc.done)return;S.risc=null}else if(cb&&cb.fx==="bino"&&S.mode==="arrive"){if(!S.binoc||!S.binoc.done)return;S.binoc=null}else if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
   if(!presReady()){S.vx=stopX();const b0=S.seq[S.seqI];if(b0&&b0.call)S.called[b0.call]=30;render();return}
   S.seqI++;S.seqT=0;sfx("blip");const nb=S.seq[S.seqI];if(nb&&nb.urlo)sfx("shout");if(nb&&nb.turn)S.turned=Object.assign({},S.turned,{[nb.who]:1});if(nb&&nb.call&&S.called[nb.call]==null){S.called[nb.call]=0;sfx("whoosh")}
   if(S.seqI>=S.seq.length&&S.exitG){S.exitG=0;S.walkOut={to:FROMR[S.loc]?440:-60};S.mode="walk";render();return}
@@ -2339,7 +2339,7 @@ function balloon(pid,txt,extra,cls){
   const gl=S.mode==="say"&&S.say&&S.say.glitch&&pid===S.say.pid;
   return `<div class="pres ${isV?"val":""} ${gl?"glitch":""} ${cls||""}" style="left:calc(var(--cx) + var(--cw) * ${left/100})"><img src="${isV?VALIMG():portraitSrc(p)}" alt=""><div><b>${isV?"VALENTINO":esc(p.n.toUpperCase())}</b><span>${esc(txt)}</span>${extra||""}</div></div>`}
 function presHTML(){
-  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino")return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
+  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino"||b.fx==="rise")return"";if(b.fx==="bach")return binHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
   if(S.mode==="say"&&S.say)return balloon(S.say.pid,S.say.txt,(PID[S.say.pid]&&PID[S.say.pid].hang)||/^5[23]/.test(S.say.code||"")?"":`<button class="hb" id="bask" type="button">FAI UNA DOMANDA</button>`)+`<div class="tap">TOCCA LA SCENA PER CHIUDERE</div>`;
   return"";
 }
@@ -3042,11 +3042,11 @@ const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scen
   {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: le polpette sono pronte."},{who:"stella",txt:"CLIOOO! Polpette!"},
   {who:"clio",txt:"Polpette? Arrivo!",call:"clio"},
   {who:"stella",txt:"Valentino! Paolucci? Da lassù l'ho visto verso le otto e mezza, con la signora in rosso, diretti in fondo al cortile. Si è girato verso il foyer e ha fatto un segno, tipo “fotografami”."},
-  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"aur",now:1}];
+  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"rise",now:1},{who:"martina",txt:"Adesso vattene, che ho bisogno di concentrarmi per scoprire il ladro.",bino:1,now:1},{who:"martina",txt:"",fx:"aur",now:1}];
 /* Martina scruta col binocolo a sinistra e a destra */
 function binoTick(){if(!S.binoc){S.binoc={t0:performance.now()};return}if((performance.now()-S.binoc.t0)/1000>=3.4&&!S.binoc.done){S.binoc.done=1;advance()}}
-const binoOn=()=>S.loc==="tin"&&(S.binoc&&!S.binoc.done||!!S.aurc);
-function binoDraw(p){const dir=[1,0,-1][(F>>3)%3],x=p.x,y=NPCY,c=p.c,sk=c.skin||"#e8b896",bo=c.body||"#444";
+const binoOn=()=>{if(S.loc!=="tin")return false;if(S.talk&&S.talk.pid==="martina")return false;if(S.say&&S.say.pid==="martina")return false;const b=S.mode==="arrive"&&S.seq&&S.seq[S.seqI];if(b&&b.who==="martina"&&b.txt&&!b.bino)return false;return true};
+function binoDraw(p){const dir=[-1,0,1,0][(F>>3)%4],x=p.x,y=NPCY,c=p.c,sk=c.skin||"#e8b896",bo=c.body||"#444";
   person(x,y,Object.assign({},c,{gaze:dir}),false);
   const arms=(a,b)=>{g.lineCap="round";for(const[w,col]of[[3.6,OL],[2.6,bo]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+4,y-24);g.lineTo(a[0],a[1]);g.moveTo(x+16,y-24);g.lineTo(b[0],b[1]);g.stroke()}g.lineCap="butt"};
   if(dir===0){/* binocolo di fronte, davanti agli occhi */
@@ -3060,8 +3060,9 @@ function binoDraw(p){const dir=[1,0,-1][(F>>3)%3],x=p.x,y=NPCY,c=p.c,sk=c.skin||
     r(x+25.4,y-35.6,.9,2.4,"#8ad8f0");r(x+25.4,y-32.6,.9,2.4,"#6ab8d8");
     r(x+13,y-31.4,2.8,3,sk);r(x+20.8,y-31.4,2.8,3,sk);g.restore()}}
 /* da destra, fuori campo: Aurora piange, la ragnatela di Jessica ruba una polpetta, gnam gnam, rutto */
-const AUR=(()=>{const d=1.9,o={web:0,hit:.4,pull:.75,back:1.3,cry:1.5,gnam:2.9,burp:4.4,end:5.9};for(const k in o)o[k]+=d;o.rise=0;return o})(),AURP=[128,141],AURX=392,AURY=118;
-function aurTick(){if(!S.aurc){S.aurc={t0:performance.now()};S.risen=F;sfx("whoosh");return}const c=S.aurc,el=(performance.now()-c.t0)/1000;
+const AUR=(()=>{const d=0,o={web:0,hit:.4,pull:.75,back:1.3,cry:1.5,gnam:2.9,burp:4.4,end:5.9};for(const k in o)o[k]+=d;o.rise=0;return o})(),AURP=[128,141],AURX=392,AURY=118;
+function riseTick(){if(!S.risc){S.risc={t0:performance.now()};S.risen=F;sfx("whoosh");return}if((performance.now()-S.risc.t0)/1000>=1.8&&!S.risc.done){S.risc.done=1;advance()}}
+function aurTick(){if(!S.aurc){S.aurc={t0:performance.now()};return}const c=S.aurc,el=(performance.now()-c.t0)/1000;
   if(el>=AUR.cry&&!c.c){c.c=1;sfx("cry")}if(el>=AUR.web&&!c.w){c.w=1;sfx("whoosh")}if(el>=AUR.hit&&!c.h){c.h=1;sfx("blip")}
   if(el>=AUR.gnam&&!c.g){c.g=1;sfx("talk")}if(el>=AUR.burp&&!c.b){c.b=1;sfx("burp")}if(el>=AUR.end&&!c.done){c.done=1;advance()}}
 function aurDraw(){const c=S.aurc;if(!c)return;const el=(performance.now()-c.t0)/1000,[px,py]=AURP;
@@ -3282,7 +3283,7 @@ function tick(){F++;if(S.phase==="play"&&S.loc==="sfront"&&S.sub&&curRoom()==="s
   if(S.phase==="play"&&S.mode==="walk"&&S.walkOut&&Math.abs(S.vx-S.walkOut.to)<1){S.walkOut=null;enter("sg")}
   if(S.phase==="play"&&S.mode==="travel"){S.travel.f++;if(S.travel.f>(calmo?3:28)){const k=S.travel.to;S.travel=null;enter(k)}}
   if(S.phase==="play"&&S.mode==="arrive"&&presReady()){
-    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
+    if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="rise")riseTick();else if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
   if(S.phase==="fuga"){if(calmo&&S.f<190)S.f=190;S.f++;if(S.f===24)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192)render();if(S.f>=268){S.phase="end";if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
   draw()}
 
