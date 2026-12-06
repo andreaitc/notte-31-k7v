@@ -1808,7 +1808,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v229";
+const GAMEVER="v230";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1998,7 +1998,7 @@ const STEPS=[
  {room:"lab",who:"carlo",goal:"Al tendone: cerca Stella",tell:"Stella fa lezione al tendone.",yes:"Mostra una foto di Stella",
   open:"«Valentino. Hai bisogno di qualcosa?»",
   say:"«Ma perché hai una foto di Stella? Vabbè, comunque... forse è dentro. Chiedi a Martina, sta preparando il buffet.»",say2:{who:"irene",txt:"«Io sono più preoccupata che ne abbia una di Paolucci!!»"},th:"Meglio que no espiego."},
- {room:"tin",who:"martina",goal:"Entra nel tendone e chiedi a Martina",tell:"Martina è dentro il tendone, al buffet. Entra dalla porta.",yes:"Mostra la foto di Stella",
+ {room:"tin",who:"martina",goal:"Entra nel tendone e chiedi a Martina",goalIn:"Chiedi a Martina",tell:"Martina è dentro il tendone, al buffet. Entra dalla porta.",yes:"Mostra la foto di Stella",
   open:"«Valentino! Stai lontano dal buffet! Qualcuno mi sta rubando le polpette e io sono qui di guardia. Erano trecento: ne mancano dodici.»",ov:"¡Yo no fui! Ni una, lo juro.",
   say:"«Stella? Certo! È lassù, in cima ai tessuti. Aspetta, la chiamo io.»",th:"¿Lassù en alto? ¡Madonna santa!",call:1},
  {room:"foyer",who:"giuliappi",goal:"Nel foyer: chiedi a Giuliappi le foto della serata",tell:"Giuliappi, nel foyer, ha fatto foto tutta la sera.",give:"b3",media:"photo",yes:"Chiedi le foto della serata",
@@ -2074,7 +2074,7 @@ function jessCut(p,layer){const J=S.jc,t0=(performance.now()-J.t0)/1000,T0=3,STE
 const PIDX=()=>STEPS.findIndex(s=>s.who==="patty"),SGPPL=["gio","mattia","biljana","izzo","caterina"];
 const gone=pid=>(pid==="irene"&&S.step>=12)||(pid==="jessica"&&S.step>0&&!(S.jc&&!S.jc.done))||(pid==="patty"&&!S.pattyAt&&S.step<=PIDX())||(SGPPL.includes(pid)&&S.step<=PIDX())||(!!(PID[pid]&&PID[pid].hang)&&!(S.called&&S.called[pid]!=null));
 const mapRoom=k=>k==="tin"?"lab":k==="scaffe"?"sfront":k;
-function goalText(){const s=cur();return S.sub?s.objGoal:s.goal}
+function goalText(){const s=cur();if(S.sub)return s.objGoal;if(S.loc===s.room){if(s.goalIn)return s.goalIn;const i=s.goal.indexOf(": ");if(i>0)return s.goal.charAt(i+2).toUpperCase()+s.goal.slice(i+3)}return s.goal}
 function activeLead(){if(cur().who==="patty"&&!S.pattyAt)return null;return mapRoom(curRoom())}
 function curRoom(){const s=cur();return S.sub&&s.objRoom||s.room}
 function stepObjIndex(k){const s=cur();if(k!==curRoom())return -1;if(s.final||s.lock)return ROOMS.bus.objs.findIndex(o=>o.knock);if(!S.sub||!s.obj)return -1;return ROOMS[k].objs.findIndex(o=>o.n===s.obj)}
