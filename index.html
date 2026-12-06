@@ -1809,7 +1809,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v239";
+const GAMEVER="v240";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3039,10 +3039,10 @@ function lc(t){return t.charAt(0).toLowerCase()+t.slice(1)}
 
 /* STELLA E CLIO SCENDONO DAI TESSUTI */
 const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scendi un attimo!"},{who:"stella",txt:"Arrivo! Che succede?",call:"stella"},
-  {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: le polpette sono pronte."},{who:"stella",txt:"CLIOOO! Polpette!"},
-  {who:"clio",txt:"Polpette? Arrivo!",call:"clio"},
+  {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: più siamo a controllare le polpette, meglio è."},{who:"stella",txt:"CLIOOO! Vieni giù!"},
+  {who:"clio",txt:"Arrivo!",call:"clio"},
   {who:"stella",txt:"Valentino! Paolucci? Da lassù l'ho visto verso le otto e mezza, con la signora in rosso, diretti in fondo al cortile. Si è girato verso il foyer e ha fatto un segno, tipo “fotografami”."},
-  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"rise",now:1},{who:"martina",txt:"Adesso vattene, che ho bisogno di concentrarmi per scoprire il ladro.",bino:1,now:1},{who:"martina",txt:"",fx:"aur",now:1},{who:"martina",txt:"Cosa è stato?",now:1},{who:"val",txt:"Nada. Rumori dal PalaJuri.",now:1},{who:"val",txt:"(¡Aurorita! ♥)",now:1},{who:"martina",txt:"",fx:"res",now:1}];
+  {who:"clio",txt:"Giuliappi stava facendo le storie per i social. Se c'è una foto, ce l'ha lei. È nel foyer."},{who:"martina",txt:"",fx:"rise",now:1},{who:"martina",txt:"Adesso vattene, che ho bisogno di concentrarmi per scoprire il ladro.",bino:1,now:1},{who:"martina",txt:"",fx:"aur",now:1},{who:"martina",txt:"Cosa è stato?",now:1},{who:"val",txt:"Nada. Rumori dal PalaJuri.",now:1},{who:"martina",txt:"",fx:"res",now:1}];
 /* Martina scruta col binocolo a sinistra e a destra */
 function binoTick(){if(!S.binoc){S.binoc={t0:performance.now()};return}if((performance.now()-S.binoc.t0)/1000>=3.4&&!S.binoc.done){S.binoc.done=1;advance()}}
 const binoOn=()=>S.loc==="tin";
