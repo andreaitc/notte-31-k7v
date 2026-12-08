@@ -909,9 +909,9 @@ function person(x,y,o,walk){
   add(x+4.5,y-11,5,11-l1,lg);add(x+10.5,y-11,5,11-l2,ldk);
   add(x+3.5,y-2.5-l1,6.5,2.5,"#1d1d26");add(x+10.5,y-2.5-l2,6.5,2.5,"#1d1d26");
   if(o.armOut){const AL=o.armOut===true?12:o.armOut;add(x+1-AL,ty+1.5,AL,3,bo);add(x-1.5-AL,ty+1.5,2.5,3,sk);add(x+16.5,ty+1-sw,3,11.5,bd);add(x+16.5,ty+12.5-sw,3,2.5,sd)}else if(o.up){add(x+.5,ty-11,3,12,bo);add(x+16.5,ty-11,3,12,bd);add(x+.5,ty-13.5,3,2.5,sk);add(x+16.5,ty-13.5,3,2.5,sd)}else if(!o.noArm){add(x+.5,ty+1+sw,3,11.5,bo);if(!o.tel)add(x+16.5,ty+1-sw,3,11.5,bd)}
-  const fatA=o.fat&&!o.coat&&!o.up&&!o.armOut&&!o.rope;if(fatA){add(x-.8,ty+1.5+sw,3,11,bo);add(x+17.8,ty+1.5-sw,3,11,bd)}
+  const fatA=o.fat&&!o.coat&&!o.up&&!o.armOut&&!o.rope;if(fatA){add(x-.8,ty+1.5+sw,3,11,bo);if(!o.tel)add(x+17.8,ty+1.5-sw,3,11,bd)}
   if(o.coat)add(x+1,ty,18,21,bo);else add(x+3,ty,14,15,bo);if(o.fat&&!o.coat){add(x+1.8,ty+.5,16.4,14.5,bo);add(x+1.2,ty+6,17.6,8,bo)}
-  if(fatA){add(x-.8,ty+12.5+sw,3,2.5,sk);add(x+17.8,ty+12.5-sw,3,2.5,sd)}
+  if(fatA){add(x-.8,ty+12.5+sw,3,2.5,sk);if(!o.tel)add(x+17.8,ty+12.5-sw,3,2.5,sd)}
   if(!o.rope&&!o.up&&!o.armOut&&!fatA&&!o.noArm){add(x+.5,ty+12.5+sw,3,2.5,sk);if(!o.tel)add(x+16.5,ty+12.5-sw,3,2.5,sd)}
   add(x+8,ty-1.5,4,2,sd);add(hx,hy,12,12,sk);if(o.fat)add(hx-.5,hy+4,13,8.6,sk);add(hx-1,hy+5,1.5,3,sk);add(hx+11.5,hy+5,1.5,3,sd);
   for(const p of P)r(p[0]-.5,p[1]-.5,p[2]+1,p[3]+1,OL);
@@ -1756,7 +1756,7 @@ function draw(){
       al(.5,()=>{r(276,GY+4,52,2,"#111")});
       for(let i=0;i<3;i++)al(.3*(1-k),()=>disc(x+(i-1)*6,y-2-i*3,(3+i)*s+1,"#b0b0c0"));busRear(x,y,s,(F>>1)%2)}
     {const vx=100,walk=false,bk=f<100;g.save();if(!bk){g.translate(2*(vx+10),0);g.scale(-1,1)}const vy=GY+14,ty=vy-25;person(vx,vy,Object.assign({},VAL,bk?{tel:1,back:1}:{tel:1}),walk);
-      r(vx+19.5,ty-11,4,14,OL);r(vx+20,ty-10.5,3,13,VAL.body);r(vx+20,ty-13,3,2.8,SKIN);r(vx+17,ty-14,4,2.4,SKIN);
+      r(vx+17.3,ty-11,4,14,OL);r(vx+17.8,ty-10.5,3,14,sh(VAL.body,.66));r(vx+17.8,ty-13,3,2.8,sh(SKIN,.8));r(vx+15.5,ty-14,4,2.4,sh(SKIN,.8));
       /* borsa del ghiaccio schiacciata, a quadretti, col tappo */
       const bx=vx+10,by=ty-14;g.save();g.beginPath();g.ellipse(bx,by,12,4.2,0,0,Math.PI*2);g.fillStyle="#2e5a8a";g.fill();g.beginPath();g.ellipse(bx,by-.6,11.4,3.7,0,0,Math.PI*2);g.fillStyle="#5a8ac8";g.fill();g.clip();
       for(let i=-12;i<=12;i+=3)r(bx+i,by-5,1,10,"#7aa8e0");r(bx-12,by-1,24,.8,"#3a6aa8");g.restore();
@@ -1845,7 +1845,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v250";
+const GAMEVER="v251";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
