@@ -935,10 +935,10 @@ function person(x,y,o,walk){
   r(hx+9.5,hy,2.5,12,sd);r(hx,hy+11.5,12,.5,sd);r(hx+1,hy+1,2.5,.5,sl);
   if(o.fat){r(hx+10.5,hy+4,2,8.6,sd);r(hx+2,hy+12,8,.6,sh(sk,.72))}
   const ey=hy+5;
-  if(!o.shut)[hx+2,hx+7].forEach(ex=>{r(ex,ey,2.5,2,"#f4f4ff");r(ex+1+(o.gaze||0),ey+.5,1.5,1.5,"#1a1a24");r(ex+1+(o.gaze||0),ey+.5,.5,.5,"#fff")});
+  if(!o.shut)[hx+2,hx+7].forEach(ex=>{const gy=ey+.5+(o.gazeY||0)*.5;r(ex,ey,2.5,2,"#f4f4ff");r(ex+.5+(o.gaze||0)*.9,gy,1.5,1.5,"#1a1a24");r(ex+.5+(o.gaze||0)*.9,gy,.5,.5,"#fff")});
   else [hx+2,hx+7].forEach(ex=>r(ex,ey+1,2.5,.5,"#1a1a24"));
   if(o.old&&!o.shut)[hx+2,hx+7].forEach(ex=>{r(ex,ey,2.5,.6,sh(sk,.9));r(ex,ey+2,2.5,.4,sh(sk,.72))});
-  r(hx+2,ey-1.5,2.5,.5,hr||sh(sk,.6));r(hx+7,ey-1.5,2.5,.5,hr||sh(sk,.6));
+  r(hx+2,ey-1.5-(o.brow||0),2.5,.5,hr||sh(sk,.6));r(hx+7,ey-1.5-(o.brow||0),2.5,.5,hr||sh(sk,.6));
   if(o.old){const w=sh(sk,.76);r(hx+2.5,hy+2.3,7,.4,w);r(hx+3.3,hy+8,.4,1.8,w);r(hx+8.3,hy+8,.4,1.8,w);r(hx+.6,ey+.6,.8,.4,w);r(hx+10,ey+.6,.8,.4,w)}
   r(hx+5.5,ey+2.5,1,1.5,sd);r(hx+5.5,ey+4,1.5,.5,sh(sk,.68));
   if(!o.beard&&!o.gag){r(hx+4,hy+9.5,4,.5,"#9a4a3a");r(hx+4.5,hy+10,3,.5,sh(sk,.92))}
@@ -1720,7 +1720,7 @@ function draw(){
     g.save();g.translate(214+((F>>1)%2)*.6,218);g.scale(2.7,2.7);person(0,0,PAO,false);g.restore();
     if(ph==="win"&&(S.wv||0)<VW)valBusDraw(S.wv||0);
     if(w>=44&&(S.wv||0)>=VW){const t=Math.min(1,(w-44)/36),X=400-t*214,reveal=w>=118,back=w<150;
-      const o=Object.assign({},reveal?BONB:Object.assign({},BON,{hair:"#c0602a",long:1}),back?{back:1,goatee:null}:{},!back&&w<281?{gaze:1}:{});
+      const o=Object.assign({},reveal?BONB:Object.assign({},BON,{hair:"#c0602a",long:1}),back?{back:1,goatee:null}:{},!back?(w<281?{gaze:1,gazeY:1}:{gaze:0,gazeY:0,brow:w<292?1:0}):{});
       g.save();g.translate(X,218);g.scale(3.3,3.3);person(0,0,o,w<80&&(F%2===0));
       if(w>=118&&w<150){const up=(w-118)*3.2,tt=(w-118)*.08;g.save();g.translate(10,-44-up);g.rotate(Math.sin(tt)*.3);r(-14,6,28,2,"#d0203a");r(-6,-4,12,10,"#d0203a");r(-6,3,12,2,"#3a0a12");r(-8,8,16,7,"#c0602a");r(-9,8,2,12,"#c0602a");r(7,8,2,12,"#c0602a");g.restore();g.save();g.translate(-up*.8,-10-up*.4);g.rotate(-tt*1.5);r(-1,-22,20,21,"#d0203a");r(-1,-22,20,2,"#ff5a6a");r(4,-12,10,2,"#3a0a12");g.restore()}
       if(w>=190&&w<220){/* braccio in diagonale verso il basso a destra con la bomboletta */
@@ -1851,7 +1851,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v259";
+const GAMEVER="v260";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
