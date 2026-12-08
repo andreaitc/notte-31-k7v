@@ -1749,7 +1749,7 @@ function draw(){
   if(ph==="sgi"){sgiScene();return}
   if(ph==="post"){if((S.pf||0)<36){r(0,0,384,216,"#000");txt("DA QUALCHE PARTE,",192,100,8,"#ff3b5c");txt("A QUALCHE CHILOMETRO DA LÌ...",192,116,8,"#ff3b5c");return}if(S.pdark){r(0,0,384,216,"#000");return}if(S.pi===POST.length-1){const k=Math.min(1,(S.pz||0)/PZ),e=k*k*(3-2*k),s=1+e*2.4;g.save();g.translate(240+(120-240)*e,119+(134-119)*e);g.scale(s,s);g.translate(-240,-119);postScene();g.restore();return}postScene();return}
   if(ph==="tbc"){r(0,0,384,216,"#000");if(S.tbcShake>0){S.tbcShake-=.25;const k=S.tbcShake;g.translate((Math.random()-.5)*k,(Math.random()-.5)*k);al(Math.min(.8,k/10),()=>r(-20,-20,424,256,"#fff"))}txt("TU BI",192,82,24,"#ffd23c");txt("CONTINUED...",192,114,24,(F>>2)%2||calmo?"#ff3b5c":"#ffd23c");txt("SI IU IN DICEMBER 2027",192,142,8,"#f4f4ff");return}
-  if(ph==="fuga"||ph==="end"){const f=ph==="end"?999:S.f;if(f>=190){r(0,0,384,216,"#000");return}
+  if(ph==="fuga"||ph==="end"){const f=ph==="end"?999:S.f;if(f>=190){r(0,0,384,216,"#000");if(ph==="fuga"&&f>=251){const a=Math.min(1,(f-251)/8);al(a,()=>{txt("FELIZ AÑO NUEVO",192,112,16,"#ffd23c")})}return}
     yard(false);
     if(f<20){const j=f>6?(F%2)*2:0;if(f>6)for(let i=0;i<4;i++)al(.45,()=>disc(244-i*9-(F%4)*2,GY-6-i*6,3+i,"#b0b0c0"));bus(250+j,GY+2,1,f>6)}
     else if(f<86){const k=Math.min(1,(f-20)/62),e=k*k*(3-2*k),x=302-e*96,y=GY+2-e*44,s=1-e*.93;
@@ -1845,7 +1845,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v251";
+const GAMEVER="v252";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1882,7 +1882,7 @@ function render(){
     <div class="brow"><button class="go gold" id="bvideo" type="button">GUARDA IL MESSAGGIO DEL PRESIDENTE &gt;</button></div></div>`}
   else if(ph==="video")h=`<div class="ov tvwrap"><div class="tv"><video id="vid" poster="video/poster.jpg" playsinline preload="auto"><source src="video/bonazzi.mp4" type="video/mp4"><source src="video/bonazzi.webm" type="video/webm"></video><div class="rec"><span class="blink">●</span> REC · TEATROBUS</div></div>
     <div class="tvside"><p class="tvt">MESSAGGIO DI FINE ANNO<br>DEL PRESIDENTE</p><button class="hb" id="bplay" type="button">PLAY / PAUSA</button><button class="go" id="bfine" type="button">FINE DEL DISCORSO &gt;</button><p class="tverr" id="verr" hidden>Il video non parte qui. Prova a riaprire la pagina.</p></div></div>`;
-  else if(ph==="fuga")h=S.f<86?`<div class="ov bottom top"><p>Il motore, fermo da anni, tossisce. E parte.</p></div>`:S.f>=192?`<div class="ov bline"><img src="${VALIMG()}" alt="Valentino"><p>«¡Ay, ay, ay... caramba!»</p></div>`:"";
+  else if(ph==="fuga")h=S.f<86?`<div class="ov bottom top"><p>Il motore, fermo da anni, tossisce. E parte.</p></div>`:S.f>=192&&S.f<240?`<div class="ov bline"><img src="${VALIMG()}" alt="Valentino"><p>«En esto lugar todos están locos.»</p></div>`:"";
   else if(ph==="end"){const cast=[["valentino","Valentino","nel ruolo di sé stesso"],["bonazzi","Bonazzi","la signora in rosso"],["paolucci","Paolucci","il rapito"]];
     h=`<div class="ov credits"><div class="cr"><h3>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h3><p class="sub">Un videogioco per la squadra del Teatro dell'Argine<br>31 dicembre 2026</p>
     ${cast.map(([id,n,r])=>`<div class="cl"><img src="${id==="valentino"?VALIMG():IMGD[id]}" alt=""><span><b>${n}</b>${r}</span></div>`).join("")}
@@ -3332,7 +3332,7 @@ function tick(){F++;if(S.phase==="play"&&S.loc==="sfront"&&S.sub&&curRoom()==="s
   if(S.phase==="play"&&S.mode==="travel"){S.travel.f++;if(S.travel.f>(calmo?3:28)){const k=S.travel.to;S.travel=null;enter(k)}}
   if(S.phase==="play"&&S.mode==="arrive"&&presReady()){
     if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="res")resTick();else if(b&&b.fx==="rise")riseTick();else if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&b.fx==="bach")binTick();else if(b&&b.fx)gphTick();else if(b&&S.seqT>Math.round((1100+b.txt.length*42)/90))advance()}
-  if(S.phase==="fuga"){if(calmo&&S.f<190)S.f=190;S.f++;if(S.f===24)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192)render();if(S.f>=268){S.phase="end";if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
+  if(S.phase==="fuga"){if(calmo&&S.f<190)S.f=190;S.f++;if(S.f===24)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192||S.f===240)render();if(S.f>=300){S.phase="end";if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
   draw()}
 
 const TOUCH=matchMedia("(pointer:coarse)").matches,FRAMED=(()=>{try{return window.top!==window.self}catch(e){return true}})();let TOPGAP=TOUCH&&FRAMED?1:0;
