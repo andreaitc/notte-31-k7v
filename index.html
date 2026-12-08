@@ -359,13 +359,14 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .shout{position:absolute;left:3%;top:22%;z-index:21;pointer-events:none;background:#ffd23c;color:#c0283a;padding:1.1em 1.6em;clip-path:polygon(0 18%,12% 22%,8% 0,30% 16%,42% 2%,52% 18%,70% 0,74% 20%,96% 8%,88% 34%,100% 48%,86% 60%,98% 84%,74% 76%,70% 100%,52% 80%,38% 98%,30% 78%,8% 92%,14% 70%,0 58%,10% 42%);animation:shk .12s steps(2) infinite}
 .vtail{position:absolute;right:.5%;top:18%;width:17%;height:11%;z-index:20;pointer-events:none;background:#ffd23c;clip-path:polygon(0 0,100% 50%,0 100%);animation:shk .12s steps(2) infinite}
 .prcap{position:absolute;left:50%;transform:translateX(-50%);width:min(80%,calc(var(--cw)*.8));bottom:calc(100% - var(--cy) - var(--ch) + var(--ch)*.005);z-index:25;pointer-events:none;background:#ffd23c;color:#1a1a1a;border:2px solid #1a1a1a;text-align:center;padding:.35em .8em;font-size:.8em;line-height:1.35;font-weight:600}.prcap b{font-family:var(--pix);font-weight:400;color:#c0283a;font-size:.75em;margin-right:.6em}
-#boot{position:absolute;inset:0;z-index:400;background:#0a0a14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;font-family:var(--pix)}
-#boot .bt{color:#ffd23c;text-align:center;font-size:1.25em;line-height:1.6;text-shadow:0 .2em 0 #7a1030}
-#boot .bbar{width:60%;height:1.5em;border:.2em solid #f4f4ff;padding:.2em;background:#000}
-#boot .bbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#5ee68a 0 .8em,#3ab868 .8em 1em)}
-#boot .bpc{color:#f4f4ff;font-size:.8em}
-#boot button{font-family:var(--pix);font-size:.9em;color:#141414;background:#ffd23c;border:.2em solid #f4f4ff;padding:.9em 1.4em;cursor:pointer;animation:bokb 1s steps(2) infinite}
-@keyframes bokb{50%{opacity:.35}}
+#boot{position:absolute;inset:0;z-index:400;background:#352879;border:2.2em solid #6c5eb5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;font-family:var(--pix);color:#6c5eb5}
+#boot .bt{color:#a5a3f7;text-align:center;font-size:1.25em;line-height:1.6}
+#boot .bbar{width:60%;height:1.5em;border:.2em solid #6c5eb5;padding:.2em;background:#352879}
+#boot .bbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#6c5eb5 0 .8em,#352879 .8em 1em)}
+#boot .bpc{color:#6c5eb5;font-size:.8em}
+#boot button{font-family:var(--pix);font-size:.9em;color:#352879;background:#6c5eb5;border:0;padding:.9em 1.4em;cursor:pointer;animation:bokb 1.2s steps(2) infinite}
+@keyframes bokb{50%{color:#6c5eb5;background:#352879}}
+#boot button:focus{outline:none}#boot button:focus-visible{outline:.15em solid #a5a3f7}
 .shout span{font-family:var(--pix);font-size:1.1em;white-space:nowrap}
 @keyframes shk{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(2px,-1px) rotate(-1deg)}}
 .gear{position:absolute;left:.4em;top:.4em;z-index:70;width:2em;height:2em;font-size:1.1em;line-height:1;color:var(--bianco);background:rgba(11,15,42,.85);border:2px solid var(--linea);display:grid;place-items:center}
@@ -1817,7 +1818,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v242";
+const GAMEVER="v243";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
