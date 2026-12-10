@@ -581,11 +581,11 @@ const ROOMS = {
   bus:{n:"Teatrobus",z:"fuori",th:"El Teatrobus. C'è qualcuno dentro.",ppl:[],
     objs:[{n:"la porta del Teatrobus",b:[286,96,44,104],knock:1},{n:"i finestrini",b:[56,96,224,56],txt:()=>S.found.length===3?"Dietro le tendine, un'ombra con un cappello enorme gesticola davanti a una luce rossa.":"Le tendine sono tirate. Dietro, una lucina rossa lampeggia.",th:"REC..."}]},
   sfront:{n:"ITC Studio, front office",m:"Front office",z:"studio",wall:"#2e4a5e",
-    ppl:[P("bagnara","La Bagnara","organizzazione",{body:"#c0283a",hair:"#6a3a1a",long:1},150,{
+    ppl:[P("bagnara","La Bagnara","segreteria",{body:"#c0283a",hair:"#6a3a1a",long:1},150,{
       greet:["Valentino! Che ci fai qui allo Studio?", "Tra lezioni, prove e gente che passa, la porta non si è chiusa un minuto."],again:["Ancora tu! Il caffè è sempre lì."],
       foto:"«Paolucci? È passato verso le sette, insieme a una donna vestita di rosso, col cappello. Non l'avevo mai vista. Parlavano fitto fitto e lui era strano, teso.»",
       strano:"«Paolucci era teso. E quella signora non lo mollava un attimo.»",
-      aiuto:"«Che gentile. Guarda la macchinetta del caffè: da stasera fa un rumore strano.»"}),P("jessichina","La Jessichina","organizzazione",{body:"#2f6fd0",hair:"#1a1a20",long:1},178,{
+      aiuto:"«Che gentile. Guarda la macchinetta del caffè: da stasera fa un rumore strano.»"}),P("jessichina","La Jessichina","segreteria",{body:"#2f6fd0",hair:"#1a1a20",long:1},178,{
       greet:["Vuoi un caffè? La macchinetta stasera fa le bizze. Più del solito.", "Io e la Bagnara l'abbiamo segnalato in dodici mail. Dodici.", "Ma siccome sono qua e non sono là, non le ho potute leggere."],again:["La macchinetta ci odia ancora."],
       foto:"«Io e la Bagnara ce lo siamo dette subito: quella signora non ce la racconta giusta.»",
       strano:"«Paolucci stasera ha trafficato un sacco con la macchinetta del caffè. Mentre la signora guardava altrove, eh.»",
@@ -1860,7 +1860,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v263";
+const GAMEVER="v264";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
