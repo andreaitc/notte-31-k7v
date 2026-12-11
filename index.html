@@ -1876,7 +1876,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v273";
+const GAMEVER="v274";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3171,7 +3171,7 @@ const SILWAV="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAAB
 /* dopo 5 secondi senza tocchi, durante un dialogo, compare TOUCH */
 let IDLE=performance.now();["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{IDLE=performance.now();const h=$("thint");if(h)h.classList.remove("on")},{capture:true,passive:true}));
 function dlgWaiting(){if(!S||document.getElementById("boot"))return false;if(S.note)return true;
-  if(S.phase==="play"){if(S.mode==="say"&&S.say)return true;const b=S.mode==="arrive"&&S.seq&&S.seq[S.seqI];return !!(b&&b.txt&&!b.fx&&presReady())}
+  if(S.phase==="play"){if(S.mode==="say"&&S.say)return true;if(S.mode==="explore"&&!S.talk&&!S.menu){const R=ROOMS[S.loc];if(R&&R.ppl&&R.ppl.some(p=>!gone(p.id)&&!(p.id==="jessica"&&S.jc)&&!S.met[p.id]))return true}const b=S.mode==="arrive"&&S.seq&&S.seq[S.seqI];return !!(b&&b.txt&&!b.fx&&presReady())}
   if(S.phase==="sgc")return !S.zT;if(S.phase==="post")return (S.pf||0)>=36&&!S.pdark&&S.pi<POST.length-1;return false}
 setInterval(()=>{const h=$("thint");if(!h)return;const el=performance.now()-IDLE,on=dlgWaiting()&&el>6000&&(el-6000)%10000<2000;if(on!==h.classList.contains("on"))h.classList.toggle("on",on)},300);
 /* pagina d'avvio: barra che si riempie, poi PRESS OK; il tocco sblocca l'audio */
