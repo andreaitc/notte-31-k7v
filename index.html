@@ -1878,7 +1878,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v276";
+const GAMEVER="v277";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2357,8 +2357,8 @@ const MCW=34,MCH=42,MGX=6,MGY=4,MX0=192-(5*MCW+4*MGX)/2,MY0=26;
 function startMem(){const a=[];for(let i=0;i<10;i++)a.push(i,i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   S.phase="memo";S.mem={c:a,up:[],ok:{},moves:0,lock:0,ft:{},win:0};sfx("start");render()}
 function memIcon(id,x,y){const cx=x+MCW/2,cy=y+17;
-  if(id===0){disc(cx-5,cy,6,"#f4e8c0");disc(cx+5,cy+1,6,"#3a3a4a");r(cx-8,cy-2,2,1.4,"#1a1a1a");r(cx-4,cy-2,2,1.4,"#1a1a1a");r(cx-7,cy+2,5,1,"#c0283a");r(cx+2,cy-1,2,1.4,"#f4f4ff");r(cx+6,cy-1,2,1.4,"#f4f4ff");r(cx+3,cy+4,5,1,"#f4f4ff")}
-  else if(id===1){r(x+4,y+6,MCW-8,24,"#2a1a10");r(x+4,y+6,MCW-8,3,"#e8b830");for(let i=0;i<5;i++){r(x+5+i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a");r(x+MCW-7-i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a")}}
+  if(id===0){disc(cx-5,cy,6,"#f4e8c0");disc(cx+5,cy+1,6,"#7a7aa0");r(cx-8,cy-2,2,1.4,"#1a1a1a");r(cx-4,cy-2,2,1.4,"#1a1a1a");r(cx-7,cy+2,5,1,"#c0283a");r(cx+2,cy-1,2,1.4,"#f4f4ff");r(cx+6,cy-1,2,1.4,"#f4f4ff");r(cx+3,cy+4,5,1,"#f4f4ff")}
+  else if(id===1){r(x+4,y+6,MCW-8,24,"#0e0a08");r(x+4,y+6,MCW-8,3,"#e8b830");for(let i=0;i<5;i++){r(x+5+i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a");r(x+MCW-7-i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a")}}
   else if(id===2){poly([[cx-3,y+6],[cx+3,y+6],[cx+12,y+30],[cx-12,y+30]],"rgba(255,240,170,.55)");box(cx-4,y+3,8,7,"#2a2a30");disc(cx,y+10,2.4,"#fff3b0")}
   else if(id===3){r(x+5,y+10,MCW-10,15,"#e8902a");r(x+5,y+10,MCW-10,1,"#f8c070");for(let i=0;i<4;i++)r(x+MCW-12,y+11+i*3.4,1,2,"#7a4a1a");r(x+8,y+14,12,1,"#7a4a1a");r(x+8,y+18,9,1,"#7a4a1a")}
   else if(id===4){r(cx-8,y+8,16,14,"#c0283a");r(cx-8,y+8,16,2,"#e04a5a");r(cx-10,y+18,4,10,"#a01c2c");r(cx+6,y+18,4,10,"#a01c2c");r(cx-7,y+22,14,5,"#d03848");r(cx-7,y+28,2,3,"#3a2a1a");r(cx+5,y+28,2,3,"#3a2a1a")}
@@ -2373,7 +2373,7 @@ function memDraw(){r(0,0,384,216,"#1a0e14");for(let i=0;i<24;i++)r(i*16,0,8,216,
   M.c.forEach((id,i)=>{const col=i%5,row=(i/5)|0,x=MX0+col*(MCW+MGX),y=MY0+row*(MCH+MGY),face=M.up.includes(i)||M.ok[i],ft=M.ft[i]||0,k=Math.min(1,(now-ft)/160),sx=Math.abs(1-2*k)||.06,show=k<.5?!face:face;
     g.save();g.translate(x+MCW/2,0);g.scale(Math.max(.06,sx),1);g.translate(-(x+MCW/2),0);
     if(!show){box(x,y,MCW,MCH,"#7a1020");r(x+2,y+2,MCW-4,MCH-4,"#a01828");for(let j=0;j<6;j++)r(x+4+j*5,y+3,2,MCH-6,"#8a1424");disc(x+MCW/2,y+MCH/2,7,"#e8b830");disc(x+MCW/2-2.4,y+MCH/2-1.5,1.2,"#7a1020");disc(x+MCW/2+2.4,y+MCH/2-1.5,1.2,"#7a1020");r(x+MCW/2-2.5,y+MCH/2+2,5,1,"#7a1020")}
-    else{box(x,y,MCW,MCH,M.ok[i]?"#ffd23c":"#f4f4ff");r(x+2,y+2,MCW-4,MCH-4,"#f4ecd8");r(x+2,y+2,MCW-4,3,MEMC[id]);memIcon(id,x,y);r(x+2,y+MCH-9,MCW-4,7,MEMC[id]);txt(MEMN[id],x+MCW/2,y+MCH-3.6,3,"#1a1a24")}
+    else{box(x,y,MCW,MCH,M.ok[i]?"#ffd23c":MEMC[id]);r(x+2,y+2,MCW-4,MCH-4,"#1c1e2e");r(x+2,y+2,MCW-4,3,MEMC[id]);memIcon(id,x,y);r(x+2,y+MCH-9,MCW-4,7,MEMC[id]);txt(MEMN[id],x+MCW/2,y+MCH-3.6,3,"#1a1a24")}
     g.restore()})}
 function memClick(e){const M=S.mem;if(!M||M.win||M.lock)return;const[x,y]=toLogic(e);const col=Math.floor((x-MX0)/(MCW+MGX)),row=Math.floor((y-MY0)/(MCH+MGY));
   if(col<0||col>4||row<0||row>3)return;const lx=x-MX0-col*(MCW+MGX),ly=y-MY0-row*(MCH+MGY);if(lx>MCW||ly>MCH)return;const i=row*5+col;if(M.ok[i]||M.up.includes(i))return;
