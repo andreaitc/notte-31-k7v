@@ -1829,7 +1829,8 @@ const VW=115,VB=83,WEND=343;
 function valBusDraw(v){let x=v<22?396-(v/22)*120:276,y=218,rot=0;const shake=v>=24&&v<46?((F%2)?1.5:-1.5):0;
   if(v>=VB+14){const k=(v-VB-14)/(VW-VB-14);y=218+k*k*170;rot=k*.5}
   g.save();g.translate(x+shake+27,y);g.rotate(rot);g.translate(-27,0);g.scale(2.7,2.7);
-  person(0,0,Object.assign({},VAL,v>=24&&v<VB?{armOut:1,gaze:-1}:v>=VB?{shut:1,gaze:0}:{gaze:-1}),v<22&&(F%2===0));g.restore();
+  person(0,0,Object.assign({},VAL,v>=24&&v<VB?{armOut:1,gaze:-1}:v>=VB?{shut:1,gaze:0}:{gaze:-1}),v<22&&(F%2===0));
+  r(20.2,-44,1.4,34,"#b08850");r(20.2,-44,1.4,.8,"#7a5a30");r(16.9,-11,8,2.2,"#c83a3a");for(let i=0;i<8;i++)r(17.1+i,-8.8,.7,5+(i%2),"#d8b860");r(19.8,-17,2.4,2.6,"#c4865a");g.restore();
   const hx=x+27,hy=y-118;
   if(v>=24&&v<46&&(F>>3)%2)txt("¡PAOLUCCI!",hx,hy-14,8,"#f4f4ff");
   if(v>=57&&v<VB+6){/* braccio dalla destra con manica rossa: entra, resta alzato, poi cala orizzontale sulla testa */
@@ -1878,7 +1879,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v279";
+const GAMEVER="v280";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2684,6 +2685,7 @@ function apeScene(){const A=S.ape;
   if(A.mt>0&&(F>>2)%2)txt(A.msg,192,110,11,"#7aff9a");
   if(!A.end&&A.cd<=0){al(.28+(A.steer<0?.4:0),()=>{poly([[14,170],[34,156],[34,184]],"#f4f4f4")});al(.28+(A.steer>0?.4:0),()=>{poly([[370,170],[350,156],[350,184]],"#f4f4f4")})}
   r(150,212,84,3,"#00000088");r(150,212,84*prog,3,"#ffd23c")}
+const LMP_FROZEN=[{t1:"LE LAMPADINE",txt:"Quattordici lampadine accese. Su ognuna, un dito di polvere.",th:"Polvere... mañana."},{t1:"LE LAMPADINE",txt:"Ci soffi sopra. Si alza una nuvola di polvere degna di una prima.",th:"¡Cof cof! Teatro vivo."},{t1:"LE LAMPADINE",txt:"Sulla polvere qualcuno ha scritto col dito: LAVAMI.",th:"No soy stato io."},{t1:"LE LAMPADINE",txt:"Una lampadina tiepida, una calda, una bollente. Polvere ovunque.",th:"Mañana porto lo straccio."}];
 /* EASTER EGG: BULB JACK (la lampadina che lampeggia nei camerini) */
 const BJ_PL=[[0,204,384],[44,160,76],[264,160,76],[146,124,92],[24,86,70],[290,86,70],[150,56,84]];
 const BJ_B=[[60,148],[80,148],[100,148],[284,148],[304,148],[324,148],[166,112],[192,112],[218,112],[36,74],[60,74],[302,74],[326,74],[164,44],[192,44],[220,44],[30,190],[60,190],[324,190],[354,190],[20,124],[364,124],[120,30],[264,30]];
@@ -3250,7 +3252,8 @@ function look(i){
   else if(k==="direzione"&&o.n==="l'Apeatro"){S.apec=(S.apec||0)+1;if(S.apec>=4){S.apec=0;startApe();return}spend(COST.guarda);sfx("blip");
     S.note=[{t1:"L'APEATRO",txt:"«Brum. Sono l'Apeatro. Ho portato scenografie, quinte e attori in mezza Emilia-Romagna.»",th:"¿Un modellino che parla? Basta caffè por hoy."},{t1:"L'APEATRO",txt:"«Sessanta all'ora. In discesa. Col vento a favore. Ero una leggenda.»",th:"Sessanta... con la mi bicicleta voy più forte, señora Ape."},{t1:"L'APEATRO",txt:"«Toccami ancora una volta e ti faccio vedere come si guida, ragazzo.»",th:"¿Mi sta sfidando una Ape de juguete? Madre de Dios."}][S.apec-1]}
   else if(k==="camerini"&&o.n==="le lampadine"){spend(COST.guarda);sfx("blip");S.lmp=(S.lmp||0)+1;
-    S.note=[{t1:"LE LAMPADINE",txt:"Quattordici lampadine accese. Su ognuna, un dito di polvere.",th:"Polvere... mañana."},{t1:"LE LAMPADINE",txt:"Ci soffi sopra. Si alza una nuvola di polvere degna di una prima.",th:"¡Cof cof! Teatro vivo."},{t1:"LE LAMPADINE",txt:"Sulla polvere qualcuno ha scritto col dito: LAVAMI.",th:"No soy stato io."},{t1:"LE LAMPADINE",txt:"La polvere qui è così vecchia che ha visto debuttare Estragona.",th:"Polvere storica. Non si tocca."},{t1:"LE LAMPADINE",txt:"Una lampadina tiepida, una calda, una bollente. Polvere ovunque.",th:"Mañana porto lo straccio."}][(S.lmp-1)%5]}
+    /* le altre battute sono congelate in LMP_FROZEN, per un futuro easter egg */
+    S.note={t1:"LE LAMPADINE",txt:"La polvere qui è così vecchia che ha visto debuttare Estragona.",th:"Polvere storica. Non si tocca."}}
   else if(k==="camerini"&&o.n==="la lampadina che lampeggia"){S.bjc=(S.bjc||0)+1;if(S.bjc>=4){S.bjc=0;startBj();return}spend(COST.guarda);sfx("blip");
     S.note=[{t1:"LA LAMPADINA CHE LAMPEGGIA",txt:"Una lampadina fa le bizze: si accende, si spegne, ci ripensa.",th:"Tiene carattere."},{t1:"LA LAMPADINA CHE LAMPEGGIA",txt:"Le dai un colpetto. Lampeggia più forte, come se ti rispondesse.",th:"¿Me sta parlando?"},{t1:"LA LAMPADINA CHE LAMPEGGIA",txt:"Adesso lampeggia in codice. Punto, linea, punto. Sembra una sfida.",th:"Una sfida... ¿a me? Tócala otra vez, Valentino."}][S.bjc-1]}
   else if(k==="tin"&&o.n==="il vaso col fuoco"){S.ccc=(S.ccc||0)+1;if(S.ccc>=4){S.ccc=0;startCc();return}spend(COST.guarda);sfx("blip");
