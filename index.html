@@ -358,6 +358,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .vbub::after{content:"";position:absolute;left:50%;bottom:-.95em;width:1em;height:1em;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
 .shout{position:absolute;left:3%;top:22%;z-index:21;pointer-events:none;background:#ffd23c;color:#c0283a;padding:1.1em 1.6em;clip-path:polygon(0 18%,12% 22%,8% 0,30% 16%,42% 2%,52% 18%,70% 0,74% 20%,96% 8%,88% 34%,100% 48%,86% 60%,98% 84%,74% 76%,70% 100%,52% 80%,38% 98%,30% 78%,8% 92%,14% 70%,0 58%,10% 42%);animation:shk .12s steps(2) infinite}
 .vtail{position:absolute;right:.5%;top:18%;width:17%;height:11%;z-index:20;pointer-events:none;background:#ffd23c;clip-path:polygon(0 0,100% 50%,0 100%);animation:shk .12s steps(2) infinite}
+.memw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:#1a1a24;border:.2em solid #ffd23c;padding:1em 1.6em;text-align:center;color:#f4f4ff}.memw .t1{font-family:var(--pix);color:#ffd23c;font-size:1.2em;margin:0 0 .4em}
 .prcap{position:absolute;left:50%;transform:translateX(-50%);width:min(80%,calc(var(--cw)*.8));bottom:calc(100% - var(--cy) - var(--ch) + var(--ch)*.005);z-index:25;pointer-events:none;background:#ffd23c;color:#1a1a1a;border:2px solid #1a1a1a;text-align:center;padding:.35em .8em;font-size:.8em;line-height:1.35;font-weight:600}.prcap b{font-family:var(--pix);font-weight:400;color:#c0283a;font-size:.75em;margin-right:.6em}
 #thint{position:absolute;right:6%;bottom:14%;z-index:60;pointer-events:none;display:none;flex-direction:column;align-items:center;font-family:var(--pix);color:#ffd23c}
 #thint.on{display:flex}#thint .tf{font-size:2.4em;line-height:1;filter:drop-shadow(0 .12em 0 #000);animation:thf 1s ease-in-out infinite}
@@ -600,7 +601,7 @@ const ROOMS = {
       foto:"«Paolucci doveva passare a fare gli auguri ai gruppi. È passato di corsa, con una signora in rosso, e non ha cantato neanche una nota.»",
       strano:"«Da qualche aula si sentono le prove. Stasera c'è una voce in più. Una voce che conosco.»",
       aiuto:"«Gentile. Allora dai un'occhiata alla macchinetta del caffè: stasera fa le bizze.»"})],
-    objs:[{n:"il registro presenze",b:[228,108,36,10],txt:"Tra le firme di stasera, una tutta curve e svolazzi. Illeggibile.",th:"Esta firma..."},{n:"la bacheca dei corsi",b:[16,36,54,42],txt:"Corsi di teatro per tutte le età. Qualcuno ha aggiunto a penna: “Corso di travestimento, livello avanzato”.",th:"Ja."}]},
+    objs:[{n:"il registro presenze",b:[228,108,36,10],txt:"Tra le firme di stasera, una tutta curve e svolazzi. Illeggibile.",th:"Esta firma..."},{n:"le locandine vecchie",b:[16,36,54,42],memo:1}]},
   sa:{n:"ITC Studio, aula A",m:"Aula A",z:"studio",wall:"#1e2224",th:"La sala de los niños. Vacía.",
     ppl:[],
     objs:[]},
@@ -1769,6 +1770,7 @@ function draw(){
   if(ph==="cc"){ccScene();return}
   if(ph==="seats"){seatScene();return}
   if(ph==="presepe"){presScene();return}
+  if(ph==="memo"){memDraw();return}
   if(ph==="vint"){vintDraw();return}
   if(ph==="sgc"){sgcScene();return}
   if(ph==="sgi"){sgiScene();return}
@@ -1876,7 +1878,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v275";
+const GAMEVER="v276";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1927,6 +1929,7 @@ function render(){
   else if(ph==="op"){const O=S.op;h=O.end?`<div class="ov rev2 tm"><p><b>OPERAZIONE VALENTINO</b></p><p class="big">${O.end===2?"Operazione riuscita!":"Il paziente si è svegliato."}</p><p>${O.end===2?"Valentino si alza, si tocca il naso e torna a pulire. «¡Gracias, doctor!»":"«¡Ay! ¿Qué cosa mi state facendo?» Valentino si toglie il nasone e se ne va."}</p><button class="go gold" id="bop" type="button">TORNA AL GIOCO</button></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
   else if(ph==="seats"){h=`<button class="hb eggx" id="bseatx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
   else if(ph==="presepe"){h=presepeHTML()}
+  else if(ph==="memo"){h=memHTML()}
   else if(ph==="bj"){const A=S.bj;h=A.end?`<div class="ov rev2 tm"><p><b>BULB JACK</b></p><p class="big">${A.end===2?"Hai acceso tutte le lampadine!":"Le falene hanno vinto."}</p><p>PUNTI ${A.score} · IN ORDINE ${A.litN}</p><p>${A.end===2?"Lea si guarda allo specchio: «Finalmente una luce decente.»":"Ida dal corridoio: «Valentino, le falene! Chiudi la finestra!»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bbj2" type="button">RIPROVA</button><button class="go gold" id="bbj" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button><div class="bjpad"><button class="hb" id="bjL" type="button" aria-label="Sinistra">◀</button><button class="hb" id="bjR" type="button" aria-label="Destra">▶</button><button class="hb bjj" id="bjJ" type="button" aria-label="Salta">SALTA</button></div>`}
   else if(ph==="cc"){const A=S.cc;h=A.end?`<div class="ov rev2 tm"><p><b>CIRCUS VALENTINO</b></p><p class="big">${A.end===2?"Hai attraversato il circo!":"Il leone si è stufato."}</p><p>PUNTI ${A.score}${A.end===2?" · BONUS "+A.bonus:""}</p><p>${A.end===2?"Martina applaude da sola: «Valentino, domani ti mettiamo in cartellone.»":"Martina: «Valentino, scendi dal leone. E spegni quel vaso, che qui è tutto di tela!»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bcc2" type="button">RIPROVA</button><button class="go gold" id="bcc" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button><div class="bjpad"><button class="hb" id="ccL" type="button" aria-label="Indietro">◀</button><button class="hb" id="ccR" type="button" aria-label="Avanti">▶</button><button class="hb bjj" id="ccJ" type="button" aria-label="Salta">SALTA</button></div>`}
   else if(ph==="pac"){const A=S.pac;h=A.end?`<div class="ov rev2 tm"><p><b>POLPETTA-MAN</b></p><p class="big">${A.end===2?"Hai mangiato tutte le polpette!":"Le polpette hanno vinto."}</p><p>PUNTI ${A.score}</p><p>${A.end===2?"Martina conta il vassoio vuoto: «Zero. Le ho contate due volte.»":"«Te l'avevo detto, Valentino: stanotte le polpette ti vengono a cercare.»"}</p><span style="display:flex;gap:1em;justify-content:center;flex-wrap:wrap"><button class="go gold" id="bpac2" type="button">RIPROVA</button><button class="go gold" id="bpac" type="button">TORNA AL GIOCO</button></span></div>`:`<button class="hb eggx" id="beggx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
@@ -1952,6 +1955,7 @@ function render(){
   on("beggx",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.wm=null;S.bk=null;S.op=null;S.ape=null;S.pac=null;S.bj=null;S.cc=null;theme(false);render()});
   on("bseatx",()=>{S.phase="play";S.mode="talk";S.se=null;render()});
   on("bprsx",()=>{S.phase="play";S.prs0=null;S.palc=0;render()});
+  on("bmemx",()=>{S.phase="play";S.mem=null;S.memc=0;render()});on("bmemr",()=>startMem());
   on("bpac",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.pac=null;render()});
   on("bpac2",()=>startPac());
   on("bbj",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.bj=null;render()});
@@ -2347,6 +2351,37 @@ function presClick(e){const[x,y]=toLogic(e),H=(S.prs0&&S.prs0.H)||[];let hit=nul
   if(hit){S.prs0.sel=hit;sfx("blip");render()}}
 function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presName(id))}</b>${PRES_R[id]?esc(PRES_R[id]):"&nbsp;"}`:`<b>IL PRESEPE DELL'ARGINE</b>Tocca i personaggi`;
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
+/* EASTER EGG: memory delle locandine (quarto tocco sulla bacheca del front office) */
+const MEMN=["COMMEDIA","SIPARIO","LUCI","BIGLIETTO","PLATEA","TENDONE","TEATROBUS","AMLETO","RE LEAR","BRAVI!"],MEMC=["#f0c040","#c0283a","#5ec8f0","#e8902a","#d03848","#e04a3a","#4a8a4a","#9a8aa8","#e8b830","#e04a7a"];
+const MCW=34,MCH=42,MGX=6,MGY=4,MX0=192-(5*MCW+4*MGX)/2,MY0=26;
+function startMem(){const a=[];for(let i=0;i<10;i++)a.push(i,i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  S.phase="memo";S.mem={c:a,up:[],ok:{},moves:0,lock:0,ft:{},win:0};sfx("start");render()}
+function memIcon(id,x,y){const cx=x+MCW/2,cy=y+17;
+  if(id===0){disc(cx-5,cy,6,"#f4e8c0");disc(cx+5,cy+1,6,"#3a3a4a");r(cx-8,cy-2,2,1.4,"#1a1a1a");r(cx-4,cy-2,2,1.4,"#1a1a1a");r(cx-7,cy+2,5,1,"#c0283a");r(cx+2,cy-1,2,1.4,"#f4f4ff");r(cx+6,cy-1,2,1.4,"#f4f4ff");r(cx+3,cy+4,5,1,"#f4f4ff")}
+  else if(id===1){r(x+4,y+6,MCW-8,24,"#2a1a10");r(x+4,y+6,MCW-8,3,"#e8b830");for(let i=0;i<5;i++){r(x+5+i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a");r(x+MCW-7-i*2.2,y+9,2,21-i*2,i%2?"#a01c2c":"#c0283a")}}
+  else if(id===2){poly([[cx-3,y+6],[cx+3,y+6],[cx+12,y+30],[cx-12,y+30]],"rgba(255,240,170,.55)");box(cx-4,y+3,8,7,"#2a2a30");disc(cx,y+10,2.4,"#fff3b0")}
+  else if(id===3){r(x+5,y+10,MCW-10,15,"#e8902a");r(x+5,y+10,MCW-10,1,"#f8c070");for(let i=0;i<4;i++)r(x+MCW-12,y+11+i*3.4,1,2,"#7a4a1a");r(x+8,y+14,12,1,"#7a4a1a");r(x+8,y+18,9,1,"#7a4a1a")}
+  else if(id===4){r(cx-8,y+8,16,14,"#c0283a");r(cx-8,y+8,16,2,"#e04a5a");r(cx-10,y+18,4,10,"#a01c2c");r(cx+6,y+18,4,10,"#a01c2c");r(cx-7,y+22,14,5,"#d03848");r(cx-7,y+28,2,3,"#3a2a1a");r(cx+5,y+28,2,3,"#3a2a1a")}
+  else if(id===5){poly([[cx,y+5],[cx+13,y+24],[cx-13,y+24]],"#f4f4ee");poly([[cx,y+5],[cx+4,y+24],[cx-4,y+24]],"#e04a3a");poly([[cx,y+5],[cx+12,y+24],[cx+9,y+24]],"#e04a3a");poly([[cx,y+5],[cx-12,y+24],[cx-9,y+24]],"#e04a3a");r(cx-.5,y+2,1,4,"#3a3a3a");r(cx,y+2,4,2,"#ffd23c");r(cx-2,y+18,4,6,"#2a1a10")}
+  else if(id===6){box(x+4,y+10,MCW-8,15,"#4a8a4a");r(x+4,y+10,MCW-8,4,"#e8d8a8");for(let i=0;i<4;i++)r(x+6+i*6,y+15,4,4,"#bfe0f0");disc(x+10,y+26,3,"#1a1a1a");disc(x+MCW-10,y+26,3,"#1a1a1a")}
+  else if(id===7){disc(cx,cy-2,8,"#f0ece0");r(cx-5,cy+4,10,5,"#f0ece0");disc(cx-3,cy-2,2.2,"#1a1a1a");disc(cx+3,cy-2,2.2,"#1a1a1a");r(cx-.6,cy+1,1.2,2,"#1a1a1a");for(let i=-4;i<=3;i+=2)r(cx+i,cy+6,1,2,"#3a3a3a")}
+  else if(id===8){r(cx-10,cy+2,20,6,"#e8b830");poly([[cx-10,cy+2],[cx-10,cy-8],[cx-5,cy-1],[cx,cy-10],[cx+5,cy-1],[cx+10,cy-8],[cx+10,cy+2]],"#e8b830");disc(cx,cy+5,1.6,"#c0283a");disc(cx-6,cy+5,1.2,"#3a8ae8");disc(cx+6,cy+5,1.2,"#3a8ae8")}
+  else{r(cx-.6,cy-2,1.2,14,"#3a8a3a");poly([[cx,cy+4],[cx+5,cy+1],[cx+1,cy+6]],"#3a8a3a");disc(cx,cy-4,5,"#e04a7a");disc(cx-1.5,cy-5,2.4,"#f07a9a");r(cx-.4,cy-6,1,2,"#a02050")}}
+function memDraw(){r(0,0,384,216,"#1a0e14");for(let i=0;i<24;i++)r(i*16,0,8,216,"#22121a");
+  txt("MEMORY DELLE LOCANDINE",192,15,6,"#ffd23c");const M=S.mem,now=performance.now();
+  txt("MOSSE "+M.moves,MX0-30,MY0+20,4,"#f4f4ff");txt("COPPIE "+Object.keys(M.ok).length/2+"/10",MX0+5*MCW+4*MGX+32,MY0+20,4,"#f4f4ff");
+  M.c.forEach((id,i)=>{const col=i%5,row=(i/5)|0,x=MX0+col*(MCW+MGX),y=MY0+row*(MCH+MGY),face=M.up.includes(i)||M.ok[i],ft=M.ft[i]||0,k=Math.min(1,(now-ft)/160),sx=Math.abs(1-2*k)||.06,show=k<.5?!face:face;
+    g.save();g.translate(x+MCW/2,0);g.scale(Math.max(.06,sx),1);g.translate(-(x+MCW/2),0);
+    if(!show){box(x,y,MCW,MCH,"#7a1020");r(x+2,y+2,MCW-4,MCH-4,"#a01828");for(let j=0;j<6;j++)r(x+4+j*5,y+3,2,MCH-6,"#8a1424");disc(x+MCW/2,y+MCH/2,7,"#e8b830");disc(x+MCW/2-2.4,y+MCH/2-1.5,1.2,"#7a1020");disc(x+MCW/2+2.4,y+MCH/2-1.5,1.2,"#7a1020");r(x+MCW/2-2.5,y+MCH/2+2,5,1,"#7a1020")}
+    else{box(x,y,MCW,MCH,M.ok[i]?"#ffd23c":"#f4f4ff");r(x+2,y+2,MCW-4,MCH-4,"#f4ecd8");r(x+2,y+2,MCW-4,3,MEMC[id]);memIcon(id,x,y);r(x+2,y+MCH-9,MCW-4,7,MEMC[id]);txt(MEMN[id],x+MCW/2,y+MCH-3.6,3,"#1a1a24")}
+    g.restore()})}
+function memClick(e){const M=S.mem;if(!M||M.win||M.lock)return;const[x,y]=toLogic(e);const col=Math.floor((x-MX0)/(MCW+MGX)),row=Math.floor((y-MY0)/(MCH+MGY));
+  if(col<0||col>4||row<0||row>3)return;const lx=x-MX0-col*(MCW+MGX),ly=y-MY0-row*(MCH+MGY);if(lx>MCW||ly>MCH)return;const i=row*5+col;if(M.ok[i]||M.up.includes(i))return;
+  M.up.push(i);M.ft[i]=performance.now();sfx("blip");
+  if(M.up.length===2){M.moves++;const[a,b]=M.up;if(M.c[a]===M.c[b]){M.ok[a]=M.ok[b]=1;M.up=[];setTimeout(()=>{sfx("clue")},200);if(Object.keys(M.ok).length===20){M.win=1;setTimeout(()=>{if(S.phase==="memo"){sfx("goal");render()}},600)}render()}
+    else{M.lock=1;setTimeout(()=>{if(S.phase!=="memo")return;sfx("nada");M.up.forEach(j=>M.ft[j]=performance.now());M.up=[];M.lock=0;render()},950)}}
+  render()}
+function memHTML(){const M=S.mem;return `<button class="hb eggx" id="bmemx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`+(M&&M.win?`<div class="ov memw"><p class="t1">BRAVO!</p><p>Tutte le 10 coppie in ${M.moves} mosse.</p><button class="go" id="bmemr" type="button">ANCORA</button></div>`:"")}
 function presReady(){const b=S.seq&&S.seq[S.seqI];return ((FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX())||(b&&b.now))&&!(b&&b.call&&!(S.called[b.call]>=30))}
 function advance(){
   {const cb=S.seq[S.seqI];if(cb&&cb.fx==="res"&&S.mode==="arrive"){if(!S.resc||!S.resc.done)return;S.resc=null}else if(cb&&cb.fx==="rise"&&S.mode==="arrive"){if(!S.risc||!S.risc.done)return;S.risc=null}else if(cb&&cb.fx==="bino"&&S.mode==="arrive"){if(!S.binoc||!S.binoc.done)return;S.binoc=null}else if(cb&&cb.fx==="aur"&&S.mode==="arrive"){if(!S.aurc||!S.aurc.done)return;S.aurc=null}else if(cb&&cb.fx==="bach"&&S.mode==="arrive"){if(!S.bin||!S.bin.done)return;S.bin=null;S.binSkip=1}else if(cb&&cb.fx&&S.mode==="arrive"){if(!S.gph||!S.gph.s||gphC()<GPH.photo+.15)return;S.gph=null}}
@@ -2963,7 +2998,7 @@ function svcCode(){const ph=S.phase;
   if(ph==="seats")return SCN.william+".s";if(ph==="sgi")return SCN.mattia+".i";if(ph==="sgc")return SCN.mattia+".c"+(S.ci+1);
   if(ph==="win")return(S.wf||0)<WEND?"23":"24";if(ph==="video")return"25";if(ph==="fuga")return S.f<190?"26":"27";if(ph==="end")return"28";
   if(ph==="post")return(S.pf||0)<36?"29":"30."+(S.pi+1);if(ph==="tbc")return"31";
-  if(ph==="timmy")return"E1";if(ph==="brk")return"E2";if(ph==="op")return"E3";if(ph==="ape")return"E4";if(ph==="pac")return"E5";if(ph==="bj")return"E6";if(ph==="cc")return"E7";if(ph==="presepe")return"E8";
+  if(ph==="timmy")return"E1";if(ph==="brk")return"E2";if(ph==="op")return"E3";if(ph==="ape")return"E4";if(ph==="pac")return"E5";if(ph==="bj")return"E6";if(ph==="cc")return"E7";if(ph==="presepe")return"E8";if(ph==="memo")return"E9";
   if(ph!=="play")return"";const m=S.mode;
   if(m==="travel")return"V";if(m==="map")return S.bach&&bachecaOn()?"BACHECA":"MAPPA";if(m==="radio")return"RADIO";
   if(m==="talk"&&S.talk)return S.talk.code||"";
@@ -3198,6 +3233,10 @@ function look(i){
   else if(stepObjIndex(k)===i){spend(COST.guarda);sfx("clue");
     if(s.note){S.note=Object.assign({},s.note);S.step++;S.sub=false;setTimeout(newGoal,200)}
     else{const it=ITEMS[s.item];S.found.push(s.item);S.note={t1:it.t1,txt:it.txt+(it.after?" "+it.after:""),letter:it.letter,th:it.th,clue:s.item,back:s.objRoom==="scaffe"?"sfront":null};S.step++;S.sub=false;setTimeout(newGoal,200)}}
+  else if(o.memo){S.memc=(S.memc||0)+1;if(S.memc>=4){S.memc=0;startMem();return}sfx("blip");
+    S.note=[{t1:"LE LOCANDINE",txt:"Locandine vecchie, appuntate una sopra l'altra, coi colori ormai sbiaditi. Su una, dell'anno scorso: «Discorso di fine anno del presidente: ore 23:55». Qualcuno ci ha disegnato sopra dei baffi.",th:"Cuántos espectáculos..."},
+      {t1:"LE LOCANDINE",txt:"Valentino le conosce tutte. A ogni pulizia le stacca, spolvera la bacheca e le riattacca. Mai nello stesso ordine.",th:"Esta la conozco. Y esta también."},
+      {t1:"LE LOCANDINE",txt:"A guardarle bene sono tutte doppie: ogni spettacolo è appeso due volte.",th:"¿Dos iguales? Mmm... ¡como el juego de las cartas!"}][S.memc-1]}
   else if(o.pal){S.palc=(S.palc||0)+1;sfx("blip");
     S.note=[{t1:"LA BANDIERA",txt:"Una piccola bandiera della Palestina, attaccata in mezzo al collage di Jessica. Bianca, nera, verde e rossa.",th:"Palestina... tan lejos y tan cerca."},
       {t1:"LA BANDIERA",txt:"Sotto la bandiera c'è un biglietto scritto a mano: «Grazie, amici dell'Argine! Al-Harah Theater». È la compagnia palestinese amica del teatro.",th:"¡Al-Harah! Los amigos palestinos."},
@@ -3340,6 +3379,7 @@ $("screen").addEventListener("click",e=>{
   if(S.phase==="timmy"){const[x,y]=toLogic(e);timmyHit(x,y);return}
   if(S.phase==="seats"){seatClick(e);return}
   if(S.phase==="presepe"){presClick(e);return}
+  if(S.phase==="memo"){memClick(e);return}
   if(S.phase==="brk"){brkMove(e);brkLaunch();return}
   if(S.phase==="op"||S.phase==="ape"||S.phase==="pac"||S.phase==="bj"||S.phase==="cc")return;
   if(S.phase==="sgi"){const el=(performance.now()-S.iT)/1000;if(el<SGI.bong-.2){S.iT=performance.now()-(SGI.bong-.2)*1000;S.iE=SGI.k.length}return}
