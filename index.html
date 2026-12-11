@@ -1743,7 +1743,7 @@ function draw(){
     g.save();g.translate(214+((F>>1)%2)*.6,218);g.scale(2.7,2.7);person(0,0,Object.assign({},PAO,{body:BONB.body,legs:BONB.legs,collar:1}),false);g.restore();
     if(ph==="win"&&(S.wv||0)<VW)valBusDraw(S.wv||0);
     if(w>=44&&(S.wv||0)>=VW){const t=Math.min(1,(w-44)/36),X=400-t*214,reveal=w>=118,back=w<150;
-      const o=Object.assign({},reveal?Object.assign({},BONB,{body:PAO.body,legs:"#2a2f4a",collar:0}):Object.assign({},BON,{hair:"#c0602a",long:1}),back?{back:1,goatee:null}:{},!back?(w>=197&&w<304?{gaze:1,gazeY:1}:{gaze:0,gazeY:0,angry:1}):{},w>=213&&w<243?{tel:1}:{});
+      const o=Object.assign({},reveal?Object.assign({},BONB,{body:PAO.body,legs:"#2a2f4a",collar:0}):Object.assign({},BON,{hair:"#c0602a",long:1}),back?{back:1,goatee:null}:{},!back?(w>=197&&w<314?{gaze:1,gazeY:1}:{gaze:0,gazeY:0,angry:1}):{},w>=213&&w<243?{tel:1}:{});
       g.save();g.translate(X,218);g.scale(3.3,3.3);person(0,0,o,w<80&&(F%2===0));
       if(w>=118&&w<150){const up=(w-118)*3.2,tt=(w-118)*.08;g.save();g.translate(10,-44-up);g.rotate(Math.sin(tt)*.3);r(-14,6,28,2,"#d0203a");r(-6,-4,12,10,"#d0203a");r(-6,3,12,2,"#3a0a12");r(-8,8,16,7,"#c0602a");r(-9,8,2,12,"#c0602a");r(7,8,2,12,"#c0602a");g.restore();g.save();g.translate(-up*.8,-10-up*.4);g.rotate(-tt*1.5);r(-1,-22,20,21,"#d0203a");r(-1,-22,20,2,"#ff5a6a");r(4,-12,10,2,"#3a0a12");g.restore()}
       if(w>=213&&w<243){/* braccio in diagonale verso il basso a destra con la bomboletta */
@@ -1881,7 +1881,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v282";
+const GAMEVER="v283";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
