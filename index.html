@@ -1882,7 +1882,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v287";
+const GAMEVER="v288";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2985,7 +2985,7 @@ function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-la
   return h+`<div class="ov menu" id="menu"><div class="mh"><span>IMPOSTAZIONI <small id="bver" style="opacity:.6;cursor:pointer">${GAMEVER}</small></span><button class="hb" id="bmclose" type="button">CHIUDI</button></div>
     <button type="button" class="go" id="breset">RICOMINCIA DALL'INIZIO</button>
     ${gameDone()?`<p class="ml">SALTA A UNA TAPPA <i>(tutto quello che viene prima è già risolto)</i></p>
-    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>23</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>28</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>29</b> Dopo i titoli</button></div>`:`<p class="ml">Finisci il gioco per sbloccare il salto alle singole scene.</p>`}</div>`}
+    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>23</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>28</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>29</b> Dopo i titoli</button></div><button type="button" class="go" id="bfactory" style="margin-top:1em;background:#5a1a24">RESET: COME LA PRIMA APERTURA</button>`:`<p class="ml">Finisci il gioco per sbloccare il salto alle singole scene.</p>`}</div>`}
 function jumpTo(i){jumpTo0(i);if(cur().who==="patty"){S.pAule=[];S.pattyAt=null;S.pGvis=0}if(S.step>=PIDX())S.bagSaid=1}
 function jumpTo0(i){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();S.phase="play";S.menu=false;
   S.step=i;S.found=[];if(i>2)S.found.push("b1");if(i>5)S.found.push("b2");if(i>10)S.found.push("b3");if(i>17)S.found.push("chiavi");
@@ -2994,7 +2994,7 @@ function jumpTo0(i){theme(false);noise(false);clearInterval(typeOn.h);clearInter
   S.t=START+Math.min(220,i*12);const s=STEPS[i];enter(s.room)}
 function bindGear(){const g_=$("bgear");if(g_)g_.onclick=e=>{e.stopPropagation();S.menu=!S.menu;render()};
   const c=$("bmclose");if(c)c.onclick=e=>{e.stopPropagation();S.menu=false;render()};
-  const v_=$("bver");if(v_)v_.onclick=e=>{e.stopPropagation();S.verc=(S.verc||0)+1;if(S.verc>=5){S.verc=0;DONEMEM=1;lsSet(DNK,"1");sfx("clue");render()}};const r_=$("breset");if(r_)r_.onclick=e=>{e.stopPropagation();theme(false);noise(false);clearInterval(typeOn.h);lsSet(SVK,null);nuova();S.menu=false;render()};
+  const fr_=$("bfactory");if(fr_)fr_.onclick=e=>{e.stopPropagation();try{Object.keys(localStorage).filter(k=>k.startsWith("witp_")).forEach(k=>localStorage.removeItem(k))}catch(_){}DONEMEM=0;try{location.reload()}catch(_){nuova();render()}};const v_=$("bver");if(v_)v_.onclick=e=>{e.stopPropagation();S.verc=(S.verc||0)+1;if(S.verc>=5){S.verc=0;DONEMEM=1;lsSet(DNK,"1");sfx("clue");render()}};const r_=$("breset");if(r_)r_.onclick=e=>{e.stopPropagation();theme(false);noise(false);clearInterval(typeOn.h);lsSet(SVK,null);nuova();S.menu=false;render()};
   document.querySelectorAll(".mj").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=b.dataset.x;
     if(x==="vint"){nuova();S.menu=false;startVint();return}
     if(x==="chiavi"){jumpTo(17);S.heard[17]=true;S.met.paolo=true;S.sub=true;S.visited.amministrazione=true;enter("amministrazione");return}
