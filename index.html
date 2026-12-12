@@ -373,7 +373,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 #boot button{font-family:var(--pix);font-size:.9em;color:#352879;background:#6c5eb5;border:0;padding:.9em 1.4em;cursor:pointer;animation:bokb 1.2s steps(2) infinite}
 @keyframes bokb{50%{color:#6c5eb5;background:#352879}}
 #boot button:focus{outline:none}#boot button:focus-visible{outline:.15em solid #a5a3f7}
-.ov.title .tnew{display:block;margin:.9em auto 0;font-family:var(--pix);font-size:.6em;color:#f4f4ff;background:none;border:0;opacity:.75;cursor:pointer;text-decoration:underline}
+.ov.title .tnew2{margin-top:.6em}
 .shout span{font-family:var(--pix);font-size:1.1em;white-space:nowrap}
 @keyframes shk{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(2px,-1px) rotate(-1deg)}}
 .gear{position:absolute;left:.4em;top:.4em;z-index:70;width:2em;height:2em;font-size:1.1em;line-height:1;color:var(--bianco);background:rgba(11,15,42,.85);border:2px solid var(--linea);display:grid;place-items:center}
@@ -1882,7 +1882,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v285";
+const GAMEVER="v286";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1904,7 +1904,7 @@ const IOSHINT=(()=>{try{return /iPhone|iPod/.test(navigator.userAgent)&&!navigat
 function iosHidden(){if(S.iosHide)return true;try{return localStorage.getItem("iosHint")==="1"}catch(e){return false}}
 function render(){
   const ph=S.phase;let h="";
-  if(ph==="title")h=`<div class="ov title"><h1>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h1>${lsGet(SVK)?`<button class="blink" id="bcont" type="button">CONTINUA</button><button class="tnew" id="bstart" type="button">NUOVA PARTITA</button>`:`<button class="blink" id="bstart" type="button">PRESS START</button>`}
+  if(ph==="title")h=`<div class="ov title"><h1>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h1>${lsGet(SVK)?`<button class="blink" id="bcont" type="button">CONTINUA</button><button class="blink tnew2" id="bstart" type="button">NUOVA PARTITA</button>`:`<button class="blink" id="bstart" type="button">PRESS START</button>`}
     <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU IPHONE GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:""}`;
   else if(ph==="brief")h=`<div class="ov crawl"><div class="cw"><div class="ct">
     <h4>EPISODIO XXXII</h4><h3>WHERE IN THE WORLD IS THE PRESIDENT?</h3>
