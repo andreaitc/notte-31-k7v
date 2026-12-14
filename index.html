@@ -939,8 +939,8 @@ function person(x,y,o,walk){
     r(X+18,Y-15.5,14,1.2,MT);r(X+30.5,Y-15.5,1.2,13,MT);
     r(X+4.5,Y-31,9,18,OL);r(X+5,Y-30.5,8,17,bo);r(X+5,Y-30.5,1,17,sh(bo,1.25));r(X+12,Y-30.5,1,17,sh(bo,.7));if(o.scarf){r(X+5,Y-30.5,8,3,o.scarf);r(X+9.5,Y-27.5,2.5,8,o.scarf);r(X+10,Y-26.5,.6,6,"#ffd23c")}
     r(X+4.5,Y-18.5,14,5,OL);r(X+5,Y-18,13,4,lg);r(X+5,Y-18,13,.5,sh(lg,1.25));
-    r(X+16.5,Y-18.5,15,5.5,OL);r(X+17,Y-18,14,4.5,CA);r(X+17,Y-14.5,14,1,"#d6d2c4");r(X+19,Y-17,2,.6,"#ff3b5c");r(X+23,Y-16.8,1.4,1.4,"#2f6fd0");r(X+26,Y-17,.6,2,"#1f8a4f");r(X+28,Y-15.8,1.5,.6,"#e0a020");
-    r(X+30.5,Y-23,3,9.5,OL);r(X+31,Y-22.5,2,8.5,CA);r(X+31,Y-24.5,2.2,2.5,OL);r(X+31.3,Y-24.2,1.6,2,sk);r(X+31.3,Y-22.6,1.6,.4,sh(sk,.7));
+    r(X+16.5,Y-21.5,15.5,8.5,OL);r(X+17,Y-21,14.5,7.5,CA);r(X+17,Y-21,14.5,.6,"#ffffff");r(X+17,Y-15,14.5,1.5,"#d6d2c4");r(X+19,Y-19,2,.6,"#ff3b5c");r(X+23,Y-18.5,1.6,1.6,"#2f6fd0");r(X+26.5,Y-19.5,.6,2.4,"#1f8a4f");r(X+28,Y-16.5,1.8,.6,"#e0a020");
+    r(X+30.5,Y-27,4,13.5,OL);r(X+31,Y-26.5,3,12.5,CA);r(X+33,Y-26.5,1,12.5,"#d6d2c4");r(X+30.8,Y-29,3.4,2.5,OL);r(X+31.1,Y-28.7,2.8,2,sk);for(let i=0;i<3;i++)r(X+31.8+i*.9,Y-28.7,.3,2,sh(sk,.7));
     r(X+14,Y-14,4,11,OL);r(X+14.5,Y-13.5,3,10,sh(lg,.8));r(X+14,Y-4,7,3,OL);r(X+14.5,Y-3.5,6,2,"#1d1d26");
     r(X+7,Y-29,4,13,OL);r(X+7.5,Y-28.5,3,12,sh(bo,.85));r(X+7.5,Y-17,6,3,OL);r(X+8,Y-16.5,5,2,sk);
     r(X+1,Y-20,14,1.5,OL);r(X+1.5,Y-19.7,13,1,"#1d1d26");
@@ -1904,7 +1904,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v304";
+const GAMEVER="v305";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
