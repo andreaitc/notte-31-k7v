@@ -1904,7 +1904,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v313";
+const GAMEVER="v314";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2225,24 +2225,24 @@ function sgiScene(){const el=(performance.now()-S.iT)/1000,boom=el>=SGI.bong,sk=
   g.save();g.translate(sk,sk?Math.cos(F*1.7)*1.5:0);
   r(-6,-6,396,160,"#f4f4f1");r(-6,-6,396,20,"#e4e4e0");r(-6,14,396,1.5,"#fbfbf9");for(let x=20;x<384;x+=96){r(x,4,40,4,"#f4f4ee");al(.2,()=>poly([[x,8],[x+40,8],[x+60,60],[x-20,60]],"#fff8d8"))}
   woodFloor(150,"#8a5a3a");r(-6,146,396,4,"#5a3a24");
-  const dx=122,dy=58,dw=40,dh=92,kn=SGI.k.some(t=>el>=t&&el<t+.12),hit=boom&&el<SGI.slam+.6;
+  const dx=106,dy=58,dw=48,dh=92,kn=SGI.k.some(t=>el>=t&&el<t+.12),hit=boom&&el<SGI.slam+.6;
   /* cartello G. */
-  r(199.5,67.5,23,18,OL);r(200,68,22,17,"#c0203a");r(200,68,22,.6,"#e04a5e");r(202,70,18,13,"#f6f6f2");txt("G",213,81,9,"#2a2a30");
-  r(205.5,62,.5,5,"#d8c060");disc(205.7,72,4.2,OL);disc(205.7,72,3.7,"#b8102a");r(204.4,66.6,2.6,1.6,"#d8b040");disc(204.3,70.6,1,"#f27a88");r(206.8,73.6,1.2,.4,"#ff9aa6");
+  g.save();g.translate(-4,0);r(199.5,67.5,23,18,OL);r(200,68,22,17,"#c0203a");r(200,68,22,.6,"#e04a5e");r(202,70,18,13,"#f6f6f2");txt("G",213,81,9,"#2a2a30");
+  r(205.5,62,.5,5,"#d8c060");disc(205.7,72,4.2,OL);disc(205.7,72,3.7,"#b8102a");r(204.4,66.6,2.6,1.6,"#d8b040");disc(204.3,70.6,1,"#f27a88");r(206.8,73.6,1.2,.4,"#ff9aa6");g.restore();
   /* porta sinistra */
   sgiDoor(dx,dy,dw,dh,hit?Math.sin(F*3.1)*.05:kn?.01:0,hit,0);
   /* cartoni della differenziata */
-  [[167,"#a6a6a4","#8fb4c8",0],[185,"#2a72c0","#3e88d4",1],[203,"#f0da28","#f6e85e",2]].forEach(([bx,cb,cg,k])=>{const top=126,bt=112-(k===2?1:0);
+  [[163,"#a6a6a4","#8fb4c8",0],[181,"#2a72c0","#3e88d4",1],[199,"#f0da28","#f6e85e",2]].forEach(([bx,cb,cg,k])=>{const top=126,bt=112-(k===2?1:0);
     r(bx-.5,top-.5,18,150.5-top,OL);r(bx,top,17,150-top,cb);r(bx+14,top,3,150-top,sh(cb,.82));
     if(k===0){r(bx+3,top+5,3,4,"#2a2a30");disc(bx+9,top+15,3,"#2a2a30");disc(bx+9,top+15,1.6,cb);r(bx+3,top+16,4,.6,"#2a2a30");r(bx+12,top+10,.6,6,"#2a2a30");r(bx+4,top+5,6,.6,"#2a2a30")}
     if(k===1){for(let q=0;q<3;q++){r(bx+2+q*3,top+6,.6,10,"#cfe2f6");r(bx+2,top+8+q*3,8,.6,"#cfe2f6")}r(bx+11,top+9,4,8,"#cfe2f6");r(bx+11.6,top+10,2.8,6.6,cb)}
     if(k===2){r(bx+11,top+5,3,12,"#3a3a30");r(bx+11.6,top+5.8,1.8,10.4,cb);r(bx+11.8,top+3,1.4,2,"#3a3a30");r(bx+2,top+10,7,2.4,"#3a3a30");r(bx+2.6,top+10.6,5.8,1.2,cb);r(bx+3,top+15,4,3,"#3a3a30");r(bx+3.6,top+15.6,2.8,1.8,cb)}
     al(.88,()=>{r(bx-1.5,bt,20,top+5-bt,cg);r(bx-1.5,bt,20,1,sh(cg,1.2));r(bx+3,bt+3,.6,top-bt,sh(cg,.85));r(bx+12,bt+2,.6,top-bt+1,sh(cg,.85));r(bx-1.5,top+4,20,1.2,sh(cg,.8))});
-    if(k===0){txt("INDIFFERENZIATA",bx+8.5,bt+8,2,"#2a3a44")}if(k===2){txt("PLASTICA",bx+8.5,bt+7,2.6,"#2a2a20");txt("LATTINE",bx+8.5,bt+10.5,2.6,"#2a2a20")}});
+    const fw=(t,y,px,c)=>{g.font=px+"px 'Press Start 2P',monospace";g.textAlign="center";g.fillStyle=c;g.fillText(t,bx+8.5,y,15)};if(k===0)fw("INDIFFERENZIATA",bt+8,2,"#2a3a44");if(k===2){fw("PLASTICA",bt+7,2.6,"#2a2a20");fw("LATTINE",bt+10.5,2.6,"#2a2a20")}});
   /* manifesto di Talento */
   al(.18,()=>r(299,58,58,58,"#000"));if(TALIMG.complete&&TALIMG.naturalWidth)g.drawImage(TALIMG,297,56,56,56);else r(297,56,56,56,"#1a1418");
   /* porta destra della sala G */
-  sgiDoor(226,dy,dw,dh,hit?-Math.sin(F*2.7)*.02:0,false,1);
+  sgiDoor(224,dy,dw,dh,hit?-Math.sin(F*2.7)*.02:0,false,1);
   if(hit)for(let k=0;k<10;k++){const a=hs(k,F>>1);al(.6,()=>disc(dx+dw/2+(a-.5)*90,dy+dh-4-hs(F>>1,k)*30,2+a*3,"#cfc8b8"))}
   /* Valentino col carrello, verso destra */
   const t=Math.min(1,el/SGI.walk),vx=-40+t*134,knock=el>=SGI.k[0]-.2&&el<SGI.bong;
