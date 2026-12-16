@@ -1904,7 +1904,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v314";
+const GAMEVER="v315";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2238,7 +2238,7 @@ function sgiScene(){const el=(performance.now()-S.iT)/1000,boom=el>=SGI.bong,sk=
     if(k===1){for(let q=0;q<3;q++){r(bx+2+q*3,top+6,.6,10,"#cfe2f6");r(bx+2,top+8+q*3,8,.6,"#cfe2f6")}r(bx+11,top+9,4,8,"#cfe2f6");r(bx+11.6,top+10,2.8,6.6,cb)}
     if(k===2){r(bx+11,top+5,3,12,"#3a3a30");r(bx+11.6,top+5.8,1.8,10.4,cb);r(bx+11.8,top+3,1.4,2,"#3a3a30");r(bx+2,top+10,7,2.4,"#3a3a30");r(bx+2.6,top+10.6,5.8,1.2,cb);r(bx+3,top+15,4,3,"#3a3a30");r(bx+3.6,top+15.6,2.8,1.8,cb)}
     al(.88,()=>{r(bx-1.5,bt,20,top+5-bt,cg);r(bx-1.5,bt,20,1,sh(cg,1.2));r(bx+3,bt+3,.6,top-bt,sh(cg,.85));r(bx+12,bt+2,.6,top-bt+1,sh(cg,.85));r(bx-1.5,top+4,20,1.2,sh(cg,.8))});
-    const fw=(t,y,px,c)=>{g.font=px+"px 'Press Start 2P',monospace";g.textAlign="center";g.fillStyle=c;g.fillText(t,bx+8.5,y,15)};if(k===0)fw("INDIFFERENZIATA",bt+8,2,"#2a3a44");if(k===2){fw("PLASTICA",bt+7,2.6,"#2a2a20");fw("LATTINE",bt+10.5,2.6,"#2a2a20")}});
+    const fw=(t,y,px,c)=>{g.font=px+"px 'Press Start 2P',monospace";g.textAlign="center";g.fillStyle=c;g.fillText(t,bx+8.5,y,15)};if(k===0)fw("INDIFFERENZIATA",bt+8,2,"#2a3a44");if(k===1)fw("CARTA",bt+9,3,"#1a3050");if(k===2){fw("PLASTICA",bt+7,2.6,"#2a2a20");fw("LATTINE",bt+10.5,2.6,"#2a2a20")}});
   /* manifesto di Talento */
   al(.18,()=>r(299,58,58,58,"#000"));if(TALIMG.complete&&TALIMG.naturalWidth)g.drawImage(TALIMG,297,56,56,56);else r(297,56,56,56,"#1a1418");
   /* porta destra della sala G */
