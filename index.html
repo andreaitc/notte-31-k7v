@@ -1904,7 +1904,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v312";
+const GAMEVER="v313";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2227,7 +2227,7 @@ function sgiScene(){const el=(performance.now()-S.iT)/1000,boom=el>=SGI.bong,sk=
   woodFloor(150,"#8a5a3a");r(-6,146,396,4,"#5a3a24");
   const dx=122,dy=58,dw=40,dh=92,kn=SGI.k.some(t=>el>=t&&el<t+.12),hit=boom&&el<SGI.slam+.6;
   /* cartello G. */
-  r(199.5,67.5,23,18,OL);r(200,68,22,17,"#c0203a");r(200,68,22,.6,"#e04a5e");r(202,70,18,13,"#f6f6f2");txt("G",212,81,9,"#2a2a30");txt("g",218,81,4,"#2a2a30");
+  r(199.5,67.5,23,18,OL);r(200,68,22,17,"#c0203a");r(200,68,22,.6,"#e04a5e");r(202,70,18,13,"#f6f6f2");txt("G",213,81,9,"#2a2a30");
   r(205.5,62,.5,5,"#d8c060");disc(205.7,72,4.2,OL);disc(205.7,72,3.7,"#b8102a");r(204.4,66.6,2.6,1.6,"#d8b040");disc(204.3,70.6,1,"#f27a88");r(206.8,73.6,1.2,.4,"#ff9aa6");
   /* porta sinistra */
   sgiDoor(dx,dy,dw,dh,hit?Math.sin(F*3.1)*.05:kn?.01:0,hit,0);
