@@ -1905,7 +1905,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v326";
+const GAMEVER="v327";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3220,7 +3220,8 @@ function uq(name,L,pid){S.uq=S.uq||{};S.ua=S.ua||{};const k=name+":"+pid;if(S.ua
 function ask(kind){
   const p=PID[S.talk.pid],C=p.L,key=p.id+kind,again=S.asked[key];S.asked[key]=true;spend(COST.chiedi);
   S.qc=S.qc||{};const qk=p.id+"@"+S.step;S.qc[qk]=(S.qc[qk]||0)+1;const hintTail=pid=>S.qc[qk]>=2?hintTail0(pid):"";
-  const Q={start:"Valentino allarga le braccia: da dove comincio?",si:"Valentino annuisce: sì!",wa:p.screen?"Valentino mostra il messaggio alla webcam.":"Valentino mostra il messaggio WhatsApp.",strano:"Valentino si guarda intorno, alza le sopracciglia, allarga le braccia.",radio:"Valentino accende la radiolina sul canale 14.",scar:"Valentino mostra lo scarabocchio.",brin:"Valentino alza un bicchiere immaginario.",pao:"Valentino mostra una foto di Paolucci.",foto:"Valentino chiede di rivedere la foto."}[kind];
+  let Q={start:"Valentino allarga le braccia: da dove comincio?",si:"Valentino annuisce: sì!",wa:p.screen?"Valentino mostra il messaggio alla webcam.":"Valentino mostra il messaggio WhatsApp.",strano:"Valentino si guarda intorno, alza le sopracciglia, allarga le braccia.",radio:"Valentino accende la radiolina sul canale 14.",scar:"Valentino mostra lo scarabocchio.",brin:"Valentino alza un bicchiere immaginario.",pao:"Valentino mostra una foto di Paolucci.",foto:"Valentino chiede di rivedere la foto."}[kind];
+  if(p.id==="tacconi"&&cur().cam&&isKey(p.id)&&!S.sub&&!/^x\d$/.test(kind))Q="???";
   let a,th,done0=false,media=null,cut=null,auto=null,paper=null,a2=null;const s=cur();
   if(kind==="si"&&s.seats&&!S.seatFound&&isKey(p.id)&&!S.sub){startSeats();return}let code=PC(p.id)+"."+(QN[kind]||0);
   if(p.screen&&S.step>6){a="«...krrr...» (Il monitor è nero. Nessun segnale.)";th="Los problemas de comunicassione de siempre.";sfx("nada")}
