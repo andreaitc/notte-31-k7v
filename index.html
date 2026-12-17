@@ -1905,7 +1905,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v325";
+const GAMEVER="v326";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2094,7 +2094,7 @@ const STEPS=[
   post:"William: «Era Paolucci! E quel colpo... non mi piace per niente. Ma cosa avrà voluto dire? Cosa c'entra la Tacconi? Vai a parlarle, Valentino.»"},
  {room:"amministrazione",who:"tacconi",goal:"Trova la Tacconi",tell:"La Tacconi? Prova in amministrazione.",
   open:"«Valentino! Mi senti? Ti vedo a scatti, ma ti vedo!»",ov:"¿La Tacconi... nella televisiona? ¡Madre de Dios! ¿Dove andaremos a finire?",
-  say:"«Da qui vedo tutte le telecamere, anche quelle dello Studio. Stasera ho registrato delle cose strane. Guarda qua.»",th:"¿Las telecameras? A ver, a ver.",cam:1},
+  say:"«Da qui vedo tutte le telecamere, anche quelle dello Studio. Stasera ho registrato delle cose strane. Guarda qua.»",cam:1},
  {room:"biglietteria",who:"gloria",goal:"In biglietteria: chiedi a Gloria le chiavi del tendone",tell:"Gloria, in biglietteria, ha le chiavi del tendone.",yes:"Annuisci: sì!",
   open:"«Valentino! Cerchi le chiavi del tendone?»",ov:"Sì, sì. Las chiaves.",
   say:"«Il tendone è già aperto, ci sono le lezioni: vai pure. E se cerchi qualcuno che ha visto tutto dall'alto, cerca Stella: fa lezione nel tendone, appesa ai tessuti.»",th:"Stella. Al tendón."},
@@ -3032,7 +3032,7 @@ const CAMS=[
  {bg:()=>CAMBG,fg:()=>CAMFG,lab:"CAM 03 - ITC STUDIO",t:[19,58,10],w:100,cut:.72,p:[[88,190,2.6],[166,148,2.0],[226,110,1.45],[278,95,1.08],[314,83,.8]],
   l:"«ITC Studio, poco prima delle otto. Eccoli: la signora in rosso e Paolucci che vanno verso l'uscita.»"},
  {bg:()=>CAMFOY,lab:"CAM 01 - FOYER",t:[20,9,42],w:90,cut:.86,p:[[338,214,2.35],[300,196,2.2],[220,196,2.2],[140,196,2.2],[60,196,2.2],[-20,196,2.2]],
-  l:"«Foyer, dieci minuti dopo. Tirano dritto, senza salutare nessuno.»"},
+  l:"«Foyer, dieci minuti dopo. Tirano dritto, senza salutare nessuno. Sanno benissimo dove sono le telecamere: non si fanno mai riprendere in faccia.»"},
  {bg:()=>CAMSAL,lab:"CAM 02 - SALA GRANDE",t:[20,15,5],w:90,cut:.8,p:[[24,140,.75],[120,137,.72],[230,135,.7],[330,128,.68],[368,104,.6]],
   l:"«Sala grande. Attraversano la platea e vanno verso l'uscita di sicurezza. Lei non guarda neanche il palco: sa già dov'è tutto.»"},
  {bg:()=>CAMCOR,lab:"CAM 04 - CORTILE",t:[20,31,20],w:120,cut:.8,lsw:45,p:[[184,226,2.0],[192,200,1.6],[198,176,1.25],[202,159,1.0],[205,149,.85]],
@@ -3167,13 +3167,13 @@ function mediaHTML(T){
   if(T.paper)return `<span class="med"><span class="paper"><b>IL COPIONE DI MATTIA · A MARGINE, A MANO</b>${esc(T.paper)}</span></span>`;
   if(T.media==="pics")return `<span class="med"><img class="phot k" src="${kidsSrc()}" alt="I disegni dei bambini"></span>`;
   return""}
-function talkHTML(){const T=S.talk,p=PID[T.pid],pp=ROOMS[S.loc].ppl.filter(x=>!gone(x.id)||x.id===T.pid),full=T.shown>=T.len,ready=full&&(!T.v||T.vshown>=T.v.length)&&T.qok;
+function talkHTML(){{const T0=S.talk;if(T0&&T0.auto==="cam"&&!T0.camAt){T0.camAt=Date.now();setTimeout(()=>{if(S.talk===T0)render()},1050)}}const T=S.talk,p=PID[T.pid],pp=ROOMS[S.loc].ppl.filter(x=>!gone(x.id)||x.id===T.pid),full=T.shown>=T.len,ready=full&&(!T.v||T.vshown>=T.v.length)&&T.qok;
   const body=(T.paper&&T.pshow?`<span class="paper inl"><b>IL COPIONE DI MATTIA · A MARGINE</b>${esc(T.paper)}</span>`:"")+esc(T.a.slice(0,T.shown))+(full&&T.msg?`<span class="wa"><b>Paolucci · WhatsApp · 18:02</b>${esc(T.msg)}</span>`:"")+(full&&T.after?`<span class="aft">${esc(T.after)}</span>`:"")+(full&&T.cut?`<span class="cut">${esc(T.cut)}</span>`:"");
   const qs=ready?questions():[];
   return `<div class="ov talk2 ${T.msg?"hasmsg":""}" id="talk">${pp.length>1?`<div class="tabs"><span class="tl">CHI RISPONDE?</span>${pp.map(x=>`<button type="button" class="tab ${x.id===p.id?"on":""} ${isKey(x.id)&&!S.sub?"key":""}" data-p="${x.id}" title="${esc(x.n)}"><img src="${portraitSrc(x)}" alt="${esc(x.n)}"></button>`).join("")}</div>`:""}
    <div class="trow"><canvas id="pc" width="112" height="112" aria-label="Ritratto di ${esc(p.n)}"></canvas><div class="tcol"><h3>${esc(p.n.toUpperCase())}</h3><div class="say" id="say">${body}</div>${T.a2&&full?`<div class="say2"><img src="${portraitSrc(PID[T.a2.who])}" alt=""><div><h3>${esc(PID[T.a2.who].n.toUpperCase())}</h3><span id="say2">${esc(T.a2.txt.slice(0,T.s2||0))}</span></div></div>`:""}</div></div>
    <div class="vrow"><div class="vtxt">${T.q?`<span class="q">${esc(T.q)}</span>`:""}${full&&T.v?`<span class="th" id="vsay">${esc(T.v.slice(0,T.vshown))}</span>`:""}</div><img class="vp" src="${VALIMG()}" alt="Valentino"></div>
-   <div class="brow">${ready&&T.auto==="cam"&&!T.autoRun?`<div class="choices camwrap"><button type="button" class="ch bigcam" id="bcam"><span>▶ GUARDA LE TELECAMERE</span></button></div>`:ready?`<div class="choices">${qs.map((q,i)=>`<button type="button" class="ch ${S.asked[p.id+q.k]?"done":""}" data-q="${q.k}"><span>${i+1}. ${esc(q.l)}</span></button>`).join("")}
+   <div class="brow">${T.auto==="cam"&&!T.autoRun?(ready||Date.now()-(T.camAt||Date.now())>=1000?`<button class="go gold" id="bcam" type="button">GUARDA LE TELECAMERE &gt;</button>`:""):ready?`<div class="choices">${qs.map((q,i)=>`<button type="button" class="ch ${S.asked[p.id+q.k]?"done":""}" data-q="${q.k}"><span>${i+1}. ${esc(q.l)}</span></button>`).join("")}
    <button type="button" class="ch exit" id="bexit"><span>Saluta e torna nella stanza</span></button></div>`:`<div class="choices"></div>`}</div></div>`}
 function flushPend(){const q=S.pend||[];S.pend=[];q.forEach((t,i)=>setTimeout(()=>toast(t),i*2800))}
 function runAuto(T){if(T.auto==="cam"){startCam();return}if(T.auto==="radio")startRadio();else startCall()}
