@@ -369,7 +369,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 #dhint .tf{font-size:2.2em;line-height:1;filter:drop-shadow(0 .12em 0 #000)}#dhint .tt{font-size:.75em;margin-top:.2em;text-shadow:0 .15em 0 #000;animation:tht 1s steps(2) infinite}
 #dhint .da{display:none;font-size:1.5em;line-height:1;filter:drop-shadow(0 .1em 0 #000)}
 #dhint.v1 .dw{left:1.2em;top:-1.3em}#dhint.v1 .tf{transform:rotate(-90deg);animation:dhx .7s ease-in-out infinite alternate}
-#dhint.v2 .dw{left:-1.1em;top:1em}#dhint.v2 .tf{animation:dhy .7s ease-in-out infinite alternate}
+#dhint.v2 .dw{left:-1.1em;top:1em}#dhint.v2:not(.mp) .dw{left:1.7em;top:-.2em}#dhint.v2:not(.mp) .tf{animation:dhd .7s ease-in-out infinite alternate}@keyframes dhd{from{transform:rotate(-45deg) translate(.15em,.3em)}to{transform:rotate(-45deg) translate(0,0)}}#dhint.v2 .tf{animation:dhy .7s ease-in-out infinite alternate}
 #dhint.v3 .dw{left:-1.5em;bottom:1.4em;flex-direction:column-reverse}#dhint.v3 .tf{display:none}#dhint.v3 .da{display:block;animation:dhy3 .6s ease-in-out infinite alternate}#dhint.v3 .tt{margin:0 0 .2em}
 @keyframes dhx{from{transform:rotate(-90deg) translateY(0)}to{transform:rotate(-90deg) translateY(-.35em)}}@keyframes dhy{from{transform:translateY(.35em)}to{transform:translateY(0)}}@keyframes dhy3{from{transform:translateY(-.4em)}to{transform:translateY(0)}}#thint .tf{font-size:2.4em;line-height:1;filter:drop-shadow(0 .12em 0 #000);animation:thf 1s ease-in-out infinite}
 #thint .tt{font-size:.8em;margin-top:.3em;text-shadow:0 .15em 0 #000;animation:tht 1s steps(2) infinite}
@@ -1940,7 +1940,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v337";
+const GAMEVER="v338";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
