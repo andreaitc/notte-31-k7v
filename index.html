@@ -1944,7 +1944,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v358";
+const GAMEVER="v359";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3296,12 +3296,12 @@ const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scen
 function binoTick(){if(!S.binoc){S.binoc={t0:performance.now()};return}if((performance.now()-S.binoc.t0)/1000>=3.4&&!S.binoc.done){S.binoc.done=1;advance()}}
 const binoOn=()=>S.loc==="tin";
 function marDir(){if(S.marFwd&&!(S.mode==="arrive"&&S.seq&&CALL.indexOf(S.seq[S.seqI])>=0&&CALL.indexOf(S.seq[S.seqI])<9))return 0;if(S.mode!=="arrive"||!S.seq)return null;const b=S.seq[S.seqI];
-  if(b&&b.fx==="bino"&&S.binoc&&S.seq[1]&&/^ALTOL/.test(S.seq[1].txt||"")){const e=(performance.now()-S.binoc.t0)/1000;return [-1,0,1,-1][Math.min(3,Math.floor(e/.85))]}
-  if(S.seq.some(x=>/^ALTOL/.test(x.txt||"")))return -1;const i=CALL.indexOf(b);if(i>=0&&i<=3)return "ur";if(i>=9){S.marFwd=1;return 0}return null}
+  if(b&&b.fx==="bino"&&S.binoc&&S.seq[1]&&/^ALTOL/.test(S.seq[1].txt||"")){const e=(performance.now()-S.binoc.t0)/1000;return [0,1,0,-1][Math.min(3,Math.floor(e/.85))]}
+  if(S.seq.some(x=>/^ALTOL/.test(x.txt||"")))return -1;const i=CALL.indexOf(b);if(i===3)return "talk";if(i>=0&&i<=2)return "ur";if(i>=9){S.marFwd=1;return 0}return null}
 function binoDraw(p){const md=marDir(),ur=md==="ur",dir=md===null?[-1,0,1,0][(F>>3)%4]:ur?1:md,x=p.x,y=NPCY,c=p.c,sk=c.skin||"#e8b896",bo=c.body||"#444";
   const ae=S.aurc?(performance.now()-S.aurc.t0)/1000:S.marLow?AUR.low+5:-1;
-  if(S.marLow){/* abbassa il binocolo, ferma, in ascolto */
-    const bl=((ae-AUR.low)%1.1)>.95;person(x,y,Object.assign({},c,{gaze:0,noArm:1,shut:bl}),false);
+  if(S.marLow||md==="talk"){/* abbassa il binocolo: in ascolto, oppure parla a Stella */
+    const bl=!S.marLow?false:((ae-AUR.low)%1.1)>.95;person(x,y,Object.assign({},c,{gaze:md==="talk"?1:0,noArm:1,shut:bl},md==="talk"?{gazeY:-1}:{}),false);
     g.lineCap="round";for(const[w,col]of[[3.6,OL],[2.6,bo]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+4,y-24);g.lineTo(x+7,y-17);g.moveTo(x+16,y-24);g.lineTo(x+13,y-17);g.stroke()}g.lineCap="butt";
     box(x+5,y-19.5,4.6,5,"#1a1a1e");box(x+10.4,y-19.5,4.6,5,"#1a1a1e");r(x+9.6,y-18,.8,2,"#2a2a30");r(x+5.6,y-16.4,2.6,2.6,sk);r(x+11.8,y-16.4,2.6,2.6,sk);
     if(S.aurc&&ae>=AUR.low+.3){const qy=y-52-((F>>2)%2);txt("?",x+5,qy,9,"#ffd23c");txt("?",x+15,qy-4,7,"#ffd23c")}return}
