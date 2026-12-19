@@ -363,6 +363,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 #thint{position:absolute;right:6%;bottom:14%;z-index:60;pointer-events:none;display:none;flex-direction:column;align-items:center;font-family:var(--pix);color:#ffd23c}
 #thint.on{display:flex}
 #dhint{position:absolute;z-index:60;pointer-events:none;display:none;width:0;height:0;font-family:var(--pix);color:#ffd23c}#dhint.on{display:block}
+#dhint .dc{position:absolute;left:-1.5em;top:-1.5em;width:3em;height:3em;border:.18em solid #ffd23c;border-radius:50%;box-sizing:border-box;box-shadow:0 .1em 0 #000}#dhint.mp .dc,#dhint.mp .dr{left:-3em;top:-1.6em;width:6em;height:3.2em}#dhint.mp .dw{top:1.8em}
 #dhint .dr{position:absolute;left:-1.5em;top:-1.5em;width:3em;height:3em;border:.2em solid #ffd23c;border-radius:50%;box-sizing:border-box;animation:thr 1s ease-out infinite;opacity:0}
 #dhint .dw{position:absolute;display:flex;flex-direction:column;align-items:center}
 #dhint .tf{font-size:2.2em;line-height:1;filter:drop-shadow(0 .12em 0 #000)}#dhint .tt{font-size:.75em;margin-top:.2em;text-shadow:0 .15em 0 #000;animation:tht 1s steps(2) infinite}
@@ -372,7 +373,8 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 #dhint.v3 .dw{left:-1.5em;bottom:1.4em;flex-direction:column-reverse}#dhint.v3 .tf{display:none}#dhint.v3 .da{display:block;animation:dhy3 .6s ease-in-out infinite alternate}#dhint.v3 .tt{margin:0 0 .2em}
 @keyframes dhx{from{transform:rotate(-90deg) translateY(0)}to{transform:rotate(-90deg) translateY(-.35em)}}@keyframes dhy{from{transform:translateY(.35em)}to{transform:translateY(0)}}@keyframes dhy3{from{transform:translateY(-.4em)}to{transform:translateY(0)}}#thint .tf{font-size:2.4em;line-height:1;filter:drop-shadow(0 .12em 0 #000);animation:thf 1s ease-in-out infinite}
 #thint .tt{font-size:.8em;margin-top:.3em;text-shadow:0 .15em 0 #000;animation:tht 1s steps(2) infinite}
-#thint .tr{position:absolute;top:.2em;width:2.6em;height:2.6em;border:.2em solid #ffd23c;border-radius:50%;animation:thr 1s ease-out infinite;opacity:0}
+#thint .tc{position:absolute;left:50%;top:1.2em;width:3.3em;height:3.3em;margin:-1.65em 0 0 -1.65em;border:.18em solid #ffd23c;border-radius:50%;box-sizing:border-box;box-shadow:0 .1em 0 #000}
+#thint .tr{position:absolute;left:50%;top:1.2em;margin:-1.3em 0 0 -1.3em;width:2.6em;height:2.6em;border:.2em solid #ffd23c;border-radius:50%;animation:thr 1s ease-out infinite;opacity:0}
 @keyframes thf{0%,100%{transform:translateY(0)}50%{transform:translateY(.35em)}}@keyframes tht{50%{opacity:.4}}@keyframes thr{0%,45%{transform:scale(.3);opacity:0}55%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
 #boot{position:absolute;inset:0;z-index:400;background:#352879;border:2.2em solid #6c5eb5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;font-family:var(--pix);color:#6c5eb5}
 #boot .bt{color:#a5a3f7;text-align:center;font-size:1.25em;line-height:1.6}
@@ -475,8 +477,8 @@ html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm 
   <div class="screen" id="screen">
     <canvas id="cv" width="768" height="432" role="img" aria-label="Scena di gioco a pixel"></canvas>
     <div id="layer"></div>
-    <div id="thint"><div class="tr"></div><div class="tf">☝</div><div class="tt">TOUCH</div></div>
-    <div id="dhint" class="v2"><div class="dr"></div><div class="dw"><div class="da">▼</div><div class="tf">☝</div><div class="tt">TOUCH</div></div></div>
+    <div id="thint"><div class="tc"></div><div class="tr"></div><div class="tf">☝</div><div class="tt">TOUCH</div></div>
+    <div id="dhint" class="v2"><div class="dc"></div><div class="dr"></div><div class="dw"><div class="da">▼</div><div class="tf">☝</div><div class="tt">TOUCH</div></div></div>
     <div id="boot"><div class="bt">WHERE IN THE WORLD<br>IS THE PRESIDENT?</div><div class="bbar"><i id="bfill"></i></div><div class="bpc" id="bpc">0%</div><button type="button" id="bok" style="visibility:hidden">PRESS OK TO CONTINUE</button></div>
   </div>
 </div>
@@ -1938,7 +1940,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v336";
+const GAMEVER="v337";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3350,13 +3352,13 @@ let IDLE=performance.now();["pointerdown","keydown"].forEach(ev=>document.addEve
 function dlgWaiting(){if(!S||document.getElementById("boot"))return false;if(S.note)return true;
   if(S.phase==="play"){if(S.mode==="say"&&S.say)return true;if(S.mode==="explore"&&!S.talk&&!S.menu){const R=ROOMS[S.loc];if(R&&R.ppl&&R.ppl.some(p=>!gone(p.id)&&!(p.id==="jessica"&&S.jc)&&!S.met[p.id]))return true}const b=S.mode==="arrive"&&S.seq&&S.seq[S.seqI];return !!(b&&b.txt&&!b.fx&&presReady())}
   if(S.phase==="sgc")return !S.zT;if(S.phase==="post")return (S.pf||0)>=36&&!S.pdark&&S.pi<POST.length-1;if(S.phase==="ewin")return S.ewDark?S.ewD>48:S.ew>=24;return false}
-const TUT=["organizzatrici","direzione"];let DHV="v3";
+const TUT=["organizzatrici","direzione"];let DHV="v2";
 setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performance.now()-IDLE,tut=S&&S.phase==="play"&&TUT.includes(S.loc)&&!S.menu&&!document.getElementById("boot");
   let on=(S&&S.phase==="sgc"&&!S.zT&&!S.menu&&!document.getElementById("boot"))||(!tut&&dlgWaiting()&&el>12000&&(el-12000)%17000<2000),don=false;
   if(tut){const cyc=d=>el>d&&(el-d)%6000<4000;
     if(S.mode==="explore"&&!S.talk&&!S.note){const R=ROOMS[S.loc],p=R.ppl.find(q=>!gone(q.id)&&!(q.id==="jessica"&&S.jc)&&!S.met[q.id]);
       if(p){if(cyc(1000)&&dh){const x=p.screen?TACX+22:p.x+10,y=(p.screen?108:NPCY-56-(p.hang?46:0)-plift(p))+1.5;dh.className=DHV+(dh.classList.contains("on")?" on":"");dh.style.left=`calc(var(--cx) + var(--cw) * ${x/384})`;dh.style.top=`calc(var(--cy) + var(--ch) * ${y/216})`;don=true}}
-      else{const b=$("bmap");if(b&&cyc(1000)&&dh){const sr=$("screen").getBoundingClientRect(),br=b.getBoundingClientRect();dh.className="v2"+(dh.classList.contains("on")?" on":"");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}}
+      else{const b=$("bmap");if(b&&cyc(1000)&&dh){const sr=$("screen").getBoundingClientRect(),br=b.getBoundingClientRect();dh.className="v2 mp"+(dh.classList.contains("on")?" on":"");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}}
     else if(dlgWaiting()&&cyc(4000))on=true}
   if(dh&&don!==dh.classList.contains("on"))dh.classList.toggle("on",don);if(on!==h.classList.contains("on"))h.classList.toggle("on",on)},300);
 /* pagina d'avvio: barra che si riempie, poi PRESS OK; il tocco sblocca l'audio */
