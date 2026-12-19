@@ -583,7 +583,7 @@ const ROOMS = {
     objs:[{n:"il secchio",b:[100,162,30,26],txt:"Il secchio di Valentino. Acqua, detersivo e basta.",th:"Mi cubo."},{n:"il cartello delle toilette",b:[16,64,112,36],txt:"TOILETTE, per tutte e per tutti: uomini, donne, robot, alieni, sirene, chi va in carrozzina e chi cambia il pannolino. Valentino approva: si pulisce uguale.",th:"Tutti benvenutos."},{n:"il bagno",b:[247,37,70,113],txt:"La porta del bagno è aperta. Dentro, l'antibagno con il lavandino e in fondo la porta del WC: occupato da quaranta minuti. Da dentro, qualcuno ripete: “ancora cinque minuti”.",th:"Siempre uguale."}]},
   cortile:{n:"Cortile",z:"fuori",
     ppl:[P("igor","Igor","tecnico e fumatore",{body:"#3a4a3a",hair:"#2a1a10",hat:"#2a2a3a"},160,{
-      greet:["Brrr. Valentino, fumi anche tu? No? Bravo, fai bene.", "Siamo qui fuori da un'ora. Ultima sigaretta, giuro."],again:["Ultima sigaretta. Giuro."],
+      greet:["Brrr. Valentino, fumi anche tu? No? Bravo, fai bene.", "Siamo qui fuori da troppo: mi si sono congelati i terminali. Ultima sigaretta, giuro."],again:["Ultima sigaretta. Giuro."],
       foto:"«Paolucci? Era qui fuori verso le otto con una donna col cappello a tesa larga. Sono andati verso il fondo del cortile.»",
       strano:"«Il Teatrobus ha le tendine tirate. Non le tirano mai.»",
       aiuto:"«Gentile. Ma qui fuori non c'è niente da fare: solo freddo e mozziconi.»"}),P("cavrini","Cavrini","tecnico e fumatore",{body:"#4a6a8a",hair:"#999999",hat:"#7a2a2a"},186,{
@@ -1944,7 +1944,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v359";
+const GAMEVER="v360";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3287,7 +3287,7 @@ function trigOf(s){return s.trig||(s.only?["start"]:s.yes?["si"]:["pao","wa"])}
 function lc(t){return t.charAt(0).toLowerCase()+t.slice(1)}
 
 /* STELLA E CLIO SCENDONO DAI TESSUTI */
-const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scendi un attimo!"},{who:"stella",txt:"Arrivo! Che succede?",call:"stella"},
+const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1,sm:1},{who:"martina",txt:"Scendi un attimo!"},{who:"stella",txt:"Arrivo! Che succede?",call:"stella"},
   {who:"martina",txt:"C'è Valentino che ti cerca. E già che ci sei, chiama anche Clio: più siamo a controllare le polpette, meglio è."},{who:"stella",txt:"CLIOOO! Vieni giù!"},
   {who:"clio",txt:"Arrivo!",call:"clio"},
   {who:"stella",txt:"Valentino! Paolucci? Da lassù l'ho visto verso le otto e mezza, con la signora in rosso, diretti in fondo al cortile. Si è girato verso il foyer e ha fatto un segno, tipo “fotografami”."},
