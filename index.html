@@ -1943,7 +1943,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v347";
+const GAMEVER="v348";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3355,10 +3355,11 @@ let IDLE=performance.now();["pointerdown","keydown"].forEach(ev=>document.addEve
 function dlgWaiting(){if(!S||document.getElementById("boot"))return false;if(S.note)return true;
   if(S.phase==="play"){if(S.mode==="say"&&S.say)return true;if(S.mode==="explore"&&!S.talk&&!S.menu){const R=ROOMS[S.loc];if(R&&R.ppl&&R.ppl.some(p=>!gone(p.id)&&!(p.id==="jessica"&&S.jc)&&!S.met[p.id]))return true}const b=S.mode==="arrive"&&S.seq&&S.seq[S.seqI];return !!(b&&b.txt&&!b.fx&&presReady())}
   if(S.phase==="sgc")return !S.zT;if(S.phase==="post")return (S.pf||0)>=36&&!S.pdark&&S.pi<POST.length-1;if(S.phase==="ewin")return S.ewDark?S.ewD>48:S.ew>=24;return false}
-const TUT=["organizzatrici"];let DHV="v2";
+const TUT=["organizzatrici"];let RDY=0,PRVW=false;let DHV="v2";
 setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performance.now()-IDLE,tut=S&&S.phase==="play"&&TUT.includes(S.loc)&&!S.menu&&!document.getElementById("boot");
   let oon=false,on=(S&&S.phase==="sgc"&&!S.zT&&!S.menu&&!document.getElementById("boot"))||(!tut&&dlgWaiting()&&el>12000&&(el-12000)%17000<2000),don=false;
-  if(tut){const cyc=d=>el>d&&(el-d)%6000<4000;
+  {const st=!(S&&S.phase==="play"&&S.mode==="arrive")||(FROMR[S.loc]?S.vx<=stopX():S.vx>=stopX()),w=dlgWaiting()&&st;if(w&&!PRVW)RDY=performance.now();PRVW=w;if(tut&&!st){on=false}}
+  if(tut){const el2=performance.now()-Math.max(IDLE,RDY),cyc=d=>PRVW&&el2>d&&(el2-d)%6000<4000;
     if(S.mode==="explore"&&!S.talk&&!S.note){const R=ROOMS[S.loc],p=R.ppl.find(q=>!gone(q.id)&&!(q.id==="jessica"&&S.jc)&&!S.met[q.id]);
       if(p){if(cyc(1000)&&dh){const x=p.screen?TACX+22:p.x+10,y=(p.screen?108:NPCY-56-(p.hang?46:0)-plift(p))+1.5;dh.className=DHV+(dh.classList.contains("on")?" on":"");dh.style.left=`calc(var(--cx) + var(--cw) * ${x/384})`;dh.style.top=`calc(var(--cy) + var(--ch) * ${y/216})`;don=true}}
       else{const b=$("bmap"),gm=$("bgoalmap");if(gm&&!gm.dataset.t0)gm.dataset.t0=performance.now();const e2=gm?performance.now()-Math.max(+gm.dataset.t0,IDLE):0;if(b&&gm&&e2%6000<4000&&dh){const sr=$("screen").getBoundingClientRect(),br=b.getBoundingClientRect();dh.className="v2 mp"+(dh.classList.contains("on")?" on":"");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}}
