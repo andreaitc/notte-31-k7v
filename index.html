@@ -668,7 +668,7 @@ const COST={muovi:3,lontano:8,chiedi:3,guarda:2}, START=20*60, END=23*60+59;
 let VALPHOTO=IMGD.valentino;
 ROOMS.scaffe={n:"ITC Studio, angolo caffè",z:"studio",hidden:1,ppl:[],th:"El rincón del cafè.",objs:[{n:"la macchinetta del caffè",b:[212,46,56,130],sp:[218,130,46,44],main:1},{n:"il cartello",b:[220,58,30,18],txt:"«MACCHINETTA FUORI SERVIZIO». Scritto a mano, con lo scotch storto.",th:"Otra vez."},{n:"le cassette di legno",b:[160,142,40,40],txt:"Cassette della frutta diventate sgabelli. Comodissime, dicono. Nessuno ci si siede mai.",th:"Muy duras."},{n:"il quadro",b:[316,52,62,62],txt:"Una foto della sala grande dell'ITC Teatro, vuota, con tutte le luci accese.",th:"Mi casa."},{n:"il front office",b:[0,20,60,150],txt:"Si torna al front office.",th:"Vamos.",go:"sfront"}]};
 ROOMS.tin={n:"Dentro il tendone",z:"fuori",hidden:1,ppl:[],th:"Dentro al circo.",
-  objs:[{n:"il buffet",b:[86,130,90,62]},{n:"il palco",b:[60,124,264,30],txt:"Il palco del tendone. Legno scuro, graffiato da mille prove. In fondo, una panca sola, come in uno spettacolo che non è ancora cominciato.",th:"Que bello."},{n:"le americane",b:[48,10,280,40],txt:"Le americane delle luci. Tutti i fari puntati sul centro. Sul centro, nessuno.",th:"Silencio."},{n:"le gradinate",b:[0,118,42,90],txt:"Novanta posti. Stasera tutti vuoti, tranne uno: c'è una sciarpa dimenticata. Non rossa, per fortuna.",th:"Meno male."},{n:"l'uscita",b:[344,86,40,120],txt:"L'uscita del tendone. Valentino torna fuori.",th:"Fuori, ¡vamos!",go:"lab"},{n:"il vaso col fuoco",b:[304,170,28,30]},{n:"le polpette",b:[96,134,52,28]}]};
+  objs:[{n:"il buffet",b:[86,130,90,62]},{n:"il palco",b:[60,124,264,30],txt:"Il palco del tendone. Legno scuro, graffiato da mille prove. In fondo, una panca sola, come in uno spettacolo che non è ancora cominciato.",th:"Que bello."},{n:"le americane",b:[48,10,280,40],txt:"Le americane delle luci. Tutti i fari puntati sul centro. Sul centro, nessuno.",th:"Silencio."},{n:"le gradinate",b:[0,118,42,90],txt:"Novanta posti. Stasera tutti vuoti, tranne uno: c'è una sciarpa dimenticata. Non rossa, per fortuna.",th:"Meno male."},{n:"l'uscita",b:[344,86,40,120],txt:"L'uscita del tendone. Valentino torna fuori.",th:"Fuori, ¡vamos!",go:"lab"},{n:"il vaso col fuoco",b:[300,131,24,24]},{n:"le polpette",b:[96,134,52,28]}]};
 function moveP(id,to,x,extra){for(const k in ROOMS){const R=ROOMS[k],i=R.ppl.findIndex(p=>p.id===id);if(i>=0){const p=R.ppl.splice(i,1)[0];p.x=x;Object.assign(p,extra||{});ROOMS[to].ppl.push(p);return}}}
 const SCP={};for(const id of["monia","laura","giulia","lea"])for(const k in ROOMS){const R=ROOMS[k],i=R.ppl.findIndex(p=>p.id===id);if(i>=0)SCP[id]=R.ppl.splice(i,1)[0]}
 const SCX={monia:224,laura:330,giulia:300,lea:222};for(const id in SCX)if(SCP[id])SCP[id].x=SCX[id];
@@ -1780,7 +1780,7 @@ function draw(){
     if(k==="cortile")cortileScene();
     else if(k==="lab"){sky();ground();layer("tenda",tenda);tendaAnim()}
     else if(k==="bus"){sky();ground();const tt=(F%130)/130;SHX=tt<.5?-6+tt*2*96:-6+(1-tt)*2*96;bus(52,GY+16,2.7,S.found.length===3);SHX=null}
-    else{layer("room_"+k,()=>STUDIO[k]?STUDIO[k]():room(k));if(!STUDIO[k])roomAnim(k);if(k==="tin")firePot(318,198);auleScene(k,false)}
+    else{layer("room_"+k,()=>STUDIO[k]?STUDIO[k]():room(k));if(!STUDIO[k])roomAnim(k);if(k==="tin")firePot(312,153,.68);auleScene(k,false)}
     if(k==="foyer")cats();
     const s=stopX();if(S.vx<s)S.vx=Math.min(s,S.vx+(calmo?400:7));else if(S.vx>s)S.vx=Math.max(s,S.vx-(calmo?400:7));
     const spk=S.mode==="arrive"&&S.seq[S.seqI]&&S.seq[S.seqI].txt&&presReady()?S.seq[S.seqI].who:(S.mode==="say"&&S.say?S.say.pid:null);if(spk&&spk!=="val"){const[hx,hy]=headPos(spk);for(let yy=62;yy<hy-4;yy+=4)r(hx-.5,yy,1,2,"#f4f4ff")}
@@ -1944,7 +1944,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v357";
+const GAMEVER="v358";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
