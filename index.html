@@ -748,9 +748,9 @@ function sfx(n,arg){ if(!SND) return; try{
     o.connect(f);f.connect(gg);gg.connect(AC.destination);o.start(t);l.start(t);o.stop(t+.8);l.stop(t+.8);return}
   if(n==="cry"){[[0,.42],[.7,.5]].forEach(([d,L])=>{const o=AC.createOscillator(),f=AC.createBiquadFilter(),gg=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();
     o.type="sawtooth";f.type="bandpass";f.frequency.value=1100;f.Q.value=1.4;const a=t+d;
-    o.frequency.setValueAtTime(420,a);o.frequency.linearRampToValueAtTime(640,a+L*.35);o.frequency.linearRampToValueAtTime(470,a+L);
+    const pm=S.loc==="tin"?1.35:1;o.frequency.setValueAtTime(420*pm,a);o.frequency.linearRampToValueAtTime(640*pm,a+L*.35);o.frequency.linearRampToValueAtTime(470*pm,a+L);
     v.frequency.value=9;vg.gain.value=18;v.connect(vg);vg.connect(o.frequency);
-    gg.gain.setValueAtTime(0,a);gg.gain.linearRampToValueAtTime(S.loc==="tin"?.05:.16,a+.05);gg.gain.setValueAtTime(S.loc==="tin"?.05:.16,a+L*.7);gg.gain.linearRampToValueAtTime(0,a+L);
+    gg.gain.setValueAtTime(0,a);gg.gain.linearRampToValueAtTime(S.loc==="tin"?.022:.16,a+.05);gg.gain.setValueAtTime(S.loc==="tin"?.022:.16,a+L*.7);gg.gain.linearRampToValueAtTime(0,a+L);
     o.connect(f);f.connect(gg);gg.connect(AC.destination);o.start(a);v.start(a);o.stop(a+L+.05);v.stop(a+L+.05)})}
   if(n==="step"){tone(220,t,.05,"square",.04);tone(170,t+.09,.05,"square",.04)}
   if(n==="talk"){tone(440,t,.06,"square",.04);tone(520,t+.08,.06,"square",.04);tone(470,t+.16,.06,"square",.04)}
@@ -1944,7 +1944,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v356";
+const GAMEVER="v357";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2238,7 +2238,7 @@ function enter(k){S.bachT0=0;if(k==="lab"&&PID.carlo)PID.carlo.x=S.step>=12?244:
   if(SCLINE[k]&&!(PID.patty&&R.ppl.includes(PID.patty)&&!gone("patty"))){const[w,L]=SCLINE[k];S.seq=L.map(t=>({who:w,txt:t})).concat(S.seq)}
   if(S.pattyAt===k&&cur().who==="patty"&&!S.heard[S.step])S.seq=[{who:"patty",txt:"Ciao Valentino! Mi dicono che mi stavi cercando."}];
   if(k==="sg"&&S.step<=PIDX())S.seq=[{who:"val",txt:"La sala G. Vacía. ¿Dónde están todos?"}];
-  if(k==="tin"&&cur().who==="martina"&&!S.marIn){S.marIn=1;S.seq=[{who:"martina",txt:"ALTOLÀ! Guai a te se ti avvicini alle polpette!",urlo:1,sm:1},{who:"martina",txt:"È la quarta volta che le conto e continuano a sparire."}]}
+  if(k==="tin"&&cur().who==="martina"&&!S.marIn){S.marIn=1;S.seq=[{who:"martina",txt:"",fx:"bino",now:1},{who:"martina",txt:"ALTOLÀ! Guai a te se ti avvicini alle polpette!",urlo:1,sm:1},{who:"martina",txt:"È la quarta volta che le conto e continuano a sparire."}]}
   if(k==="sg"&&!S.sgcDone&&S.step>PIDX()){S.sgcDone=1;S.vx=80;S.seq=[];S.mode="explore";startSgi();return}
   S.seqI=0;S.seqT=0;sfx("step");if(!S.seq.length)S.mode="explore";render();
 }
@@ -3295,7 +3295,9 @@ const CALL=[{who:"martina",txt:"STELLAAAAAAAA!",urlo:1},{who:"martina",txt:"Scen
 /* Martina scruta col binocolo a sinistra e a destra */
 function binoTick(){if(!S.binoc){S.binoc={t0:performance.now()};return}if((performance.now()-S.binoc.t0)/1000>=3.4&&!S.binoc.done){S.binoc.done=1;advance()}}
 const binoOn=()=>S.loc==="tin";
-function marDir(){if(S.mode!=="arrive"||!S.seq)return null;const b=S.seq[S.seqI];if(S.seq[0]&&/^ALTOL/.test(S.seq[0].txt||""))return -1;const i=CALL.indexOf(b);if(i>=0&&i<=8)return "ur";if(i===9)return 0;return null}
+function marDir(){if(S.marFwd&&!(S.mode==="arrive"&&S.seq&&CALL.indexOf(S.seq[S.seqI])>=0&&CALL.indexOf(S.seq[S.seqI])<9))return 0;if(S.mode!=="arrive"||!S.seq)return null;const b=S.seq[S.seqI];
+  if(b&&b.fx==="bino"&&S.binoc&&S.seq[1]&&/^ALTOL/.test(S.seq[1].txt||"")){const e=(performance.now()-S.binoc.t0)/1000;return [-1,0,1,-1][Math.min(3,Math.floor(e/.85))]}
+  if(S.seq.some(x=>/^ALTOL/.test(x.txt||"")))return -1;const i=CALL.indexOf(b);if(i>=0&&i<=3)return "ur";if(i>=9){S.marFwd=1;return 0}return null}
 function binoDraw(p){const md=marDir(),ur=md==="ur",dir=md===null?[-1,0,1,0][(F>>3)%4]:ur?1:md,x=p.x,y=NPCY,c=p.c,sk=c.skin||"#e8b896",bo=c.body||"#444";
   const ae=S.aurc?(performance.now()-S.aurc.t0)/1000:S.marLow?AUR.low+5:-1;
   if(S.marLow){/* abbassa il binocolo, ferma, in ascolto */
