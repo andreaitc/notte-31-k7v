@@ -473,6 +473,7 @@ html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm 
 .map{padding-bottom:3.5%}.map .maphead span{margin-left:2.4em}
 @media (hover:hover) and (pointer:fine){.bjpad{display:none!important}}.bjpad{position:absolute;left:var(--cx);width:var(--cw);top:calc(var(--cy) + var(--ch) - 3.4em);display:flex;gap:.6em;padding:0 .8em;box-sizing:border-box;z-index:30;pointer-events:none}.bjpad button{pointer-events:auto;min-width:3.2em;height:2.8em;font-size:.9em!important;touch-action:none;user-select:none;-webkit-user-select:none;opacity:.85}.bjpad .bjj{margin-left:auto;min-width:5em}
 .ioshint{position:absolute;left:calc(var(--cx) + var(--cw) * .5);transform:translateX(-50%);bottom:calc(100% - var(--cy) - var(--ch) + .6em);width:min(88%,32em);box-sizing:border-box;z-index:40;background:#0b0f2aee;border:2px solid #ffd23c;color:#f4f4ff;padding:.6em .8em;display:grid;gap:.4em;font-family:var(--pix);font-size:.55em;line-height:1.6;text-align:center}.ioshint b{color:#ffd23c}.ioshint u{color:#5ee6ff;text-decoration:none}.ioshint button{justify-self:center;font-size:1em!important;padding:.4em 1em}
+.tsbar{position:fixed;z-index:80;background:#0a0a14;border:2px solid #6c6a88;box-sizing:border-box;touch-action:none}.tsbar i{position:absolute;left:0;right:0;background:#ffd23c}
 </style>
 
 <div class="stage">
@@ -1943,7 +1944,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v352";
+const GAMEVER="v353";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3592,5 +3593,16 @@ start({});
 
 </script>
 
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* barra di scorrimento visibile per i testi lunghi del box intervista */
+(function(){const bars=new Map();
+  function upd(){const els=[...document.querySelectorAll(".talk2 .say,.talk2 .vtxt")].filter(e=>e.offsetParent&&e.scrollHeight>e.clientHeight+3);
+    for(const [e,b] of bars)if(!els.includes(e)||!document.body.contains(e)){b.remove();bars.delete(e)}
+    for(const e of els){let b=bars.get(e);if(!b){b=document.createElement("div");b.className="tsbar";b.innerHTML="<i></i>";document.body.appendChild(b);bars.set(e,b);
+        b.addEventListener("pointerdown",ev=>{ev.preventDefault();ev.stopPropagation();const mv=m=>{const r=b.getBoundingClientRect(),k=Math.max(0,Math.min(1,(m.clientY-r.top)/r.height));e.scrollTop=k*(e.scrollHeight-e.clientHeight);upd()};mv(ev);const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+        e.addEventListener("scroll",upd,{passive:true})}
+      const r=e.getBoundingClientRect(),w=Math.max(8,Math.round(r.height*.06));Object.assign(b.style,{left:(r.right+3)+"px",top:r.top+"px",height:r.height+"px",width:Math.min(w,12)+"px"});
+      const t=b.firstChild,ratio=e.clientHeight/e.scrollHeight,th=Math.max(18,r.height*ratio),pos=(e.scrollTop/(e.scrollHeight-e.clientHeight||1))*(r.height-th);Object.assign(t.style,{height:th+"px",top:pos+"px"})}}
+  setInterval(upd,250);addEventListener("resize",upd)})();
+</script>
 </body></html>
