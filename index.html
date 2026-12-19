@@ -1663,9 +1663,9 @@ function tendaLontana(){const W="#c8c0b0",Wd="#a8a090",RB="#6a1820";
   poly([[286,120],[378,120],[360,100],[304,100]],W);poly([[332,100],[360,100],[378,120],[332,120]],Wd);
   r(284,120,96,3,RB);r(286,123,92,25,W);r(332,123,46,25,Wd);poly([[320,128],[344,128],[332,121]],RB);r(322,128,20,20,"#e0d8c8");al(.5,()=>r(331,132,2,16,"#ffd98a"));
   al(.35,()=>r(282,92,100,58,"#0b1030"))}
-function busFront(x,y,fs){fs=fs||3.5;/* Teatrobus visto da davanti */const CR="#e8d8a8",GR="#4a6a44";
+function busFront(x,y,fs,lit){fs=fs||3.5;/* Teatrobus visto da davanti */const CR="#e8d8a8",GR="#4a6a44";
   r(x-1,y-55,44,56,OL);r(x,y-54,42,24,CR);r(x,y-30,42,30,GR);r(x,y-54,42,1,"#f8ecc8");
-  r(x+2,y-52,38,8,"#16161c");{const c=(F>>4)%6?"#ffb040":"#ffe070";txt("ITCTEATRO",x+21,y-46.2,fs,c)}
+  r(x+2,y-52,38,8,"#16161c");if(lit){const c=(F>>4)%6?"#ffb040":"#ffe070";txt("ITCTEATRO",x+21,y-46.2,fs,c)}
   r(x+2,y-42,38,16,"#1c2a3a");r(x+3,y-41,17,14,"#2a3d55");r(x+22,y-41,17,14,"#2a3d55");r(x+20.5,y-42,1,16,OL);al(.35,()=>poly([[x+5,y-41],[x+11,y-41],[x+6,y-28],[x+3,y-28]],"#8ab0d0"));
   r(x,y-24,42,1,"#34502e");disc(x+6,y-17,3,"#fff3b0");disc(x+36,y-17,3,"#fff3b0");disc(x+6,y-17,1.5,"#ffffff");disc(x+36,y-17,1.5,"#ffffff");
   r(x+14,y-20,14,6,"#34502e");for(let i=0;i<4;i++)r(x+15,y-19+i*1.4,12,.6,"#5e8058");r(x+15,y-11,12,3,"#f4f4f0");txt("BO 31",x+21,y-8.6,2.5,"#1a1a1a");
@@ -1842,11 +1842,11 @@ function draw(){
     titleYard(true,()=>{
       if(f<30){const j=f>=14?(F%2)*1.6:0,jy=f>=14?((F>>1)%2)*1.2:0;if(f>=14){for(let i=0;i<4;i++)al(.45,()=>disc(356+i*7+(F%4)*2,170-i*6,3+i,"#b0b0c0"));
           for(let i=0;i<7;i++){const k=((F*.9+i*6)%42)/42;al(.55*(1-k),()=>disc(350+Math.sin(i*2.1+F*.1)*4+k*10,126-k*60,2.5+k*9,i%2?"#8a8a96":"#a8a8b4"))}}
-        g.save();g.translate(0,-jy);g.save();g.translate(336.5+j,173);g.scale(.88,.8);busFront(0,0,4.3);g.restore();g.restore()}
+        g.save();g.translate(0,-jy);g.save();g.translate(336.5+j,173);g.scale(.88,.8);{const fr=S.fr||0;busFront(0,0,4.3,fr>=30||(fr>=14&&[1,0,0,1,1,0,1,0,0,0,1,1,0,1,1,1][fr-14]))}g.restore();g.restore()}
       else if(f<40){/* trottola: gira su se stesso e finisce col retro verso di noi */const k=(f-30)/10,e=1-(1-k)*(1-k),a=e*17*Math.PI,c=Math.cos(a),sx=Math.max(.06,Math.abs(c)),hop=Math.abs(Math.sin(k*Math.PI*3))*10,sq=1+Math.sin(a*2)*.12;
         for(let i=0;i<4;i++)al(.4,()=>disc(355+(i-1.5)*14+(F%3),176-i%2*3,5+i,"#b0b0c0"));
         g.save();g.translate(355,176-hop);g.rotate(Math.sin(a)*.12);g.scale(sx*sq,2-sq);g.translate(-355,-176);
-        if(c>0){g.save();g.translate(336.5,173);g.scale(.88,.8);busFront(0,0,4.3);g.restore()}else busRear(BRX,BRY,BRS,0);g.restore()}
+        if(c>0){g.save();g.translate(336.5,173);g.scale(.88,.8);busFront(0,0,4.3,1);g.restore()}else busRear(BRX,BRY,BRS,0);g.restore()}
       else if(f<96){const k=Math.min(1,(f-40)/56),e=k*k*(3-2*k),x=BRX+e*(372-BRX),y=BRY-e*(BRY-(GY-42)),s=BRS*(1-e*.92);
         for(let i=0;i<3;i++)al(.3*(1-k),()=>disc(x+(i-1)*6,y-2-i*3,(3+i)*s+1,"#b0b0c0"));busRear(x,y,s,(F>>1)%2)}});
     {const vx=100,walk=false,bk=f<100;g.save();if(!bk){g.translate(2*(vx+10),0);g.scale(-1,1)}const vy=GY+14,ty=vy-25;person(vx,vy,Object.assign({},VAL,bk?{tel:1,back:1}:{tel:1}),walk);
@@ -1943,7 +1943,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v350";
+const GAMEVER="v351";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
