@@ -1947,7 +1947,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v372";
+const GAMEVER="v373";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3576,6 +3576,8 @@ function go(k){if(k===S.loc){S.mode="explore";render();return}
 /* tocchi sulla scena */
 function toLogic(e){const c=$("cv").getBoundingClientRect();return[(e.clientX-c.left)/c.width*384,(e.clientY-c.top)/c.height*216]}
 function hit(x,y){const R=ROOMS[S.loc];
+  /* zona larga attorno ai tre pallini sopra la testa: ha la precedenza sugli oggetti vicini */
+  for(const p of R.ppl.filter(p=>!gone(p.id)&&!p.screen)){const oy=(p.hang?46:0)+plift(p),dy=NPCY-56-oy;if(Math.abs(x-(p.x+10))<=17&&y>=dy-16&&y<=dy+10)return{pid:p.id}}
   for(const p of R.ppl.filter(p=>!gone(p.id))){if(p.screen){if(x>=TACX-2&&x<=TACX+38&&y>=98&&y<=138)return{pid:p.id}}else{const oy=(p.hang?46:0)+plift(p);if(x>=p.x-2&&x<=p.x+22&&y>=NPCY-60-oy&&y<=NPCY+2-oy)return{pid:p.id}}}
   for(let i=R.objs.length-1;i>=0;i--){const[bx,by,bw,bh]=R.objs[i].b;if(x>=bx&&x<=bx+bw&&y>=by&&y<=by+bh)return{obj:i}}
   return null}
