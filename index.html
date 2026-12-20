@@ -1947,7 +1947,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v368";
+const GAMEVER="v369";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2345,7 +2345,7 @@ const PRES_R={aurora:"Bambin Gesù",jessica:"Maria",belle:"tale e quale al bue",
  vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
  igor:"pastore che si scalda al fuoco",cavrini:"pastore che si scalda al fuoco",william:"pastore inglese che sta lontano dal fuoco",carlo:"il pastore dormiente tanto è in pensione",
  mario:"lo zampognaro, ma suona Marracash",martina:"fornaia",sonia:"la locandiera: «Non c'è posto. Però vi faccio fattura»",cristina:"Re Magio: porta l'incenso, da vicecapa presidenziale",
- giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"una scribana del Nuovo Testamento",ida:"la bracera di arrosticini",izzo:"il ciabattino",mattia:"il pescatore",
+ giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"una scribana del Nuovo Testamento",ida:"la braciaiola di arrosticini",izzo:"il ciabattino",mattia:"il pescatore",
  jack:"il fabbro",paolo:"il venditore di caldarroste",bagnara:"sarta",jessichina:"oste alla macchinetta del caffè che fa le bizze",biljana:"la pastorella con la pecora",
  laura:"riporta le pecore all'ovile, con la frusta",giulia:"la pastora scout",patty:"saltinbanco danzerina",irene:"impagliatrice di sedie"};
 function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
