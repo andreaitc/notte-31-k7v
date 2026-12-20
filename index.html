@@ -1947,7 +1947,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v363";
+const GAMEVER="v364";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1965,13 +1965,14 @@ function bindHud(){
 }
 function fullscreen(fromStart){const e=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();return}
   const q=e.requestFullscreen||e.webkitRequestFullscreen;if(!q){if(!fromStart&&TOUCH){TOPGAP=TOPGAP?0:1;fitScreen()}return}try{const p=q.call(e);if(p&&p.then)p.then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(x){}}).catch(()=>{})}catch(x){}}
-const IOSHINT=(()=>{try{return /iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches&&window.top===window}catch(e){return false}})();
+const IPAD=(()=>{try{return /iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}catch(e){return false}})();
+const IOSHINT=(()=>{try{return (/iPhone|iPod|iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches&&window.top===window}catch(e){return false}})();
 function iosHidden(){if(S.iosHide)return true;try{return localStorage.getItem("iosHint")==="1"}catch(e){return false}}
 function render(){try{eggMark()}catch(_){}
   if(S.phase==="play"&&S.mode==="explore"&&!S.menu&&!S.talk&&!S.note&&gameDone()&&allEggs()&&!lsGet(EWK)){startEwin();return}
   const ph=S.phase;let h="";
   if(ph==="title")h=`<div class="ov title"><h1>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h1>${lsGet(SVK)?`<div class="tbtns"><button class="blink tcont" id="bcont" type="button">CONTINUA</button></div>`:`<button class="blink" id="bstart" type="button">PRESS START</button>`}
-    <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU IPHONE GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:""}`;
+    <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU ${IPAD?"IPAD":"IPHONE"} GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:""}`;
   else if(ph==="brief")h=`<div class="ov crawl"><div class="cw"><div class="ct">
     <h4>EPISODIO XXXII</h4><h3>WHERE IN THE WORLD IS THE PRESIDENT?</h3>
     <p>È la sera del 31 dicembre. All'ITC Teatro tutta la squadra aspetta il tradizionale discorso di fine anno del presidente.</p>
