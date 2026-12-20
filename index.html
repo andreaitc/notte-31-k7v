@@ -1947,7 +1947,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v364";
+const GAMEVER="v365";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -1963,8 +1963,19 @@ function bindHud(){
   const f=$("bfs");if(f)f.onclick=e=>{e.stopPropagation();fullscreen()};
   document.querySelectorAll("[data-ic]").forEach(c=>clueIcon(c,c.dataset.ic));
 }
-function fullscreen(fromStart){const e=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();return}
-  const q=e.requestFullscreen||e.webkitRequestFullscreen;if(!q){if(!fromStart&&TOUCH){TOPGAP=TOPGAP?0:1;fitScreen()}return}try{const p=q.call(e);if(p&&p.then)p.then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(x){}}).catch(()=>{})}catch(x){}}
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const APPMODE=(()=>{try{return !!navigator.standalone||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches}catch(e){return false}})();
+let FSFAIL=0;function fsFail(){if(IOSHINT||APPMODE||isFS()||FSFAIL)return;FSFAIL=1;render()}
+function fsHidden(){try{return localStorage.getItem("fsHint")==="1"}catch(e){return false}}
+function fsHintHTML(){const ua=navigator.userAgent,and=/Android/i.test(ua),mac=/Macintosh/.test(ua)&&!IPAD;
+  const t=and?`Se il gioco si è aperto dentro WhatsApp o un'altra app, tocca <u>⋮</u> e scegli <u>Apri in Chrome</u>. Poi dal menu <u>⋮</u> di Chrome scegli <u>Aggiungi a schermata Home</u> (o <u>Installa app</u>): dall'icona il gioco si apre a tutto schermo.`
+   :mac?`Premi <u>Ctrl + Cmd + F</u> per mettere il browser a tutto schermo. Per uscire, ripremi gli stessi tasti.`
+   :`Premi <u>F11</u> per mettere il browser a tutto schermo (su alcuni portatili: <u>Fn + F11</u>). Per uscire, ripremi F11.`;
+  return `<div class="ioshint" id="fshint"><b>GIOCA A TUTTO SCHERMO</b><span>${t}</span><button class="go gold" id="bfshint" type="button">HO CAPITO</button></div>`}
+function fullscreen(fromStart){const e=document.documentElement;if(isFS()){if(!fromStart){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document)}return}
+  const q=e.requestFullscreen||e.webkitRequestFullscreen,lock=()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(x){}};
+  if(!q){if(fromStart)fsFail();else if(TOUCH){TOPGAP=TOPGAP?0:1;fitScreen()}return}
+  try{const p=q.call(e);if(p&&p.then)p.then(lock).catch(()=>{if(fromStart)fsFail()});else setTimeout(()=>{if(isFS())lock();else if(fromStart)fsFail()},800)}catch(x){if(fromStart)fsFail()}}
 const IPAD=(()=>{try{return /iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}catch(e){return false}})();
 const IOSHINT=(()=>{try{return (/iPhone|iPod|iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches&&window.top===window}catch(e){return false}})();
 function iosHidden(){if(S.iosHide)return true;try{return localStorage.getItem("iosHint")==="1"}catch(e){return false}}
@@ -1972,7 +1983,7 @@ function render(){try{eggMark()}catch(_){}
   if(S.phase==="play"&&S.mode==="explore"&&!S.menu&&!S.talk&&!S.note&&gameDone()&&allEggs()&&!lsGet(EWK)){startEwin();return}
   const ph=S.phase;let h="";
   if(ph==="title")h=`<div class="ov title"><h1>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h1>${lsGet(SVK)?`<div class="tbtns"><button class="blink tcont" id="bcont" type="button">CONTINUA</button></div>`:`<button class="blink" id="bstart" type="button">PRESS START</button>`}
-    <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU ${IPAD?"IPAD":"IPHONE"} GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:""}`;
+    <div class="sc">HI-SCORE<br>1. <b>BONAZZI</b> 087450<br>2. VALENTINO 063120<br>3. PAOLUCCI 004380</div></div>${IOSHINT&&!iosHidden()?`<div class="ioshint" id="ioshint"><b>SU ${IPAD?"IPAD":"IPHONE"} GIOCA A TUTTO SCHERMO</b><span>Tocca <u>Condividi</u> (il quadrato con la freccia in su), poi <u>Aggiungi alla schermata Home</u>. Da lì apri il gioco dall'icona: niente barre del browser.</span><button class="go gold" id="bioshint" type="button">HO CAPITO</button></div>`:FSFAIL&&!isFS()&&!fsHidden()?fsHintHTML():""}`;
   else if(ph==="brief")h=`<div class="ov crawl"><div class="cw"><div class="ct">
     <h4>EPISODIO XXXII</h4><h3>WHERE IN THE WORLD IS THE PRESIDENT?</h3>
     <p>È la sera del 31 dicembre. All'ITC Teatro tutta la squadra aspetta il tradizionale discorso di fine anno del presidente.</p>
@@ -2017,7 +2028,8 @@ function render(){try{eggMark()}catch(_){}
   L().innerHTML=h;KEEPA.forEach((q,i)=>{if(kt[i]==null)return;try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];if(a)a.currentTime=kt[i]}catch(_){}});bindHud();bindGear();
   if(S.goalNew&&ph==="play"&&S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)){S.goalNew=false;sfx("goal");setTimeout(()=>{const gq=document.querySelector(".goal.flash");if(gq){gq.classList.remove("flash");const b=gq.querySelector("b");if(b)b.textContent="OBIETTIVO"}},2600)}
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=ev=>{ev.stopPropagation();fn()}};
-  {const ih=$("ioshint");if(ih)ih.addEventListener("click",e=>e.stopPropagation())}
+  {const ih=$("ioshint")||$("fshint");if(ih)ih.addEventListener("click",e=>e.stopPropagation())}
+  on("bfshint",()=>{FSFAIL=0;try{localStorage.setItem("fsHint","1")}catch(e){}render()});
   on("bioshint",()=>{S.iosHide=1;try{localStorage.setItem("iosHint","1")}catch(e){}render()});
   on("bstart",()=>{stopTitleAudio();fullscreen(true);lsSet(SVK,null);S.phase="brief";theme(true);render();setTimeout(fitScreen,400)});
   on("bcont",()=>{stopTitleAudio();fullscreen(true);if(loadGame()){theme(true);sfx("start")}render();setTimeout(fitScreen,400)});
@@ -3401,8 +3413,9 @@ setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performa
 /* pagina d'avvio: barra che si riempie, poi PRESS OK; il tocco sblocca l'audio */
 {const bt=$("boot"),f=$("bfill"),pc=$("bpc"),ok=$("bok"),D=2000,MQ=matchMedia("(orientation:portrait) and (max-width:900px)");let T0=null;
  const st=()=>{if(MQ.matches){T0=null;f.style.width="0%";pc.textContent="0%";requestAnimationFrame(st);return}if(T0===null)T0=performance.now();const k=Math.min(1,(performance.now()-T0)/D),v=Math.floor(k<.6?k*1.3*100:k<.8?78+(k-.6)*40:86+(k-.8)*70);f.style.width=Math.min(100,v)+"%";pc.textContent=Math.min(100,v)+"%";if(k<1)requestAnimationFrame(st);else{f.style.width="100%";pc.textContent="100%";ok.style.visibility="visible";ok.focus()}};requestAnimationFrame(st);
- ok.addEventListener("click",e=>{e.stopPropagation();unlockAudio();bt.remove();try{titleAudio()}catch(_){}});
+ ok.addEventListener("click",e=>{e.stopPropagation();unlockAudio();if(!(IOSHINT&&!IPAD)&&!APPMODE)fullscreen(true);bt.remove();try{titleAudio()}catch(_){}});
  bt.addEventListener("click",e=>{e.stopPropagation();ok.click()})}
+document.addEventListener("fullscreenchange",()=>{if(isFS()&&FSFAIL){FSFAIL=0;render()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(AC&&AC.state==="running")try{AC.suspend()}catch(e){}document.querySelectorAll("audio,video").forEach(m=>{try{if(!m.paused){m.dataset.wp=1;m.pause()}}catch(e){}})}else{if(AC&&AC.state!=="running")try{AC.resume()}catch(e){}document.querySelectorAll("audio,video").forEach(m=>{if(m.dataset.wp){delete m.dataset.wp;try{m.play()}catch(e){}}})}});window.addEventListener("pagehide",()=>{if(AC&&AC.state==="running")try{AC.suspend()}catch(e){}});
 function boomSfx(){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,n=AC.sampleRate*1.6,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(3000,t);f.frequency.exponentialRampToValueAtTime(120,t+1.4);const gg=AC.createGain();gg.gain.value=.55;s.connect(f);f.connect(gg);gg.connect(AC.destination);s.start(t);
