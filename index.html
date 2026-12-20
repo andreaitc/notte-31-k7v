@@ -1945,9 +1945,9 @@ function hud(){
     <div class="btns">${S.mode==="explore"||S.mode==="say"?`<button class="hb big" id="bmap" type="button">MAPPA</button>`:""}<button class="hb" id="bfs" type="button">&#9974;</button></div></div>
 
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
-    ${S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
+    ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v362";
+const GAMEVER="v363";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2014,7 +2014,7 @@ function render(){try{eggMark()}catch(_){}
   h+=gearHTML();
   const KEEPA=[".crawl .ct",".credits .cr"],kt=KEEPA.map(q=>{try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];return a?a.currentTime:null}catch(_){return null}});
   L().innerHTML=h;KEEPA.forEach((q,i)=>{if(kt[i]==null)return;try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];if(a)a.currentTime=kt[i]}catch(_){}});bindHud();bindGear();
-  if(S.goalNew&&ph==="play"&&S.mode==="explore"&&!(S.jc&&!S.jc.done)&&!(S.cafCut&&!S.cafCut.done)){S.goalNew=false;sfx("goal");setTimeout(()=>{const gq=document.querySelector(".goal.flash");if(gq){gq.classList.remove("flash");const b=gq.querySelector("b");if(b)b.textContent="OBIETTIVO"}},2600)}
+  if(S.goalNew&&ph==="play"&&S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)){S.goalNew=false;sfx("goal");setTimeout(()=>{const gq=document.querySelector(".goal.flash");if(gq){gq.classList.remove("flash");const b=gq.querySelector("b");if(b)b.textContent="OBIETTIVO"}},2600)}
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=ev=>{ev.stopPropagation();fn()}};
   {const ih=$("ioshint");if(ih)ih.addEventListener("click",e=>e.stopPropagation())}
   on("bioshint",()=>{S.iosHide=1;try{localStorage.setItem("iosHint","1")}catch(e){}render()});
@@ -2224,6 +2224,7 @@ function activeLead(){if(cur().who==="patty"&&!S.pattyAt)return null;return mapR
 function curRoom(){const s=cur();return S.sub&&s.objRoom||s.room}
 function stepObjIndex(k){const s=cur();if(k!==curRoom())return -1;if(s.final||s.lock)return ROOMS.bus.objs.findIndex(o=>o.knock);if(!S.sub||!s.obj)return -1;return ROOMS[k].objs.findIndex(o=>o.n===s.obj)}
 function newGoal(){S.goalNew=true}
+const jcPend=()=>S.loc==="organizzatrici"&&S.step>0&&!(S.jc&&S.jc.done);
 
 /* PRESENTAZIONE */
 const AULE=["sa","sb","sc","sd","se","sf"],NOPATTY=["Aquí no está la Patty.","Vacía. ¿Patty? ¿Patty?","Nada. Otra aula.","Ni la Patty, ni nadie.","Uff... ¿Dónde se ha metido?"];
@@ -3516,7 +3517,7 @@ function cafPan(){const t=cafT(),f=Math.min(1,(t-CAF.walk)/(CAF.pan-CAF.walk)),d
 function closeNote(){if(S.note&&S.note.pres){S.note=null;S.mode="explore";startPresepe();return}const go_=S.note&&S.note.go,back=S.note&&S.note.back;S.note=null;S.mode="explore";if(back){enter(back);if(back==="sfront")startBackCut()}else if(go_)go(go_);else render()}
 
 /* mappa e viaggi */
-function openMap(){S.mode="map";MAPTUT=(cur().who==="micaela"&&!S.bach&&!S.mapTut)?performance.now():0;if(MAPTUT)S.mapTut=1;sfx("blip");render()}
+function openMap(){S.mode="map";MAPTUT=(cur().who==="micaela"&&!S.bach&&!S.mapTut&&!jcPend())?performance.now():0;if(MAPTUT)S.mapTut=1;sfx("blip");render()}
 let MAPTUT=0;
 function far(a,b){return(ROOMS[a].z==="studio")!==(ROOMS[b].z==="studio")}
 const bachecaOn=()=>S.bagSaid&&S.step===PIDX()&&!S.pattyAt;
@@ -3532,7 +3533,7 @@ function bachecaHTML(){const B=(k,b,lab,col,dark)=>{const here=k===S.loc,np=noPa
    ${D([65,0,7.5,18],"wc","🚺")}${D([72.5,0,7.5,18],"wc","🚹♿")}${D([0.5,63,15,9],"mag","<small>Magazzino</small>")}${D([76,69,12,11],"st")}${D([65.5,86,13,14],"lift","⇅")}
    ${BSALE.map(([k,b,l,c])=>B(k,b,l,c)).join("")}${B("sfront",[65.5,69,10,17],"<small>FRONT<br>OFFICE</small><b class=\"arr\">▲</b>",null)}
   </div></div></div></div>`}
-function mapHTML(){if(S.bach&&bachecaOn())return bachecaHTML();const cell=(k,b,lab,o)=>{o=o||{};const here=k===S.loc,ld=activeLead()===k;
+function mapHTML(){if(S.bach&&bachecaOn())return bachecaHTML();const cell=(k,b,lab,o)=>{o=o||{};const here=k===S.loc,ld=activeLead()===k&&!jcPend();
     const L=o.vert?`<span class="vl">${esc(lab)}</span>`:esc(lab).replace(/\|/g,"-<br>").replace(/~/g,"<br>");
     return `<button type="button" class="rm ${here?"here":""} ${ld?"lead":""} ${o.cls||""} ${o.vert?"vert":""}" data-k="${k}" style="left:${b[0]}%;top:${b[1]}%;${b[2]==="c"?`height:${b[3]}%`:`width:${b[2]}%;height:${b[3]}%`}"><span class="lb">${L}${ld?"<em>!</em>":""}</span>${here&&!o.nohere?`<i>${o.vert?"SEI<br>QUI":"SEI QUI"}</i>`:""}</button>`};
   const afb={A:[62,6,9,38],B:[62,60,9,38],C:[78.5,6,7,38],D:[85.5,6,7,38],E:[92.5,6,7.5,38],F:[91.5,60,8.5,38]};
