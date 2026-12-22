@@ -1947,7 +1947,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v373";
+const GAMEVER="v374";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3416,6 +3416,9 @@ setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performa
   if(MAPTUT&&S&&S.mode==="map"&&S.phase==="play"&&dh){const e4=performance.now()-MAPTUT,c=document.querySelector('.plan2 .rm[data-k="direzione"]');on=false;
     if(c&&e4>1000&&(e4-1000)%6000<4000){const sr=$("screen").getBoundingClientRect(),br=c.getBoundingClientRect();dh.className="v2 mr"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",(br.width+14)+"px");dh.style.setProperty("--h",(br.height+14)+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
   else if(MAPTUT&&S&&S.mode!=="map")MAPTUT=0;
+  if(S&&S.phase==="tbc"&&!S.menu&&dh){if(!TBC0)TBC0=performance.now();const e5=performance.now()-TBC0,c=$("bgear");on=false;
+    if(c&&e5>1000&&(e5-1000)%6000<4000){const sr=$("screen").getBoundingClientRect(),br=c.getBoundingClientRect(),d=Math.max(br.width,br.height)+14;dh.className="v2 mr"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",d+"px");dh.style.setProperty("--h",d+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
+  else if(TBC0&&!(S&&S.phase==="tbc"))TBC0=0;
   if(dh&&don!==dh.classList.contains("on"))dh.classList.toggle("on",don);{const oh=$("ohint");if(oh&&oon!==oh.classList.contains("on"))oh.classList.toggle("on",oon)}if(on!==h.classList.contains("on"))h.classList.toggle("on",on)},300);
 /* pagina d'avvio: barra che si riempie, poi PRESS OK; il tocco sblocca l'audio */
 {const bt=$("boot"),f=$("bfill"),pc=$("bpc"),ok=$("bok"),D=2000,MQ=matchMedia("(orientation:portrait) and (max-width:900px)");let T0=null;
@@ -3539,7 +3542,7 @@ function closeNote(){if(S.note&&S.note.pres){S.note=null;S.mode="explore";startP
 
 /* mappa e viaggi */
 function openMap(){S.mode="map";MAPTUT=(cur().who==="micaela"&&!S.bach&&!S.mapTut&&!jcPend())?performance.now():0;if(MAPTUT)S.mapTut=1;sfx("blip");render()}
-let MAPTUT=0;
+let MAPTUT=0,TBC0=0;
 function far(a,b){return(ROOMS[a].z==="studio")!==(ROOMS[b].z==="studio")}
 const bachecaOn=()=>S.bagSaid&&S.step===PIDX()&&!S.pattyAt;
 const BSALE=[["sf",[0.5,29,20,33],"Sala F","#1a1a1a"],["sg",[21.3,29,43.5,32],"Sala G","#f2e64a"],["sb",[80,0,19.5,31],"Sala B","#f4f4f4"],["sa",[71.5,41,22,27],"Sala A","#2a9a4a"],["se",[3.5,72,18,27],"Sala E","#d8282a"],["sd",[22.5,72,20.5,27],"Sala D","#e090d8"],["sc",[44,72,20.5,27],"Sala C","#1a2a8a"]];
