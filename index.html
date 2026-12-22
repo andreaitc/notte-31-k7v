@@ -1966,7 +1966,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v386";
+const GAMEVER="v387";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2213,7 +2213,7 @@ const STEPS=[
   say:"«La chiave! L'ho appoggiata sullo specchio mentre facevo la coreografia. Poi è passato Paolo per andare in bagno... chiedi a lui, è nei corridoi.»",th:"Paolo."},
  {room:"corridoi",who:"paolo",hk:"le chiavi",goal:"Nei corridoi: chiedi a Paolo la copia delle chiavi",tell:"Paolo, nei corridoi, sa dov'è finita la copia delle chiavi.",yes:"Dove sono le chiavi?",
   open:"«Valentino! C'è fila anche stasera.»",ov:"Siempre la fila, siempre.",
-  say:"«Le chiavi? Erano per terra davanti al bagno: le ho date a Marianna. Dove sia adesso, non lo so.»",th:"¿Marianna? ¡Yo he girado todo el teatro y los dintorni, y de Marianna ni la sombra!",say3:"«Cerca meglio.»"},
+  say:"«Le chiavi? Erano per terra davanti al bagno: le ho date a Marianna. Dove sia adesso, non lo so.»",th:"¿Marianna? ¡Yo he girado todo el teatro y los dintorni, y de Marianna ni la sombra!",say3:"«Cercala bene: si nasconde da qualche parte. Di sicuro non è nei soliti posti.»"},
  {room:"sottoscala",who:"marianna",hk:"le chiavi",noLead:1,goal:"Trova Marianna",tell:"Marianna ha la copia delle chiavi, ma nessuno sa dove sia. Però da qualche parte si sente della musica.",yes:"Chiedi delle chiavi",
   open:"«Valentino! Ci hai trovati! Chiudi la porta, che di sopra non devono sentire.»",ov:"¿Ballar? ¿Ahora? ¿Ma qué pasa aquí?",
   say:"«Per noi è già capodanno! Festeggiamo col fuso orario di Tokyo: lì il 2027 è arrivato da ore. Io gli auguri li ho già pubblicati su tutti i social. Le chiavi del Teatrobus? Le ho appese al quadro delle chiavi, in amministrazione.»",th:"Tokyo... ¡Feliz año nuevo a los japoneses! El quadro de las chiaves. ¡Andiamos!",
