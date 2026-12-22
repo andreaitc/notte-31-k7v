@@ -1966,7 +1966,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v387";
+const GAMEVER="v388";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3225,14 +3225,14 @@ function loadGame(){const t=lsGet(SVK);if(!t)return false;try{const d=JSON.parse
 setInterval(saveGame,2000);
 /* MENU IMPOSTAZIONI (ingranaggio) */
 function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-label="Impostazioni">&#9881;</button>`;if(!S.menu)return h;
-  const items=STEPS.map((s,i)=>{const who=s.who?PID[s.who].n:(s.final?"Apertura del Teatrobus":"Teatrobus chiuso");return`<button type="button" class="mj" data-j="${i}"><b>${SC(i)}</b> ${esc(who)} <i>${esc(ROOMS[s.room].n)}</i></button>`+(i===17?`<button type="button" class="mj" data-x="chiavi"><b>${SCN.chiavi}.c</b> Il quadro delle chiavi <i>Amministrazione</i></button>`:"")}).join("");
+  const items=STEPS.map((s,i)=>{const who=s.who?PID[s.who].n:(s.final?"Apertura del Teatrobus":"Teatrobus chiuso");return`<button type="button" class="mj" data-j="${i}"><b>${SC(i)}</b> ${esc(who)} <i>${esc(ROOMS[s.room].n)}</i></button>`+(i===MIDX()?`<button type="button" class="mj" data-x="chiavi"><b>${SCN.chiavi}.c</b> Il quadro delle chiavi <i>Amministrazione</i></button>`:"")}).join("");
   return h+`<div id="mbar"><i id="mthumb"></i></div><div class="ov menu" id="menu"><div class="mh"><span>IMPOSTAZIONI <small id="bver" style="opacity:.6;cursor:pointer">${GAMEVER}</small>${devOn()?` <small style="color:#ff3b5c">GOD MODE</small>`:""}</span><button class="hb" id="bmclose" type="button">CHIUDI</button></div>
     <button type="button" class="go" id="breset">NUOVA PARTITA</button> <button class="go" id="bsnd2" type="button" style="background:#2a3a6a">${SND?"SUONO: ACCESO":"SUONO: SPENTO"}</button>
     ${gameDone()||devOn()?`<p class="ml" style="color:#ffd23c">MODALITÀ SEGUGIO</p><p class="seg">Ricomincia da capo il gioco, questa volta cercando di trovare i nove minigiochi nascosti qua e là. Esplora le stanze in cerca di qualcosa che catturi la tua attenzione e... insisti!</p><div class="eggsq">${EGGS.map(e=>eggFound(e[0])?`<i class="ok">✓</i>`:"<i></i>").join("")}<span>${EGGS.filter(e=>eggFound(e[0])).length}/${EGGS.length}</span></div>${devOn()?`<p class="ml">SALTA A UNA TAPPA <i>(tutto quello che viene prima è già risolto)</i></p>
-    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>23</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>28</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>29</b> Dopo i titoli</button><button type="button" class="mj" data-x="ewin"><b>32</b> Festa: tutti i minigiochi trovati</button></div>`:""}${devOn()?`<p class="ml">EASTER EGG</p><div class="mlist">${EGGS.map((e,i)=>`<button type="button" class="mj" data-egg="${i}"><b>${e[0]}</b> ${esc(e[1])}</button>`).join("")}</div>`:""}${devOn()?`<button type="button" class="go" id="bfactory" style="margin-top:1em;background:#5a1a24">RESET: COME UN NUOVO GIOCATORE</button>`:""}`:`<p class="ml">Finisci il gioco per sbloccare la modalità Segugio.</p>`}</div>`}
+    <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>24</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>29</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>30</b> Dopo i titoli</button><button type="button" class="mj" data-x="ewin"><b>33</b> Festa: tutti i minigiochi trovati</button></div>`:""}${devOn()?`<p class="ml">EASTER EGG</p><div class="mlist">${EGGS.map((e,i)=>`<button type="button" class="mj" data-egg="${i}"><b>${e[0]}</b> ${esc(e[1])}</button>`).join("")}</div>`:""}${devOn()?`<button type="button" class="go" id="bfactory" style="margin-top:1em;background:#5a1a24">RESET: COME UN NUOVO GIOCATORE</button>`:""}`:`<p class="ml">Finisci il gioco per sbloccare la modalità Segugio.</p>`}</div>`}
 function jumpTo(i){jumpTo0(i);if(cur().who==="patty"){S.pAule=[];S.pattyAt=null;S.pGvis=0}if(S.step>=PIDX())S.bagSaid=1}
 function jumpTo0(i){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();S.phase="play";S.menu=false;
-  S.step=i;S.found=[];if(i>2)S.found.push("b1");if(i>5)S.found.push("b2");if(i>10)S.found.push("b3");if(i>17)S.found.push("chiavi");
+  S.step=i;S.found=[];if(i>2)S.found.push("b1");if(i>5)S.found.push("b2");if(i>10)S.found.push("b3");if(i>MIDX())S.found.push("chiavi");
   for(let k=0;k<i;k++){S.heard[k]=true;const s=STEPS[k];if(s.who)S.met[s.who]=true}
   if(i>9){S.called.stella=30;S.called.clio=30}
   S.t=START+Math.min(220,i*12);const s=STEPS[i];enter(s.room)}
@@ -3245,7 +3245,7 @@ function bindGear(){const g_=$("bgear");if(g_)g_.onclick=e=>{e.stopPropagation()
   const s2_=$("bsnd2");if(s2_)s2_.onclick=e=>{e.stopPropagation();SND=!SND;if(!SND)theme(false);else themeFor();render()};const fr_=$("bfactory");if(fr_)fr_.onclick=e=>{e.stopPropagation();try{Object.keys(localStorage).filter(k=>k.startsWith("witp_")).forEach(k=>localStorage.removeItem(k))}catch(_){}DONEMEM=0;DEVMEM=0;EGGMEM=[];try{location.reload()}catch(_){nuova();render()}};const v_=$("bver");if(v_)v_.onclick=e=>{e.stopPropagation();S.verc=(S.verc||0)+1;if(S.verc>=5){S.verc=0;if(devOn()){DEVMEM=0;lsSet(DEVK,null);sfx("nada")}else{DEVMEM=1;lsSet(DEVK,"1");sfx("clue")}render()}};document.querySelectorAll("#menu [data-egg]").forEach(b=>b.onclick=e=>{e.stopPropagation();const E=EGGS[+b.dataset.egg];S.menu=false;S.phase="play";S.mode="explore";S.loc=E[2];S.seq=[];S.talk=null;S.note=null;E[3]()});const r_=$("breset");if(r_)r_.onclick=e=>{e.stopPropagation();theme(false);noise(false);clearInterval(typeOn.h);lsSet(SVK,null);nuova();S.menu=false;render()};
   document.querySelectorAll(".mj:not([data-egg])").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=b.dataset.x;
     if(x==="vint"){nuova();S.menu=false;startVint();return}
-    if(x==="chiavi"){jumpTo(17);S.heard[17]=true;S.met.paolo=true;S.sub=true;S.visited.amministrazione=true;enter("amministrazione");return}
+    if(x==="chiavi"){const mi=MIDX();jumpTo(mi);S.heard[mi]=true;S.met.marianna=true;S.sub=true;S.visited.amministrazione=true;enter("amministrazione");return}
     if(x==="win"){jumpTo(STEPS.length-1);S.t=END;S.phase="win";S.wf=0;S.wv=0;theme(true,"tension");render();return}
     if(x==="end"){nuova();S.menu=false;S.phase="end";theme(true);DONEMEM=1;lsSet(DNK,"1");lsSet(SVK,null);render();return}
     if(x==="ewin"){startEwin();return}
@@ -3256,14 +3256,14 @@ function bindGear(){const g_=$("bgear");if(g_)g_.onclick=e=>{e.stopPropagation()
 const SERVICE=true;
 const RC={organizzatrici:"S1",direzione:"S2",amministrazione:"S3",biglietteria:"S4",foyer:"S5",sala:"S6",camerini:"S7",magazzino:"S8",corridoi:"S9",cortile:"S10",lab:"S11",tin:"S12",bus:"S13",sfront:"S14",sa:"S15",sg:"S16",sb:"S17",sc:"S18",sd:"S19",se:"S20",sf:"S21",scaffe:"S22",sottoscala:"S23"};
 const SC=i=>4+i, PC=pid=>"P"+(PEOPLE.findIndex(p=>p.id===pid)+1);
-/* numerazione delle scene in ordine di gioco: 1 titolo, 2 crawl, 3 corridoio, 4-22 tappe, 23-31 finale; E = easter egg */
-const SCN={mattia:SC(4),william:SC(5),chiavi:SC(17)};
+/* numerazione delle scene in ordine di gioco: 1 titolo, 2 crawl, 3 corridoio, 4-23 tappe, 24-32 finale, 33 festa dei minigiochi; E = easter egg */
+const SCN={mattia:SC(4),william:SC(5),get chiavi(){return SC(MIDX())}};
 const QN={pao:1,wa:2,strano:3,radio:3,brin:4,scar:4,foto:5,si:6,start:6};
 function svcCode(){const ph=S.phase;
   if(ph==="title")return"1";if(ph==="brief")return"2";if(ph==="vint")return"3";
   if(ph==="seats")return SCN.william+".s";if(ph==="sgi")return SCN.mattia+".i";if(ph==="sgc")return SCN.mattia+".c"+(S.ci+1);
-  if(ph==="win")return(S.wf||0)<WEND?"23":"24";if(ph==="video")return"25";if(ph==="fuga")return S.f<190?"26":"27";if(ph==="end")return"28";
-  if(ph==="post")return(S.pf||0)<36?"29":"30."+(S.pi+1);if(ph==="tbc")return"31";if(ph==="cam")return"CAM";if(ph==="ewin")return S.ewDark?"32.z":"32."+(S.ewi+1);
+  if(ph==="win")return(S.wf||0)<WEND?"24":"25";if(ph==="video")return"26";if(ph==="fuga")return S.f<190?"27":"28";if(ph==="end")return"29";
+  if(ph==="post")return(S.pf||0)<36?"30":"31."+(S.pi+1);if(ph==="tbc")return"32";if(ph==="cam")return"CAM";if(ph==="ewin")return S.ewDark?"33.z":"33."+(S.ewi+1);
   if(ph==="timmy")return"E1";if(ph==="brk")return"E2";if(ph==="op")return"E3";if(ph==="ape")return"E4";if(ph==="pac")return"E5";if(ph==="bj")return"E6";if(ph==="cc")return"E7";if(ph==="presepe")return"E8";if(ph==="memo")return"E9";
   if(ph!=="play")return"";const m=S.mode;
   if(m==="travel")return"V";if(m==="map")return S.bach&&bachecaOn()?"BACHECA":"MAPPA";if(m==="radio")return"RADIO";
