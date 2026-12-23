@@ -1014,11 +1014,11 @@ function person(x,y,o,walk){
   if(hr&&o.long)add(x+2,hy+1,16,20,hd);
   if(!o._s){add(x+4.5,y-11,5,11-l1,lg);add(x+10.5,y-11,5,11-l2,ldk);
   add(x+3.5,y-2.5-l1,6.5,2.5,"#1d1d26");add(x+10.5,y-2.5-l2,6.5,2.5,"#1d1d26");}
-  if(o.armOut){const AL=o.armOut===true?12:o.armOut;add(x+1-AL,ty+1.5,AL,3,bo);add(x-1.5-AL,ty+1.5,2.5,3,sk);add(x+16.5,ty+1-sw,3,11.5,bd);add(x+16.5,ty+12.5-sw,3,2.5,sd)}else if(o.up){add(x+.5,ty-11,3,12,bo);add(x+16.5,ty-11,3,12,bd);add(x+.5,ty-13.5,3,2.5,sk);add(x+16.5,ty-13.5,3,2.5,sd)}else if(!o.noArm){add(x+.5,ty+1+sw,3,11.5,bo);if(!o.tel)add(x+16.5,ty+1-sw,3,11.5,bd)}
+  if(o.armOut){const AL=o.armOut===true?12:o.armOut;add(x+1-AL,ty+1.5,AL,3,bo);add(x-1.5-AL,ty+1.5,2.5,3,sk);add(x+16.5,ty+1-sw,3,11.5,bd);add(x+16.5,ty+12.5-sw,3,2.5,sd)}else if(o.upR){add(x+.5,ty+1+sw,3,11.5,bo);add(x+16.5,ty-19,3,20,bd);add(x+16.5,ty-21.5,3,2.5,sd)}else if(o.up){add(x+.5,ty-11,3,12,bo);add(x+16.5,ty-11,3,12,bd);add(x+.5,ty-13.5,3,2.5,sk);add(x+16.5,ty-13.5,3,2.5,sd)}else if(!o.noArm){add(x+.5,ty+1+sw,3,11.5,bo);if(!o.tel)add(x+16.5,ty+1-sw,3,11.5,bd)}
   const fatA=o.fat&&!o.coat&&!o.up&&!o.armOut&&!o.rope;if(fatA){add(x-.8,ty+1.5+sw,3,11,bo);if(!o.tel)add(x+17.8,ty+1.5-sw,3,11,bd)}
   if(o.coat)add(x+1,ty,18,21,bo);else add(x+3,ty,14,15,bo);if(o.fat&&!o.coat){add(x+1.8,ty+.5,16.4,14.5,bo);add(x+1.2,ty+6,17.6,8,bo)}
   if(fatA){add(x-.8,ty+12.5+sw,3,2.5,sk);if(!o.tel)add(x+17.8,ty+12.5-sw,3,2.5,sd)}
-  if(!o.rope&&!o.up&&!o.armOut&&!fatA&&!o.noArm){add(x+.5,ty+12.5+sw,3,2.5,sk);if(!o.tel)add(x+16.5,ty+12.5-sw,3,2.5,sd)}
+  if(!o.rope&&!o.up&&!o.armOut&&!fatA&&!o.noArm){add(x+.5,ty+12.5+sw,3,2.5,sk);if(!o.tel&&!o.upR)add(x+16.5,ty+12.5-sw,3,2.5,sd)}
   add(x+8,ty-1.5,4,2,sd);add(hx,hy,12,12,sk);if(o.fat)add(hx-.5,hy+4,13,8.6,sk);add(hx-1,hy+5,1.5,3,sk);add(hx+11.5,hy+5,1.5,3,sd);
   for(const p of P)r(p[0]-.5,p[1]-.5,p[2]+1,p[3]+1,OL);
   for(const p of P)r(p[0],p[1],p[2],p[3],p[4]);
@@ -1808,7 +1808,7 @@ function draw(){
     const spk=S.mode==="arrive"&&S.seq[S.seqI]&&S.seq[S.seqI].txt&&presReady()?S.seq[S.seqI].who:(S.mode==="say"&&S.say?S.say.pid:null);if(spk&&spk!=="val"){const[hx,hy]=headPos(spk);for(let yy=62;yy<hy-4;yy+=4)r(hx-.5,yy,1,2,"#f4f4ff")}
     if(k==="sg"){al(.18,()=>poly([[228,34],[236,46],[150,198],[-6,198]],"#fff3c8"));al(.25,()=>{g.fillStyle="#fff3c8";g.beginPath();g.ellipse(68,196,66,10,0,0,6.3);g.fill()})}
     if(S.loc==="sottoscala"&&partyOn()){partyFX();congaDraw()}
-    R.ppl.filter(p=>!gone(p.id)).forEach(p=>{if(p.id==="jessica"&&S.jc&&!S.jc.done){jessCut(p,0);return}if(PARTY.includes(p.id))return;if(p.screen)screenFace(p);else if(p.hang){const cf=S.called[p.id],dr=S.risen?Math.min(1,(F-S.risen)/18):cf!=null&&cf<30?Math.max(0,1-cf/26):0,sy=NPCY-46+Math.sin(F/6)*1.5-dr*dr*(S.risen?240:120);hangDraw(p,sy)}else if(p.id==="martina"&&binoOn())binoDraw(p);else if(p.id==="cristina"&&S.loc==="direzione")person(p.x,NPCY,!(S.turned&&S.turned.cristina)&&S.visited.direzione?Object.assign({},p.c,{back:1}):p.c,false);else if(p.id==="micaela"&&S.loc==="direzione"){const sw=Math.floor(performance.now()/1600)%2,dm=()=>{person(0,NPCY,Object.assign({},p.c,{tel:1}),false);phone(0,NPCY,p.c);const ty=NPCY-25;r(-.5,ty+10.5,4,6,OL);r(0,ty+11,3,5,"#1a1a24");r(.4,ty+11.6,2.2,2,"#5ee6ff")};g.save();if(sw){g.translate(p.x+20,0);g.scale(-1,1)}else g.translate(p.x,0);dm();g.restore()}else if(sgFight()&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")){const i=p.id==="biljana"?0:p.id==="izzo"?1:2,j=Math.sin(F*1.3+i*2)*1.4,hop=-Math.abs(Math.sin(F/3+i))*3,dir=i===0?1:i===2?-1:((F>>4)%2?1:-1);personSide(p.x+j,NPCY+hop,p.c,dir,(F>>2)%3===i)}else person(p.x,NPCY-plift(p),S.loc==="sg"&&S.sgLook&&S.mode==="arrive"&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")?Object.assign({},p.c,{gaze:1}):p.c,false)});
+    R.ppl.filter(p=>!gone(p.id)).forEach(p=>{if(p.id==="jessica"&&S.jc&&!S.jc.done){jessCut(p,0);return}if(PARTY.includes(p.id))return;if(p.screen)screenFace(p);else if(p.hang){const cf=S.called[p.id],dr=S.risen?Math.min(1,(F-S.risen)/18):cf!=null&&cf<30?Math.max(0,1-cf/26):0,sy=NPCY-46+Math.sin(F/6)*1.5-dr*dr*(S.risen?240:120);hangDraw(p,sy)}else if(p.id==="martina"&&binoOn())binoDraw(p);else if(p.id==="cristina"&&S.loc==="direzione")person(p.x,NPCY,!(S.turned&&S.turned.cristina)&&S.visited.direzione?Object.assign({},p.c,{back:1}):p.c,false);else if(p.id==="micaela"&&S.loc==="direzione"){const sw=Math.floor(performance.now()/1600)%2,dm=()=>{person(0,NPCY,Object.assign({},p.c,{tel:1}),false);phone(0,NPCY,p.c);const ty=NPCY-25;r(-.5,ty+10.5,4,6,OL);r(0,ty+11,3,5,"#1a1a24");r(.4,ty+11.6,2.2,2,"#5ee6ff")};g.save();if(sw){g.translate(p.x+20,0);g.scale(-1,1)}else g.translate(p.x,0);dm();g.restore()}else if(p.id==="gadda"&&S.mode==="arrive"&&S.seq&&S.seq[S.seqI]&&S.seq[S.seqI].who==="gadda")person(p.x,NPCY-plift(p),Object.assign({},p.c,{upR:1}),false);else if(sgFight()&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")){const i=p.id==="biljana"?0:p.id==="izzo"?1:2,j=Math.sin(F*1.3+i*2)*1.4,hop=-Math.abs(Math.sin(F/3+i))*3,dir=i===0?1:i===2?-1:((F>>4)%2?1:-1);personSide(p.x+j,NPCY+hop,p.c,dir,(F>>2)%3===i)}else person(p.x,NPCY-plift(p),S.loc==="sg"&&S.sgLook&&S.mode==="arrive"&&(p.id==="biljana"||p.id==="izzo"||p.id==="caterina")?Object.assign({},p.c,{gaze:1}):p.c,false)});
     if(k==="sg"){const tY=NPCY-15;r(266,tY+3,2,16,"#3a2a20");r(342,tY+3,2,16,"#3a2a20");box(262,tY,86,4,"#6a4a38");r(262,tY+4,86,1,"#3a2a20");box(294,tY-2,22,2,"#f4f4ec");r(322,tY-3,10,3,"#2a2a30");
       g.save();g.translate(S.vx,NPCY+16);g.scale(1.22,1.22);cart(24,0);person(0,0,VAL,S.vx!==s);g.restore()}
     else if(S.cafCut&&!S.cafCut.done)cafValDraw(k);
@@ -1967,7 +1967,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v412";
+const GAMEVER="v413";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3302,6 +3302,7 @@ function hintTail0(pid){const h=hintFor(pid);if(!h)return"";let i;do{i=Math.floo
 const TACC=["...pi... krrr... ù... f...orte!","An...cora pi...ù f... krrr... orte, mam...mo...letta!","Tut...to qui? krrr... Pro...va...ci an...cora, se... hai co... krrr... raggio!"];
 function circost(pid){if(S.loc==="sg"&&S.sgLook&&["biljana","izzo","caterina","gio","mattia"].includes(pid)&&!S.sgHi){S.sgOpen=S.sgHi?null:"«Ciao Valentino! Che ci fai qui di sera?»";S.sgHi=1;return openTalk(pid)}
 if(pid==="tacconi"&&S.step>6){S.tacN=S.tacN||0;if(S.tacN>=TACC.length){S.tacN=0;startTimmy();return}S.mode="say";S.say={pid,txt:TACC[S.tacN],code:"E1."+(S.tacN+1),glitch:1};crackle(2600);voice(TACC[S.tacN],"tac");S.tacN++;render();return}
+if(pid==="gadda"){S.sgOpen="«Sa vut?»";return openTalk(pid)}
 const t=hintFor(pid);if(t)S.sgOpen="«"+t.replace(/^«|»$/g,"")+"»";openTalk(pid)}
 
 /* INTERROGATORIO: fascia 1 chi parla, fascia 2 Valentino, fascia 3 le domande */
@@ -3393,7 +3394,7 @@ function uq(name,L,pid){S.uq=S.uq||{};S.ua=S.ua||{};const k=name+":"+pid;if(S.ua
   return S.ua[k]=L[pool.pop()]}
 function ask(kind){
   const p=PID[S.talk.pid],C=p.L,key=p.id+kind,again=S.asked[key];S.asked[key]=true;spend(COST.chiedi);
-  S.qc=S.qc||{};const qk=p.id+"@"+S.step;S.qc[qk]=(S.qc[qk]||0)+1;const hintTail=pid=>S.qc[qk]>=2?hintTail0(pid):"";
+  S.qc=S.qc||{};const qk=p.id+"@"+S.step;S.qc[qk]=(S.qc[qk]||0)+1;const hintTail=pid=>pid==="gadda"?(dotsPending(pid)?"":hintTail0(pid)):S.qc[qk]>=2?hintTail0(pid):"";
   let Q={start:"Valentino allarga le braccia: da dove comincio?",si:"Valentino annuisce: sì!",wa:p.screen?"Valentino mostra il messaggio alla webcam.":"Valentino mostra il messaggio WhatsApp.",strano:"Valentino si guarda intorno, alza le sopracciglia, allarga le braccia.",radio:"Valentino accende la radiolina sul canale 14.",scar:"Valentino mostra lo scarabocchio.",brin:"Valentino alza un bicchiere immaginario.",pao:"Valentino mostra una foto di Paolucci.",foto:"Valentino chiede di rivedere la foto."}[kind];
   if(p.id==="tacconi"&&cur().cam&&isKey(p.id)&&!S.sub&&!/^x\d$/.test(kind))Q="";
   let a,th,done0=false,media=null,cut=null,auto=null,paper=null,a2=null,a3=null;const s=cur();
