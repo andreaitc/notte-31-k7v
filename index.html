@@ -579,7 +579,7 @@ const ROOMS = {
   sottoscala:{n:"Sottoscala",z:"itc",wall:"#d6d2c8",th:"El sottoscala. Aquí termina todo lo que nadie quiere.",ppl:[
     P("marianna","Marianna","social media manager",{},160,{greet:["Valentino! Entra e chiudi la porta, che di sopra non devono sentire la musica! Per noi è già capodanno: festeggiamo col fuso orario di Tokyo, dove il 2027 è arrivato da ore."],again:["Sorridi, Valentino: ti metto nelle storie!"]}),
     P("giorgia","Giorgia","",{},22,{greet:[],again:["Auguri, Valentino! Anzi, buon anno!"]}),
-    P("iaccarino","Iaccarini","",{},56,{greet:[],again:["Ancora un giro e poi torno su. Forse."]}),
+    P("iaccarino","Iaccarino","",{},56,{greet:[],again:["Ancora un giro e poi torno su. Forse."]}),
     P("bea","Bea","",{},90,{greet:[],again:["Questa canzone è bellissima, non fermatela!"]}),
     P("lolli","Lolli","",{},124,{greet:[],again:["Pollice in su, Valentino! Felice anno nuovo!"]}),
     P("matilde","Matilde","",{},196,{greet:[],again:["Mi sono già fatta gli auguri da sola. Due volte."]}),
@@ -1968,7 +1968,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v404";
+const GAMEVER="v405";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
