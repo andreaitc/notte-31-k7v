@@ -728,7 +728,7 @@ const LOOK={
  giorgia:{f:1,hl:"long",hair:"#c89a4a",body:"#141416"}, iaccarino:{f:1,hl:"long",hair:"#3a2418",body:"#7a1428"},
  bea:{f:1,hl:"long",hair:"#1e1414",gl:1,body:"#f2f2f0",legs:"#141418"}, lolli:{hl:"short",curly:1,hair:"#9a5a2a",beard:0,beard2:"#b0602a",gl:1,body:"#6a4ab0",jacket:"#141418"},
  marianna:{f:1,hl:"long",curly:1,hair:"#8a6a44",gl:1,body:"#141416",jacket:"#d8cdb4"}, matilde:{f:1,hl:"long",hair:"#2a1812",body:"#ece4d8",collar:1},
- veronica:{f:1,hl:"bob",curly:1,hair:"#2a1a14",body:"#1a2420",jacket:"#d4c4bc"}, gadda:{hl:"short",grey:1,hair:"#6e6e6e",body:"#7a7a84",back:1},
+ veronica:{f:1,hl:"bob",curly:1,hair:"#2a1a14",body:"#1a2420",jacket:"#d4c4bc"}, gadda:{hl:"short",grey:1,hair:"#6e6e6e",body:"#7a7a84"},
  grifa:{f:1,hl:"long",hair:"#5a3a22",body:"#f0c040"}, samuele:{hl:"short",curly:1,hair:"#7a4a26",body:"#141416"}, mela:{f:1,hl:"long",wavy:1,hair:"#3a2418",body:"#141416"}, eva:{f:1,updo:1,hair:"#2e221c",body:"#5e5650",scarf:"#b8bcc0"}, igor:{hat:0,hair:"#1e1612",beard:0,stub:1,stubC:"#1a1410",goatee:"#16110e",body:"#1e1e24",tee:1,ear:1,neck:1,band:1}, cavrini:{hat:0,hair:"#6e6a66",grey:1,beard:0,stub:1,stubC:"#8a8680",goatee:"#7a766e",body:"#a8c4e4",jacket:"#24262e",openNeck:1,ear:1}
 };
 Object.entries(LOOK).forEach(([id,L])=>{const p=PID[id];if(!p)return;const base={...p.c};delete base.long;Object.assign(p.c,base,L,{fixed:1});if(p.c.hl==="long")p.c.long=1;if(id==="jessica"||id==="vittoriaA")p.c.long=1});
@@ -1967,7 +1967,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v409";
+const GAMEVER="v410";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
