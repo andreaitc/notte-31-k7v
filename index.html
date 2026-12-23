@@ -1967,7 +1967,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v400";
+const GAMEVER="v401";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2592,7 +2592,7 @@ function cgShuffle(){const ids=PARTY.slice(),sl=CSLOT.map((_,k)=>k);for(let k=sl
   if(CGS.hideM){const X=[152,176,200,224][Math.floor(Math.random()*4)],o=ids.filter(id=>id!=="marianna"),cov=o[Math.floor(Math.random()*o.length)],sw=o.find(id=>Math.abs(CGS.tg[id][0]-X)<14&&CGS.tg[id][1]<NPCY-15);
     if(sw)CGS.tg[sw]=CGS.tg.marianna.slice();CGS.tg.marianna=[X,NPCY-21];CGS.tg[cov]=[X+(Math.random()*2-1),NPCY-6]}}
 function congaTick(){if(CGS.lf<0)CGS.t0=F;let d=CGS.lf<0?1:Math.max(0,Math.min(4,F-CGS.lf));CGS.lf=F;
-  if(CGS.m==="conga"){CGS.u+=d;if(F-CGS.t0>=110&&S.mode!=="arrive"){CGS.m="gather";CGS.t=0;PARTY.forEach((id,i)=>CGS.pos[id]=congaPos(i,CGS.u).slice(0,2));cgShuffle()}}
+  if(CGS.m==="conga"){CGS.u+=d;if(F-CGS.t0>=22&&S.mode!=="arrive"){CGS.m="gather";CGS.t=0;PARTY.forEach((id,i)=>CGS.pos[id]=congaPos(i,CGS.u).slice(0,2));cgShuffle()}}
   else if(CGS.m==="gather"){CGS.t+=d;if(CGS.t>=CG.TT){CGS.m="hully";CGS.t=0;CGS.mixT=null;PARTY.forEach(id=>CGS.pos[id]=CGS.tg[id].slice())}}
   else if(CGS.m==="hully"){const ot=CGS.t;CGS.t+=d;if(Math.floor(CGS.t/CG.MIX)>Math.floor(ot/CG.MIX)){PARTY.forEach(id=>CGS.pos[id]=curHullyPos(id));cgShuffle();CGS.mixT=CGS.t}}}
 function curHullyPos(id){const t=CGS.mixT!=null?Math.min(1,(CGS.t-CGS.mixT)/CG.ML):1,a=CGS.fr[id]||CGS.tg[id],b=CGS.tg[id];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
