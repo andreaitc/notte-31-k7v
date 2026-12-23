@@ -1819,7 +1819,7 @@ function draw(){
     if(R.z==="fuori"&&k!=="tin")fog();
     const lk=k==="cortile"?"cortileL":k==="bus"?"bus"+(S.found.length===3?1:0):k;light(lk,k==="cortile"?SPEC2.cortileL:(spec(k)||SPEC2[k]));
     if(S.mode==="explore"||S.mode==="say"){const si=stepObjIndex(k);R.objs.forEach((o,i)=>{const on=i===si||(k==="cortile"&&o.go==="bus"&&cur().final)||(k==="lab"&&o.go==="tin"&&cur().room==="tin")||(k==="sfront"&&o.go==="scaffe"&&curRoom()==="scaffe");if(on){const B=o.sp||o.b;if(o.sp)al(.1+.08*Math.sin(F/3),()=>r(B[0],B[1],B[2],B[3],"#ffd23c"));sparkle(B[0]+B[2]/2,B[1]+Math.min(B[3]/2,14),0);sparkle(B[0]+B[2]*.25,B[1]+Math.min(B[3]/2,14)+6,7);al(.25+.15*Math.sin(F/3),()=>{r(B[0],B[1],B[2],1,"#ffd23c");r(B[0],B[1]+B[3]-1,B[2],1,"#ffd23c");r(B[0],B[1],1,B[3],"#ffd23c");r(B[0]+B[2]-1,B[1],1,B[3],"#ffd23c")})}});
-      R.ppl.filter(p=>!gone(p.id)&&!(p.id==="jessica"&&S.jc)&&!(PARTY.includes(p.id)&&(CGS.m!=="hully"||(p.id==="marianna"&&CGS.hideM)))).forEach((p,i)=>{const x=p.screen?TACX+22:p.x+10,y=(p.screen?108:NPCY-56-(p.hang?46:0)-plift(p))+((F>>2)%2);if(S.met[p.id]&&!(cur().who===p.id&&cur().room===S.loc&&!S.sub&&!S.heard[S.step]))return;box(x-7,y-5,14,9,"#f4f4ff");r(x-4,y-1,2,2,"#111");r(x-1,y-1,2,2,"#111");r(x+2,y-1,2,2,"#111");poly([[x-2,y+4],[x+2,y+4],[x-3,y+8]],"#f4f4ff")})}
+      R.ppl.filter(p=>!gone(p.id)&&!(p.id==="jessica"&&S.jc)&&!(PARTY.includes(p.id)&&(CGS.m!=="hully"||(p.id==="marianna"&&CGS.hideM)))).forEach((p,i)=>{const x=p.screen?TACX+22:p.x+10,y=(p.screen?108:NPCY-56-(p.hang?46:0)-plift(p))+((F>>2)%2);if(S.met[p.id]&&!dotsPending(p.id))return;box(x-7,y-5,14,9,"#f4f4ff");r(x-4,y-1,2,2,"#111");r(x-1,y-1,2,2,"#111");r(x+2,y-1,2,2,"#111");poly([[x-2,y+4],[x+2,y+4],[x-3,y+8]],"#f4f4ff")})}
     return}
   if(ph==="win"||ph==="video"){layer("win",()=>{busWall();
       r(186,150,3,50,"#555");poly([[187,156],[170,204],[174,204]],"#555");poly([[187,156],[204,204],[200,204]],"#555");box(168,128,36,22,"#222");box(204,134,10,10,"#333");r(214,136,3,6,"#5ee6ff");box(174,122,10,6,"#222")});
@@ -1966,7 +1966,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!bachecaOn()&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.goalNew?"flash":""}"><b>${S.goalNew?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}${curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v397";
+const GAMEVER="v398";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3240,7 +3240,7 @@ function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-la
 function jumpTo(i){jumpTo0(i);if(cur().who==="patty"){S.pAule=[];S.pattyAt=null;S.pGvis=0}if(S.step>=PIDX())S.bagSaid=1}
 function jumpTo0(i){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();S.phase="play";S.menu=false;
   S.step=i;S.found=[];if(i>2)S.found.push("b1");if(i>5)S.found.push("b2");if(i>10)S.found.push("b3");if(i>MIDX())S.found.push("chiavi");
-  for(let k=0;k<i;k++){S.heard[k]=true;const s=STEPS[k];if(s.who)S.met[s.who]=true}
+  S.keyDone={};for(let k=0;k<i;k++){S.heard[k]=true;const s=STEPS[k];if(s.who){S.met[s.who]=true;S.keyDone[s.who]=1}}
   if(i>9){S.called.stella=30;S.called.clio=30}
   S.t=START+Math.min(220,i*12);const s=STEPS[i];enter(s.room)}
 function bindGear(){const g_=$("bgear");if(g_)g_.onclick=e=>{e.stopPropagation();S.menu=!S.menu;render()};
@@ -3313,6 +3313,10 @@ function openTalk(pid){const p=PID[pid];S.met[pid]=true;S.mode="talk";S.say=null
   S.talk={pid,q:null,a,msg,after,v:v?`«${v}»`:null,media,code,done0};
   if(pid==="patty"&&s.who==="patty"&&!S.heard[S.step]&&S.loc===S.pattyAt){if(!S.pattyPics){S.pattyPics=1;S.talk.media="pics"}else{S.talk.a="«Eccomi, Valentino. Ti serve altro?»";S.talk.v=null}}
   typeOn();render()}
+/* pallini: restano finché ci sono domande da fare; chi ha già dato la risposta chiave non li ha più */
+function dotsPending(pid){const s=cur();if(s.who===pid&&s.room===S.loc&&!S.sub&&!S.heard[S.step])return true;if(S.keyDone&&S.keyDone[pid])return false;
+  const ks=[...(((PID[pid]||{}).L||{}).qx||[]).map((q,i)=>"x"+i),S.found.includes("b2")?"radio":"strano",S.found.includes("b1")?"scar":"brin"];
+  return ks.some(k=>!S.asked[pid+k])}
 function questions(){const s=cur(),T=S.talk;if(T&&isKey(T.pid)&&s.only&&!S.sub)return S.heard[S.step]?[]:s.only;if(T&&T.done0)return[];
   const out=[],key=!!(T&&isKey(T.pid)&&!S.sub&&!S.heard[S.step]),tr=key?trigOf(s):[];
   if(key&&s.yes)out.push({k:"si",l:s.yes});
@@ -3379,7 +3383,7 @@ function typeOn(){const T=S.talk;T.len=T.a.length;T.vshown=0;T.s2=0;T.s3=null;T.
     clearInterval(typeOn.h);T.qok=1;render();talkDone(T)};
   typeOn.resume=()=>{hold=Date.now()+700};
   typeOn.h=setInterval(step,34)}
-function resolveStep(){const s=cur();S.heard[S.step]=true;
+function resolveStep(){const s=cur();S.heard[S.step]=true;if(s.who){S.keyDone=S.keyDone||{};S.keyDone[s.who]=1}
   if(s.obj){S.sub=true;newGoal()}else if(s.radio){/* il passo avanza dopo la scena della radio */}else{S.step++;S.sub=false;if(!s.call)newGoal()}}
 function uq(name,L,pid){S.uq=S.uq||{};S.ua=S.ua||{};const k=name+":"+pid;if(S.ua[k])return S.ua[k];
   let pool=S.uq[name];if(!pool||!pool.length){pool=L.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}S.uq[name]=pool}
