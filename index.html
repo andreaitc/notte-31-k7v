@@ -1985,7 +1985,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v444";
+const GAMEVER="v445";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3457,6 +3457,8 @@ function mediaHTML(T){
   if(T.paper)return `<span class="med"><span class="paper"><b>IL COPIONE DI GIOVANNI · A MARGINE, A MANO</b>${esc(T.paper)}</span></span>`;
   if(T.media==="pics")return `<span class="med"><img class="phot k" src="${kidsSrc()}" alt="I disegni dei bambini"></span>`;
   return""}
+/* il pulsante per uscire dal dialogo nomina il luogo giusto; le aule usano "nell'aula" */
+const DOVE={foyer:"nel foyer",biglietteria:"in biglietteria",organizzatrici:"nell'ufficio",amministrazione:"nell'ufficio",direzione:"nell'ufficio",sala:"in sala",camerini:"nei camerini",sottoscala:"alla festa",magazzino:"in magazzino",corridoi:"nel corridoio",cortile:"nel cortile",lab:"davanti al tendone",sfront:"all'ingresso",scaffe:"alla macchinetta",tin:"sotto il tendone"};
 function talkHTML(){{const T0=S.talk;if(T0&&T0.auto==="cam"&&!T0.camAt){T0.camAt=Date.now();setTimeout(()=>{if(S.talk===T0)render()},1050)}}const T=S.talk,p=PID[T.pid],pp=ROOMS[S.loc].ppl.filter(x=>!gone(x.id)||x.id===T.pid),full=T.shown>=T.len,ready=full&&(!T.v||T.vshown>=T.v.length)&&T.qok;
   const body=(T.paper&&T.pshow?`<span class="paper inl"><b>IL COPIONE DI GIOVANNI · A MARGINE</b>${esc(T.paper)}</span>`:"")+esc(T.a.slice(0,T.shown))+(full&&T.msg?`<span class="wa"><b>Paolucci · WhatsApp · 18:02</b>${esc(T.msg)}</span>`:"")+(full&&T.after?`<span class="aft">${esc(T.after)}</span>`:"")+(full&&T.cut?`<span class="cut">${esc(T.cut)}</span>`:"");
   const qs=ready?questions():[];
@@ -3464,7 +3466,7 @@ function talkHTML(){{const T0=S.talk;if(T0&&T0.auto==="cam"&&!T0.camAt){T0.camAt
    <div class="trow"><canvas id="pc" width="112" height="112" aria-label="Ritratto di ${esc(p.n)}"></canvas><div class="tcol"><h3>${esc(p.n.toUpperCase())}</h3><div class="say" id="say">${body}</div>${T.a2&&full?`<div class="say2"><img src="${portraitSrc(PID[T.a2.who])}" alt=""><div><h3>${esc(PID[T.a2.who].n.toUpperCase())}</h3><span id="say2">${esc(T.a2.txt.slice(0,T.s2||0))}</span></div></div>`:""}</div></div>
    <div class="vrow"><div class="vtxt">${T.q?`<span class="q">${esc(T.q)}</span>`:""}${full&&T.v?`<span class="th" id="vsay">${esc(T.v.slice(0,T.vshown))}</span>`:""}</div><img class="vp" src="${VALIMG()}" alt="Valentino"></div>${T.a3&&full&&T.s3!=null?`<div class="say2 s3"><img src="${portraitSrc(p)}" alt=""><div><h3>${esc(p.n.toUpperCase())}</h3><span id="say3">${esc(T.a3.slice(0,T.s3))}</span></div></div>`:""}
    <div class="brow">${T.auto&&T.auto!=="cam"?`<div class="choices"></div>`:T.auto==="cam"&&!T.autoRun?(ready||Date.now()-(T.camAt||Date.now())>=1000?`<button class="go gold" id="bcam" type="button">GUARDA LE TELECAMERE &gt;</button>`:""):ready?`<div class="choices">${qs.map((q,i)=>`<button type="button" class="ch ${S.asked[p.id+q.k]?"done":""}" data-q="${q.k}"><span>${i+1}. ${esc(q.l)}</span></button>`).join("")}
-   <button type="button" class="ch exit" id="bexit"><span>${S.loc==="sfront"&&S.sub&&curRoom()==="scaffe"?"Saluta e va alla macchinetta":"Saluta e torna nella stanza"}</span></button></div>`:`<div class="choices"></div>`}</div></div>`}
+   <button type="button" class="ch exit" id="bexit"><span>${S.loc==="sfront"&&S.sub&&curRoom()==="scaffe"?"Saluta e va alla macchinetta":"Saluta e torna "+(DOVE[S.loc]||"nell'aula")}</span></button></div>`:`<div class="choices"></div>`}</div></div>`}
 function flushPend(){const q=S.pend||[];S.pend=[];q.forEach((t,i)=>setTimeout(()=>toast(t),i*2800))}
 function runAuto(T){if(T.auto==="cam"){startCam();return}if(T.auto==="radio")startRadio();else startCall()}
 function bindTalk(){
