@@ -322,7 +322,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .rev2.tm{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(60%,28em);text-align:center;align-items:center}.rev2.tm .big{font-size:1.5em;color:var(--giallo)}
 @keyframes gflash{0%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,210,60,0)}15%{transform:translateX(-50%) scale(1.12);background:var(--giallo);color:#111;box-shadow:0 0 0 .5em rgba(255,210,60,.5)}30%{transform:translateX(-50%) scale(1);background:rgba(11,15,42,.9);color:var(--bianco)}45%{transform:translateX(-50%) scale(1.07);background:var(--giallo);color:#111}60%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,210,60,0)}}
 .goal.flash{animation:gflash .9s ease-out 1}
-.goal.new b,.goal.flash b{color:var(--rosso)}
+.goal.new b,.goal.flash b{color:var(--rosso)}#segb{z-index:60;pointer-events:none;width:max-content;max-width:92%;white-space:nowrap;font-size:.9em}
 .note.big{width:min(84%,44em);flex-direction:row;text-align:left;align-items:center;gap:1.2em}
 .note.big .scrbox.b1{width:10em;height:10em;flex:none}
 .note.big .card{width:7em;height:7em;flex:none}
@@ -1982,7 +1982,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v435";
+const GAMEVER="v436";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3266,13 +3266,18 @@ const SVK="witp_save_v1",DNK="witp_done_v1",SVSKIP=new Set(["seq","seqI","seqT",
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
 let DONEMEM=0;const gameDone=()=>DONEMEM||lsGet(DNK)==="1";
 const EGGK="witp_eggs_v1";const eggList=()=>{try{return JSON.parse(lsGet(EGGK)||"[]")}catch(_){return[]}};let EGGMEM=[];const eggFound=c=>eggList().includes(c)||EGGMEM.includes(c);
-const EGGPH={timmy:"E1",brk:"E2",op:"E3",ape:"E4",pac:"E5",bj:"E6",cc:"E7",presepe:"E8",memo:"E9",lun:"E10"};function eggMark(){const c=S&&EGGPH[S.phase];if(c&&!eggFound(c)){EGGMEM.push(c);const l=eggList();l.push(c);lsSet(EGGK,JSON.stringify(l))}}
+const EGGPH={timmy:"E1",brk:"E2",op:"E3",ape:"E4",pac:"E5",bj:"E6",cc:"E7",presepe:"E8",memo:"E9",lun:"E10"};function eggMark(){const c=S&&EGGPH[S.phase];if(c&&!eggFound(c)){EGGMEM.push(c);const l=eggList();l.push(c);lsSet(EGGK,JSON.stringify(l));segBanner("egg")}}
 const DEVK="witp_dev_v1";let DEVMEM=0;const devOn=()=>DEVMEM||lsGet(DEVK)==="1";
 const EGGS=[["E1","Colpisci Timmy","direzione",()=>startTimmy()],["E2","Breakout dei faldoni","amministrazione",()=>startBrk()],["E3","Operazione Valentino","magazzino",()=>startOp()],["E4","Apeatro Rally","direzione",()=>startApe()],["E5","Polpetta-Man","tin",()=>startPac()],["E6","Bulb Jack","camerini",()=>startBj()],["E7","Circus Valentino","tin",()=>startCc()],["E8","Il presepe dell'Argine","organizzatrici",()=>startPresepe()],["E9","Memory delle locandine","sfront",()=>startMem()],["E10","Allunaggio","camerini",()=>startLun()]];
 /* le dieci citazioni sulla luna: nove nelle stanze, la decima alla fine di Allunaggio */
 const MOONK="witp_lune_v1",MOONS=[...Object.keys(LUNE),"lun"];let MOONMEM=[];const moonList=()=>{try{return JSON.parse(lsGet(MOONK)||"[]")}catch(_){return[]}};
-const moonFound=k=>moonList().includes(k)||MOONMEM.includes(k);function moonMark(k){if(!MOONS.includes(k)||moonFound(k))return;MOONMEM.push(k);const l=moonList();l.push(k);lsSet(MOONK,JSON.stringify(l))}
-function moonSync(){if(S&&S.looked)Object.keys(LUNE).forEach(k=>{const i=ROOMS[k].objs.findIndex(o=>o.n==="la luna");if(i>=0&&S.looked[k+i])moonMark(k)})}/* valgono anche quelle già toccate nella partita salvata */
+const moonFound=k=>moonList().includes(k)||MOONMEM.includes(k);function moonMark(k,zitta){if(!MOONS.includes(k)||moonFound(k))return;MOONMEM.push(k);const l=moonList();l.push(k);lsSet(MOONK,JSON.stringify(l));if(!zitta)segBanner("luna")}
+function moonSync(){if(S&&S.looked)Object.keys(LUNE).forEach(k=>{const i=ROOMS[k].objs.findIndex(o=>o.n==="la luna");if(i>=0&&S.looked[k+i])moonMark(k,1)})}/* valgono anche quelle già toccate nella partita salvata */
+/* modalità Segugio: "OBIETTIVO RAGGIUNTO" quando si trova un minigioco o una luna; sta fuori dal layer, così resta anche sopra i minigiochi */
+function segBanner(t){if(!gameDone())return;const egg=t==="egg",tot=egg?EGGS.length:MOONS.length,n=egg?EGGS.filter(e=>eggFound(e[0])).length:MOONS.filter(moonFound).length,m=tot-n;
+  const old=$("segb");if(old)old.remove();clearTimeout(segBanner.h);const d=document.createElement("div");d.id="segb";d.className="goal new flash";
+  d.innerHTML=`<b>OBIETTIVO RAGGIUNTO</b> ${egg?"Minigioco":"Luna"} ${n} ${egg?"trovato":"trovata"}! ${m===0?(egg?"Li hai trovati tutti!":"Le hai trovate tutte!"):m===1?"Ne manca 1":"Ne mancano "+m}`;
+  $("screen").appendChild(d);setTimeout(()=>sfx("goal"),350);segBanner.h=setTimeout(()=>d.remove(),3400)}
 const EWK="witp_ewin_v1",EWL=["Bravu! Bravissimu!","Adesso è veramente finita.","Vado a letto. Buonanotte."];const allEggs=()=>EGGS.every(e=>eggFound(e[0]))&&MOONS.every(moonFound);
 function startEwin(){lsSet(EWK,"1");S.menu=false;S.phase="ewin";S.ew=0;S.ewi=0;S.ewDark=0;S.ewD=0;theme(false);setTimeout(()=>{if(S.phase==="ewin")sfx("fanfare")},900);render()}
 function ewScene(){const e=S.ew,d=S.ewDark?S.ewD:0,k=S.ewDark?Math.max(0,1-d/30):Math.min(1,Math.max(0,(e-8)/3));r(0,0,384,216,"#000");if(S.ewDark&&d>=34){const z=Math.min(1,(d-34)/14);al(z,()=>txt("ZE END",192,116,28,"#f4f4ff"));return}
