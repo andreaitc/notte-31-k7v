@@ -1985,7 +1985,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v449";
+const GAMEVER="v450";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2415,7 +2415,7 @@ const PRES_R={aurora:"Bambin Gesù",jessica:"Maria",belle:"tale e quale al bue",
  giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"una scribana del Nuovo Testamento",ida:"la braciaiola di arrosticini",izzo:"il ciabattino",mattia:"il pescatore",
  jack:"il fabbro",paolo:"il venditore di caldarroste",bagnara:"sarta",jessichina:"oste alla macchinetta del caffè che fa le bizze",biljana:"la pastorella con la pecora",
  laura:"riporta le pecore all'ovile, con la frusta",giulia:"la pastora scout",patty:"saltinbanco danzerina",irene:"impagliatrice di sedie",
- party:"tutto il sottoscala in trenino: festeggiano la Natività",gadda:"gestore della giostra: anche stanotte fa il business",eva:"bussa a Erode: i suoi attori sono tutti dentro"};
+ party:"tutto il sottoscala in trenino: festeggiano la Natività",gadda:"gestore della giostra: anche stanotte fa il business",eva:"venditrice di lime"};
 function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
 function presLook(id){if(id==="rossa")return Object.assign({},BON,{hair:"#c0602a",long:1,goatee:null});if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
 function presName(id){return id==="rossa"?"La signora in rosso":id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":id==="belle"?"Belle":id==="schizzo"?"Schizzo":id==="party"?"I pastori danzerini":PID[id].n}
@@ -2456,9 +2456,11 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;r(0,0,384,2
   /* castello di Erode */
   box(6,58,52,48,"#5a5a6a");box(4,46,14,60,"#6a6a7a");box(46,46,14,60,"#6a6a7a");for(const x of[4,9,14,46,51,56])r(x,42,3,4,"#6a6a7a");r(26,84,12,22,"#2a2a34");box(24,66,16,12,"#ffd27a");
   g.save();g.beginPath();g.rect(24,66,16,12);g.clip();prFig(H,"rossa",26,92,.5,null,null,()=>{const ey=-33,K="#07070b";r(4.8,ey-1.2,4.6,3.6,K);r(10.2,ey-1.2,4.6,3.6,K);r(9.2,ey-.4,1.2,.7,K);r(3.6,ey-.6,1.4,.6,K);r(14.6,ey-.6,1.4,.6,K);al(.55,()=>{r(5.4,ey-.6,1.4,.6,"#9a9ab4");r(10.8,ey-.6,1.4,.6,"#9a9ab4")})});g.restore();
-  /* la torre con le sbarre, ed Eva che bussa */
+  /* la torre con le sbarre, ed Eva che vende lime (gli attrezzi) */
   box(7,64,8,9,"#14141c");for(let i=0;i<3;i++)r(8.4+i*2.3,64.5,.8,8,"#a8acb8");
-  prFig(H,"eva",40,114,.42,{armOut:6});if(F%24<8){txt("TOC",34,88,3,"#ffd23c");if(F%24>3)txt("TOC",30,83,3,"#ffd23c")}
+  {const lima=(x,y)=>{r(x-.3,y-.3,2.4,9.6,"#14141c");r(x,y,1.8,6.4,"#b8bcc8");for(let k=0;k<4;k++)r(x,y+.6+k*1.5,1.8,.6,"#7a7e8c");r(x-.2,y+6.4,2.2,2.8,"#c87a2a")};
+   for(let i=0;i<5;i++)lima(12+i*4.6,97);box(9,106,27,9,"#8a5a2a");r(9,106,27,1.4,"#b07a3a");txt("LIME",22.5,112.6,4.4,"#ffe9a0");
+   H.push({id:"eva",x:8,y:95,w:30,h:21});prFig(H,"eva",40,116,.42,{armOut:6},null,()=>{r(-6,-25,3.6,12,"#14141c");r(-5.6,-24.6,2.8,8.4,"#b8bcc8");for(let k=0;k<4;k++)r(-5.6,-23.6+k*2,2.8,.8,"#7a7e8c");r(-5.8,-16.4,3.2,3.6,"#c87a2a")})}
   /* locanda */
   box(64,104,58,40,"#8a6a4a");poly([[60,104],[93,88],[126,104]],"#6a3a2a");r(98,118,14,26,"#3a2618");box(70,112,12,10,"#ffd27a");box(66,94,24,7,"#e8dcc8");txt("COMPLETO",78,97.5,2.6,"#c0283a");
   prFig(H,"sonia",92,146,.5);
