@@ -1984,7 +1984,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v441";
+const GAMEVER="v442";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2382,7 +2382,7 @@ function sgiScene(){const el=(performance.now()-S.iT)/1000,boom=el>=SGI.bong,sk=
   g.restore()}
 function startSgc(){S.phase="sgc";S.ci=0;S.cf=0;S.cT=performance.now();theme(true,"fight");sfx("shout");render()}
 function sgcNext(){S.cT=performance.now();S.ci++;if(S.ci>=SGC.length){S.ci=SGC.length-1;S.zT=performance.now();S.zS=0;sfx("shout");render();return}const l=SGC[S.ci];sfx(l[3]?"shout":"blip");render()}
-function sgcEnd(){if(S.phase!=="sgc")return;if(S.met)S.met.caterina=false;PID.caterina.L.open0=["Scusa la scenata, Valentino. A teatro le liti durano meno delle prove: domani siamo di nuovo amici. Comunque ti ho messo in un copione: il signore delle pulizie che salva lo spettacolo."];theme(false);S.phase="play";S.ci=0;S.zT=0;S.sgLook=1;S.vx=stopX();S.seq=[{who:"mattia",txt:"«Bene! Bravissimi. Questa volta ci ho creduto anch'io. La rifacciamo.»"},{who:"caterina",txt:"«Dall'inizio?»"},{who:"gio",txt:"«Valentino! Entra pure, tranquillo: sono le prove del secondo atto.»"}];S.seqI=0;S.seqT=0;S.mode="arrive";render()}
+function sgcEnd(){if(S.phase!=="sgc")return;if(S.met)S.met.caterina=false;PID.caterina.L.open0=["Scusa la scenata, Valentino. A teatro le liti durano meno delle prove: domani siamo di nuovo amici. Comunque ti ho messo in un copione: il signore delle pulizie che salva lo spettacolo."];theme(false);S.phase="play";S.ci=0;S.zT=0;S.sgLook=1;S.vx=stopX();S.seq=[{who:"gio",txt:"«Bene! Bravissimi. Questa volta ci ho creduto anch'io. La rifacciamo.»"},{who:"caterina",txt:"«Dall'inizio?»"},{who:"mattia",txt:"«Valentino! Entra pure, tranquillo: sono le prove del secondo atto.»"}];S.seqI=0;S.seqT=0;S.mode="arrive";render()}
 function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT?(performance.now()-S.zT<3400):(fight&&l[3]))?Math.sin(F*2.1)*(S.zT?3:2):0;g.save();g.translate(sk,0);
   r(-4,0,392,216,"#1c1c26");r(-4,0,392,22,"#121218");for(let x=10;x<384;x+=64){r(x,16,2,6,"#2a2a34");disc(x+1,24,3,"#fff3d0")}
   sgCurtains(-4,388,26,84);al(.14,()=>poly([[392,0],[392,40],[150,216],[20,216]],"#fff3c8"));
