@@ -95,6 +95,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .bub.val{background:#fff6c8}
 .bub.val::after{background:#fff6c8}
 .bub .nm{display:block;font-family:var(--pix);font-size:.45em;color:#6a6a8a;margin-bottom:.3em}
+.tap[hidden]{display:none}
 .tap{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:14;font-family:var(--pix);font-size:.45em;color:var(--bianco);background:rgba(0,0,0,.55);padding:.4em .7em;pointer-events:none}
 
 /* interrogatorio a tutto schermo */
@@ -1984,7 +1985,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v443";
+const GAMEVER="v444";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3450,7 +3451,7 @@ function mviewHTML(T){if(!T.mview)return"";let c="";
   if(T.media==="photo")c=`<img class="phot v" src="${photoSrc()}" alt="La storia di Giuliappi"><div class="mvcol"><span class="mvth ${T.turned>=1?"on":""}" id="mvth"><img src="${VALIMG()}" alt=""><span id="mvtx">${T.turned>=5?MVT[2]:T.turned>=2?MVT[1]:MVT[0]}</span></span><span class="scrbox ${T.turned>=3?"in":""}" id="scrb"><img class="scr ${T.turned>=4?"turned":""}" id="scr" src="${scribSrc()}" alt="Lo scarabocchio"></span></div>`;
   else if(T.media==="pics")c=`<img class="phot k" src="${kidsSrc()}" alt="I disegni dei bambini">`;
   else if(T.paper)c=`<span class="paper"><b>IL COPIONE DI GIOVANNI · A MARGINE, A MANO</b>${esc(T.paper)}</span>`;
-  return `<div class="ov mview ${T.media==="pics"?"pics":""}" id="mview"><div class="mvin">${c}</div><div class="tap">TOCCA PER CONTINUARE</div></div>`}
+  return `<div class="ov mview ${T.media==="pics"?"pics":""}" id="mview"><div class="mvin">${c}</div><div class="tap" id="mvtap"${T.mvOk?"":" hidden"}>TOCCA PER CONTINUARE</div></div>`}
 function mediaHTML(T){
   if(T.media==="photo")return `<span class="med"><img class="phot v" src="${photoSrc()}" alt="La storia di Giuliappi"><span class="scrbox"><img class="scr ${T.turned?"turned":""}" id="scr" src="${scribSrc()}" alt="Lo scarabocchio"></span></span>`;
   if(T.paper)return `<span class="med"><span class="paper"><b>IL COPIONE DI GIOVANNI · A MARGINE, A MANO</b>${esc(T.paper)}</span></span>`;
@@ -3483,8 +3484,9 @@ function turnLater(T){if(T.media!=="photo"||T.turned)return;const d=calmo?0:1;T.
   setTimeout(()=>{T.turned=5;const e=$("mvtx");if(e)e.textContent=MVT[2];const m=$("mvth");if(m){m.classList.remove("on");void m.offsetWidth;m.classList.add("on")}sfx("type")},7600*d)}
 function talkDone(T){if(T.auto&&T.auto!=="cam"&&!T.autoRun)setTimeout(()=>{if(S.talk!==T||T.autoRun)return;T.autoRun=1;S.talk=null;runAuto(T)},1400)}
 function needMedia(T){return T.media&&!T.mseen}
-function openMedia(T){T.mview=true;render();turnLater(T)}
-function closeMedia(){const T=S.talk;if(!T||!T.mview)return;T.mview=false;T.mseen=true;render();typeOn.resume&&typeOn.resume()}
+/* le rivelazioni si vedono fino in fondo: il tocco vale solo quando è comparso tutto */
+function openMedia(T){T.mview=true;T.mvOk=0;render();turnLater(T);setTimeout(()=>{T.mvOk=1;const e=$("mvtap");if(e)e.hidden=false},T.media==="photo"?(calmo?2000:10200):2000)}
+function closeMedia(){const T=S.talk;if(!T||!T.mview||!T.mvOk)return;T.mview=false;T.mseen=true;render();typeOn.resume&&typeOn.resume()}
 function skipType(){const T=S.talk;if(!T||T.qok)return;T.shown=T.len;if(T.paper)T.pshow=1;if(T.a2)T.s2=T.a2.txt.length;if(T.a3)T.s3=T.a3.length;
   if(needMedia(T)){clearInterval(typeOn.h);openMedia(T);typeOn.resume=()=>{T.vshown=T.v?T.v.length:0;T.qok=1;render();talkDone(T)};return}
   T.vshown=T.v?T.v.length:0;T.qok=1;clearInterval(typeOn.h);render();talkDone(T)}
@@ -3723,11 +3725,12 @@ function kidsSrc(){if(GKIDS)return GKIDS;const c=document.createElement("canvas"
 
 function noteHTML(){const N=S.note,full=N.shown>=N.len,big=!!(N.clue||N.letter);
   const card=N.clue==="b1"?`<span class="scrbox b1"><img class="scr pop" src="${scribSrc()}" alt="Lo scarabocchio"></span>`:N.clue?`<canvas class="card" id="nc" width="24" height="24"></canvas>`:"";
-  return `<div class="ov note ${big?"big":""}" id="note">${card}<div><p class="t1">${esc(N.t1)}</p><p id="ntx">${esc(N.txt.slice(0,N.shown))}</p>${full&&N.letter?`<p class="letter">${esc(N.letter)}</p>`:""}${full?`<p class="th"><img src="${VALIMG()}" alt="" class="vi">${esc(N.th)}</p>`:""}</div></div><div class="tap">TOCCA PER CONTINUARE</div>`}
-function typeNote(){const N=S.note;N.len=N.txt.length;N.shown=calmo?N.len:0;clearInterval(typeNote.h);if(calmo)return;let n=0;
+  return `<div class="ov note ${big?"big":""}" id="note">${card}<div><p class="t1">${esc(N.t1)}</p><p id="ntx">${esc(N.txt.slice(0,N.shown))}</p>${full&&N.letter?`<p class="letter">${esc(N.letter)}</p>`:""}${full?`<p class="th"><img src="${VALIMG()}" alt="" class="vi">${esc(N.th)}</p>`:""}</div></div><div class="tap" id="nttap"${N.clue&&!N.ok?" hidden":""}>TOCCA PER CONTINUARE</div>`}
+function noteOk(N){if(N.clue)setTimeout(()=>{N.ok=1;const e=$("nttap");if(e&&S.note===N)e.hidden=false},1500)}
+function typeNote(){const N=S.note;N.len=N.txt.length;N.shown=calmo?N.len:0;clearInterval(typeNote.h);if(calmo){noteOk(N);return}let n=0;
   typeNote.h=setInterval(()=>{if(S.note!==N||S.mode!=="look"){clearInterval(typeNote.h);return}n++;N.shown=Math.min(N.len,N.shown+2);if(n%2)sfx("type");
-    if(N.shown>=N.len){clearInterval(typeNote.h);render()}else{const e=$("ntx");if(e)e.textContent=N.txt.slice(0,N.shown)}},34)}
-function noteClick(){const N=S.note;if(N&&N.shown<N.len){N.shown=N.len;clearInterval(typeNote.h);render();return}closeNote()}
+    if(N.shown>=N.len){clearInterval(typeNote.h);noteOk(N);render()}else{const e=$("ntx");if(e)e.textContent=N.txt.slice(0,N.shown)}},34)}
+function noteClick(){const N=S.note;if(N&&N.clue&&!N.ok)return;if(N&&N.shown<N.len){N.shown=N.len;clearInterval(typeNote.h);render();return}closeNote()}
 /* la Bagnara parla della macchinetta: Valentino va da solo verso di noi, l'inquadratura gira di 180 gradi */
 const CAF={walk:1.8,pan:2.5,end:3.7};
 function startBackCut(){const x0=S.cafCut&&S.cafCut.vx0||80;S.backCut={t0:performance.now(),vx0:x0};S.vx=x0;S.seq=[];S.mode="explore";render();
