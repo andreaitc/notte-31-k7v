@@ -1896,6 +1896,7 @@ function draw(){
   if(ph==="sgi"){sgiScene();return}
   if(ph==="post"){if((S.pf||0)<36){r(0,0,384,216,"#000");txt("DA QUALCHE PARTE,",192,100,8,"#ff3b5c");txt("A QUALCHE CHILOMETRO DA LÌ...",192,116,8,"#ff3b5c");return}if(S.pdark){r(0,0,384,216,"#000");return}if(S.pi===POST.length-1){const k=Math.min(1,(S.pz||0)/PZ),e=k*k*(3-2*k),s=1+e*2.4;g.save();g.translate(240+(120-240)*e,119+(134-119)*e);g.scale(s,s);g.translate(-240,-119);postScene();g.restore();return}postScene();return}
   if(ph==="tbc"){r(0,0,384,216,"#000");if(S.tbcShake>0){S.tbcShake-=.25;const k=S.tbcShake;g.translate((Math.random()-.5)*k,(Math.random()-.5)*k);al(Math.min(.8,k/10),()=>r(-20,-20,424,256,"#fff"))}txt("TU BI",192,82,24,"#ffd23c");txt("CONTINUED...",192,114,24,(F>>2)%2||calmo?"#ff3b5c":"#ffd23c");txt("SI IU IN DICEMBER 2027",192,142,8,"#f4f4ff");txt("OPPURE CLICCA SU IMPOSTAZIONI",192,164,5,"#9a98a8");txt("E GIOCA IN MODALITÀ SEGUGIO",192,174,5,"#9a98a8");return}
+  if(ph==="calcio"){kickScene();return}
   if(ph==="fuga"||ph==="end"){const f=ph==="end"?999:S.f;if(f>=190){r(0,0,384,216,"#000");if(ph==="fuga"&&f>=251){const a=Math.min(1,(f-251)/8);al(a,()=>{txt("FELIZ AÑO NUEVO",192,112,16,"#ffd23c")})}return}
     titleYard(true,()=>{
       if(f<30){const j=f>=14?(F%2)*1.6:0,jy=f>=14?((F>>1)%2)*1.2:0;if(f>=14){for(let i=0;i<4;i++)al(.45,()=>disc(356+i*7+(F%4)*2,170-i*6,3+i,"#b0b0c0"));
@@ -1926,6 +1927,40 @@ function draw(){
 }
 
 const POST=[["bonazzi","Allora? Ci hanno creduto tutti?"],["paolucci","E anche tutte. Anche Valentino."],["bonazzi","Il bavaglio: un tocco di classe."],["paolucci","Quindi il piano procede. I prossimi mesi saranno decisivi."],["bonazzi","Il vero nemico del Teatro dell'Argine non sospetta niente..."],["paolucci","Shh! Non qui. Anche i bus hanno le orecchie."],["bonazzi","Bene. E nel frattempo... dove ci nascondiamo?"],["paolucci","Hai paura delle scimmie?"]];const PZ=75;
+/* dopo il videomessaggio: Valentino buttato fuori dal Teatrobus con un calcio, il tendone sullo sfondo */
+const KKT={open:24,kick:32,land:47,ice:58,iceD:12,shut:76,up:80,end:104};
+function borsaGhiaccio(bx,by){g.save();g.beginPath();g.ellipse(bx,by,12,4.2,0,0,6.3);g.fillStyle="#2e5a8a";g.fill();g.beginPath();g.ellipse(bx,by-.6,11.4,3.7,0,0,6.3);g.fillStyle="#5a8ac8";g.fill();g.clip();for(let i=-12;i<=12;i+=3)r(bx+i,by-5,1,10,"#7aa8e0");r(bx-12,by-1,24,.8,"#3a6aa8");g.restore();r(bx-2,by-7.5,4,3.4,"#c8ccd4");r(bx-2.6,by-8.4,5.2,1.2,"#e8ecf2")}
+function kickScene(){const k=S.kf||0,T=KKT,BX=236,BY=198,BS=2.75,GR=205,VS=1.55,DX=BX-2,LX=62,GCY=GR-22*VS,
+    tx=(t,x,y,p,c)=>{for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[1,1],[-1,1]])txt(t,x+i,y+j,p,OL);txt(t,x,y,p,c)};
+  sky();ground();layer("kickbg",()=>{g.save();g.translate(-62,60);g.scale(.68,.68);tenda();g.restore()});
+  /* autobus: trema quando dentro si litiga e quando parte il calcio */
+  const sk=(k>=3&&k<8)||(k>=9&&k<14)||(k>=T.kick&&k<T.kick+4)||(k>=T.shut&&k<T.shut+3)?((F%2)?1.4:-1.4):0;
+  al(.35,()=>{g.fillStyle="#000";g.beginPath();g.ellipse(BX+58,BY+3,68,6,0,0,6.3);g.fill()});
+  const op=k<T.open||k>=T.shut?0:Math.min(1,(k-T.open+1)/3);
+  if(op)al(.3*op,()=>poly([[DX,96],[DX,BY],[DX-92,216],[DX-34,216]],"#ffb060"));
+  g.save();g.translate(BX+sk,BY);g.rotate(sk*.006);g.scale(BS,BS);busFront(0,0,4.3,1);g.restore();
+  if(op){const w=17*op;poly([[DX-w,84],[DX,90],[DX,BY-6],[DX-w,BY+1]],OL);poly([[DX-w+1.5,87],[DX-1,92.5],[DX-1,BY-9],[DX-w+1.5,BY-2.5]],"#4a6a44");poly([[DX-w+3,92],[DX-2.5,97],[DX-2.5,146],[DX-w+3,146]],"#ffcf80")}
+  light("kick",{amb:NIGHT,L:[[60,34,55,[.25,.25,.3]],[102,170,110,[.6,.48,.26]],[250,150,150,[.6,.5,.3]],[90,200,110,[.35,.3,.2]]]});
+  if(k<T.open){if(k>=3&&k<9)txt("TUD!",BX+30+sk,34,9,"#f4f4ff");if(k>=9&&k<15)txt("SBAM!",BX+84+sk,28,9,"#f4f4ff");if(k>=15&&(F>>1)%2)txt("FUORI!",BX+58,30,10,"#ff3b5c")}
+  /* la gamba in rosso, con lo stivaletto */
+  if(k>=T.kick-3&&k<T.kick+10){const a=k-T.kick,e=a<0?(a+3)/3*.45:a<5?1:1-(a-5)/5,hx=DX-2,hy=138,L=50*e,fx=hx-L,fy=hy+7-e*9;
+    g.lineCap="round";g.strokeStyle=OL;g.lineWidth=14;g.beginPath();g.moveTo(hx,hy);g.lineTo(fx,fy);g.stroke();g.strokeStyle="#d0203a";g.lineWidth=11;g.stroke();g.strokeStyle="#ff5a6a";g.lineWidth=2.4;g.beginPath();g.moveTo(hx,hy-3.6);g.lineTo(fx,fy-3.6);g.stroke();g.lineCap="butt";
+    /* stivaletto: gambale, piede con la punta in su, suola verso Valentino, tacco */
+    poly([[fx+7,fy-9],[fx-3,fy-9],[fx-6,fy-23],[fx-13,fy-23],[fx-15,fy-18],[fx-15,fy+10],[fx-3,fy+10],[fx+7,fy+9]],OL);poly([[fx+5.5,fy-7.5],[fx-4,fy-7.5],[fx-7,fy-21.5],[fx-12,fy-21.5],[fx-13,fy-17],[fx-12,fy+8],[fx-3,fy+8.5],[fx+5.5,fy+7.5]],"#6a4030");poly([[fx+5.5,fy-7.5],[fx-4,fy-7.5],[fx-7,fy-21.5],[fx-9,fy-21.5],[fx-6,fy-5],[fx+5.5,fy-5]],"#9a6248");r(fx+3,fy-8,3,16,"#c89a5a");r(fx-15,fy-19,2,29,"#e0c8a0");r(fx-20,fy+4,6,6,OL);r(fx-19,fy+5,5,4,"#3a2018")}
+  /* Valentino */
+  const V=(cx,cy,rot,o)=>{g.save();g.translate(cx,cy);g.rotate(rot);g.scale(VS,VS);person(-10,22,Object.assign({},VAL,{noshadow:1},o),false);if(o.ice)borsaGhiaccio(0,-17);g.restore()};
+  const sha=(x,w)=>al(.4,()=>{g.fillStyle="#000";g.beginPath();g.ellipse(x,GR+1,w,3,0,0,6.3);g.fill()}),X0=DX-56,Y0=130,LIE=GR-13,ROT=-Math.PI*2.5;
+  if(k>=T.kick&&k<T.land){const u=(k-T.kick)/(T.land-T.kick),x=X0+(LX+34-X0)*u,y=Y0+(LIE-Y0)*u-Math.sin(u*Math.PI)*62;sha(x,10+u*12);V(x,y,ROT*Math.min(1,u*1.02),{up:1,armOut:0});
+    if(u<.75)tx("¡AAAAAY!",Math.max(56,x-6),Math.max(16,y-46),9,"#f4f4ff")}
+  else if(k>=T.land&&k<T.up){const u=Math.min(1,(k-T.land)/7),x=LX+34-34*u,y=LIE-Math.sin(u*Math.PI)*15;sha(x,26);V(x,y,ROT,{shut:1});
+    const hx=x-26,hy=y-4;/* la testa, a terra, è a sinistra */
+    if(k<T.land+9)for(let i=0;i<9;i++){const q_=(k-T.land)/9;al(.6*(1-q_),()=>disc(LX+34+(i-4)*(6+q_*9),GR-2-hs(i,4)*14*q_,3+q_*5,"#8a8a9c"))}
+    if(k>=T.land+8)for(let i=0;i<5;i++){const a=F*.35+i*1.26,cx=hx+Math.cos(a)*19,cy=hy-18+Math.sin(a)*5;r(cx-.8,cy-2.4,1.6,4.8,"#ffd23c");r(cx-2.4,cy-.8,4.8,1.6,"#ffd23c")}
+    /* la borsa del ghiaccio, tirata dalla porta: plof, sulla testa */
+    if(k>=T.ice){const v=Math.min(1,(k-T.ice)/T.iceD),ix=DX-10+(hx-2-DX+10)*v,iy=128+(hy-9-128)*v-Math.sin(v*Math.PI)*58;g.save();g.translate(ix,iy);g.rotate(v<1?v*12.566:0);g.scale(VS*.9,VS*.9);borsaGhiaccio(0,0);g.restore();if(v>=1&&k<T.ice+T.iceD+8)tx("PLOF!",hx+10,hy-34,9,"#5ee6ff")}}
+  else if(k>=T.up){const u=Math.min(1,(k-T.up)/6),e=1-(1-u)*(1-u),w=u>=1?Math.sin(F*.6)*.05:0;sha(LX,18);V(LX,LIE+(GCY-LIE)*e,-Math.PI/2*(1-e)+w,{shut:(F>>3)%3===0?1:0,ice:1});if(k>=T.up+8&&k<T.end)tx("Ay, ay, ay...",LX+8,GCY-52,8,"#f4f4ff")}
+  if(k>=T.kick&&k<T.kick+6){const u=(k-T.kick)/6,cx=X0+16,cy=132,R1=24+u*12;al(1-u*.5,()=>{const P=[];for(let i=0;i<20;i++){const a=i*Math.PI/10,q_=i%2?R1*.6:R1;P.push([cx+Math.cos(a)*q_*1.35,cy+Math.sin(a)*q_])}poly(P,"#ffd23c")});txt("PUM!",cx,cy+4,11,"#c0283a")}
+  if(k>=T.ice&&k<T.shut&&(F>>2)%4)txt("AH AH AH!",BX+58+(F%2),30,9,"#ff3b5c")}
 /* interno del Teatrobus, dalla foto: soffitto malva col neon e la barra dei fari, tende antracite, panca rossa con lamiera mandorlata */
 function busWall(){
   for(let i=0;i<11;i++)r(0,i*4,384,4,toh([128+i*3,100+i*2.4,118+i*2.2]));
@@ -2002,7 +2037,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v479";
+const GAMEVER="v480";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2053,6 +2088,7 @@ function render(){try{eggMark();moonSync()}catch(_){}
     <div class="brow"><button class="go gold" id="bvideo" type="button">GUARDA IL MESSAGGIO DEL PRESIDENTE &gt;</button></div></div>`}
   else if(ph==="video")h=`<div class="ov tvwrap"><div class="tv"><video id="vid" poster="video/presidente.jpg" playsinline preload="auto"${VIDP.url?` src="${VIDP.url}"`:""}>${VIDP.url?"":VIDSRC}</video><div class="rec"><span class="blink">●</span> REC · TEATROBUS</div></div>
     <div class="tvside"><p class="tvt">MESSAGGIO DI FINE ANNO<br>DEL PRESIDENTE</p><button class="hb" id="bplay" type="button">PLAY / PAUSA</button><button class="go" id="bfine" type="button">FINE DEL DISCORSO &gt;</button><p class="tverr" id="verr" hidden>Il video non parte qui. Prova a riaprire la pagina.</p></div></div>`;
+  else if(ph==="calcio")h=(S.kf||0)<KKT.open?`<div class="ov bottom top"><p>Il discorso è finito. E Valentino, lì dentro, è di troppo.</p></div>`:"";
   else if(ph==="fuga")h=S.f<86?`<div class="ov bottom top"><p>Il motore, fermo da anni, tossisce. E parte.</p></div>`:S.f>=192&&S.f<240?`<div class="ov bline"><img src="${VALIMG()}" alt="Valentino"><p>«¡Ve troverò, gringos! ¡Ve troverò!»</p></div>`:"";
   else if(ph==="end"){const cast=[["valentino","Valentino","nel ruolo di sé stesso"],["bonazzi","Bonazzi","la signora in rosso"],["paolucci","Paolucci","il rapito"]];
     h=`<div class="ov credits"><div class="cr"><h3>WHERE IN THE WORLD<br>IS THE PRESIDENT?</h3><p class="sub">Un videogioco per la squadra del Teatro dell'Argine<br>31 dicembre 2026</p>
@@ -2097,9 +2133,9 @@ function render(){try{eggMark();moonSync()}catch(_){}
   on("bgo",()=>{theme(false);startVint()});
   const ct=document.querySelector(".crawl .ct");if(ct){const fin=()=>{if(S.phase==="brief"){theme(false);startVint()}};ct.addEventListener("animationend",fin,{once:true});const cw=ct.parentElement,lp=ct.lastElementChild;const chk=()=>{if(S.phase!=="brief"||!lp.isConnected)return;const a=lp.getBoundingClientRect(),c=cw.getBoundingClientRect();if(a.bottom<c.top+1){setTimeout(fin,500);return}requestAnimationFrame(chk)};requestAnimationFrame(chk)}
   on("bskip",()=>{S.wv=VW;S.wf=WEND;render()});
-  on("bvideo",()=>{theme(false);noise(false);if(unlockAudio.el)unlockAudio.el.pause();S.phase="video";render();const v=$("vid");if(v){v.onended=()=>{if(unlockAudio.el)unlockAudio.el.play().catch(()=>{});S.phase="fuga";S.f=0;S.fr=0;render()};const chk=()=>{const srcs=v.querySelectorAll("source");srcs[srcs.length-1].onerror=()=>{$("verr").hidden=false}};if(VIDP.url)v.onerror=()=>{v.onerror=null;VIDP.url="";v.removeAttribute("src");v.innerHTML=VIDSRC;chk();v.load();v.play().catch(()=>{})};else chk();const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}});
+  on("bvideo",()=>{theme(false);noise(false);if(unlockAudio.el)unlockAudio.el.pause();S.phase="video";render();const v=$("vid");if(v){v.onended=()=>{if(unlockAudio.el)unlockAudio.el.play().catch(()=>{});S.phase="calcio";S.kf=0;render()};const chk=()=>{const srcs=v.querySelectorAll("source");srcs[srcs.length-1].onerror=()=>{$("verr").hidden=false}};if(VIDP.url)v.onerror=()=>{v.onerror=null;VIDP.url="";v.removeAttribute("src");v.innerHTML=VIDSRC;chk();v.load();v.play().catch(()=>{})};else chk();const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}});
   on("bplay",()=>{const v=$("vid");if(v){if(v.paused)v.play().catch(()=>{});else v.pause()}});
-  on("bfine",()=>{const v=$("vid");if(v)v.pause();if(unlockAudio.el)unlockAudio.el.play().catch(()=>{});S.phase="fuga";S.f=0;S.fr=0;render()});
+  on("bfine",()=>{const v=$("vid");if(v)v.pause();if(unlockAudio.el)unlockAudio.el.play().catch(()=>{});S.phase="calcio";S.kf=0;render()});
   on("beggx",()=>{$("screen").style.touchAction="";S.phase="play";S.mode="explore";S.wm=null;S.bk=null;S.op=null;S.ape=null;S.pac=null;S.bj=null;S.cc=null;S.lun=null;theme(false);render()});
   on("bseatx",()=>{S.phase="play";S.mode="talk";S.se=null;render()});
   on("bprsx",()=>{S.phase="play";S.prs0=null;S.palc=0;render()});
@@ -3562,7 +3598,7 @@ function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-la
     ${gameDone()?`${S.seg?"":`<button type="button" class="go gold" id="bseg2">MODALITÀ SEGUGIO</button> `}${S.seg&&lsGet(SVK)?`<button type="button" class="go" id="bcont2">CONTINUA LA STORIA</button> `:""}<button type="button" class="go" id="breset">RICOMINCIA LA STORIA DA CAPO</button>`:`<button type="button" class="go" id="breset">NUOVA PARTITA</button>`} <button class="go" id="bsnd2" type="button" style="background:#2a3a6a">${SND?"SUONO: ACCESO":"SUONO: SPENTO"}</button>${(()=>{const pc=progressPct();return`<p class="ml">AVANZAMENTO DEL GIOCO</p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i><span>${pc}%</span></div>`})()}
     ${gameDone()||devOn()?`<p class="ml" style="color:#ffd23c">MODALITÀ SEGUGIO</p><p class="seg">È l'una di notte, sono andati tutti a casa e nel teatro è rimasto solo Valentino. Cerca i dieci minigiochi nascosti nelle stanze: tocca quello che cattura la tua attenzione e... insisti! Se sei in difficoltà, tocca Valentino: in ogni stanza ti dà un piccolo suggerimento.</p><div class="eggsq">${EGGS.map(e=>eggFound(e[0])?`<i class="ok">✓</i>`:"<i></i>").join("")}<span>${EGGS.filter(e=>eggFound(e[0])).length}/${EGGS.length}</span></div><p class="seg">Trova anche le dieci citazioni sulla luna: tocca ogni luna che vedi. I giochi e le lune che hai trovato giocando la storia valgono anche qui.</p><div class="eggsq">${MOONS.map(k=>moonFound(k)?`<i class="ok">☾</i>`:"<i></i>").join("")}<span>${MOONS.filter(moonFound).length}/${MOONS.length}</span></div>${devOn()?`<p class="ml">INTERRUTTORE</p><button type="button" class="swt ${S.seg?"on":""}" id="bswt" role="switch" aria-checked="${!!S.seg}"><i></i><span>Modalità Segugio: ${S.seg?"ACCESA":"SPENTA"}</span></button><p class="ml">SALTA A UNA TAPPA <i>(tutto quello che viene prima è già risolto)</i></p>
     <div class="mlist"><button type="button" class="mj" data-x="vint"><b>3</b> Valentino nel corridoio</button>${items}<button type="button" class="mj" data-x="win"><b>24</b> Finale nel Teatrobus</button><button type="button" class="mj" data-x="end"><b>29</b> Titoli di coda</button><button type="button" class="mj" data-x="post"><b>30</b> Dopo i titoli</button><button type="button" class="mj" data-x="ewin"><b>33</b> Festa: tutti i minigiochi e le lune trovati</button></div>`:""}${devOn()?`<p class="ml">EASTER EGG</p><div class="mlist">${EGGS.map((e,i)=>`<button type="button" class="mj" data-egg="${i}"><b>${e[0]}</b> ${esc(e[1])}</button>`).join("")}</div>`:""}${devOn()?`<button type="button" class="go" id="bfactory" style="margin-top:1em;background:#5a1a24">RESET: COME UN NUOVO GIOCATORE</button>`:""}`:`<p class="ml">Finisci il gioco per sbloccare la modalità Segugio.</p>`}</div>`}
-function progressPct(){const ph=S.phase;if(S.seg)return 100;if(["win","video","fuga","end","post","tbc","ewin"].includes(ph))return 100;if(ph==="title"){if(gameDone())return 100;try{const d=JSON.parse(lsGet(SVK)||"null");if(d)return Math.min(99,Math.round(100*((d.step||0)+(d.sub?.5:0))/STEPS.length))}catch(e){}return 0}if(ph!=="play")return S.step?Math.round(100*S.step/STEPS.length):0;
+function progressPct(){const ph=S.phase;if(S.seg)return 100;if(["win","video","calcio","fuga","end","post","tbc","ewin"].includes(ph))return 100;if(ph==="title"){if(gameDone())return 100;try{const d=JSON.parse(lsGet(SVK)||"null");if(d)return Math.min(99,Math.round(100*((d.step||0)+(d.sub?.5:0))/STEPS.length))}catch(e){}return 0}if(ph!=="play")return S.step?Math.round(100*S.step/STEPS.length):0;
   return Math.min(99,Math.round(100*(S.step+(S.sub?.5:0))/STEPS.length))}
 function jumpTo(i){jumpTo0(i);if(cur().who==="patty"){S.pAule=[];S.pattyAt=null;S.pGvis=0}if(S.step>=PIDX())S.bagSaid=1}
 function jumpTo0(i){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();S.phase="play";S.menu=false;
@@ -3596,7 +3632,7 @@ const QN={pao:1,wa:2,strano:3,radio:3,brin:4,scar:4,foto:5,si:6,start:6};
 function svcCode(){const ph=S.phase;
   if(ph==="title")return"1";if(ph==="brief")return"2";if(ph==="vint")return"3";
   if(ph==="seats")return SCN.william+".s";if(ph==="sgi")return SCN.mattia+".i";if(ph==="sgc")return SCN.mattia+".c"+(S.ci+1);
-  if(ph==="win")return(S.wf||0)<WEND?"24":"25";if(ph==="video")return"26";if(ph==="fuga")return S.f<190?"27":"28";if(ph==="end")return"29";
+  if(ph==="win")return(S.wf||0)<WEND?"24":"25";if(ph==="video")return"26";if(ph==="calcio")return"26.c";if(ph==="fuga")return S.f<190?"27":"28";if(ph==="end")return"29";
   if(ph==="post")return(S.pf||0)<36?"30":"31."+(S.pi+1);if(ph==="tbc")return"32";if(ph==="cam")return"CAM";if(ph==="ewin")return S.ewDark?"33.z":"33."+(S.ewi+1);
   if(ph==="timmy")return"E1";if(ph==="brk")return"E2";if(ph==="op")return"E3";if(ph==="ape")return"E4";if(ph==="pac")return"E5";if(ph==="bj")return"E6";if(ph==="cc")return"E7";if(ph==="presepe")return"E8";if(ph==="memo")return"E9";if(ph==="lun")return"E10";
   if(ph!=="play")return"";const m=S.mode;
@@ -4078,6 +4114,7 @@ function tick(){F++;if(F%10===0)preVid();if(S.phase==="cam"&&!S.camCut){S.cf=(S.
   if(S.phase==="play"&&S.mode==="travel"){S.travel.f++;if(S.travel.f>(calmo?3:28)){const k=S.travel.to;S.travel=null;enter(k)}}
   if(S.phase==="play"&&S.mode==="arrive"&&presReady()){
     if(S.seqT===0)render();S.seqT++;const b=S.seq[S.seqI];if(b&&b.fx==="res")resTick();else if(b&&b.fx==="rise")riseTick();else if(b&&b.fx==="bino")binoTick();else if(b&&b.fx==="aur")aurTick();else if(b&&(b.fx==="bach"||b.fx==="smap"))binTick();else if(b&&b.fx)gphTick();else if(b&&!b.txt&&S.seqT>8)advance()}
+  if(S.phase==="calcio"){const k=S.kf=(S.kf||0)+1,T=KKT;if(k===4||k===10)sfx("bonk");if(k===T.open){sfx("slam");render()}if(k===T.kick){sfx("crash");sfx("shout")}if(k===T.land||k===T.land+7)sfx("bonk");if(k===T.ice)sfx("laugh");if(k===T.ice+T.iceD)sfx("nada");if(k===T.shut)sfx("slam");if(k>=T.end){S.phase="fuga";S.f=0;S.fr=0;render()}}
   if(S.phase==="fuga"){if(S.f>=251&&!gameDone()){DONEMEM=1;lsSet(DNK,"1")}if(calmo&&S.f<190)S.fr=245;S.fr=(S.fr||0)+1;S.f=S.fr<85?Math.min(S.fr,29):S.fr-55;if(S.fr>14&&S.fr<85&&S.fr%22===0)sfx("engine");if(S.f===12)sfx("engine");if(S.f===30)sfx("spin");if(S.f===40)sfx("laugh");if(S.f===86)render();if(S.f>=96&&S.f<190&&S.f%9===0)sfx("fw");if(S.f===192||S.f===240)render();if(S.f>=300){S.phase="end";theme(true);DONEMEM=1;lsSet(DNK,"1");lsSet(SVK,null);if(ZC){ZC.width=ZC.height=0;ZC=null}render()}}
   draw()}
 
