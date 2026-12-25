@@ -2002,7 +2002,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v475";
+const GAMEVER="v476";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2571,7 +2571,7 @@ function presClick(e){const[x,y]=toLogic(e),H=(S.prs0&&S.prs0.H)||[];let hit=nul
 function presepeHTML(){const P=S.prs0,id=P&&P.sel;const cap=id?`<b>${esc(presName(id))}</b>${PRES_R[id]?esc(PRES_R[id]):"&nbsp;"}`:`<b>IL PRESEPE DELL'ARGINE</b>Tocca i personaggi`;
   return `<div class="prcap">${cap}</div><button class="hb eggx" id="bprsx" type="button" aria-label="Chiudi" title="Chiudi">✕</button>`}
 /* EASTER EGG: memory delle locandine (quarto tocco sulla bacheca del front office) */
-const MEMN=["LABIRINTO","CASA|DEL POPOLO","SANDRO","PANE","ESTRAGONA","RICORDI?","IL CARRETTO","LIBERATA","MIMMA","FUTURI|MAESTRI"],MEMC=["#5ec8f0","#d8483a","#c89a5a","#f0c040","#a878d8","#e87aa0","#7ab85a","#f08a30","#f4ecd0","#4ac0a8"];
+const MEMN=["LABIRINTO","CASA|DEL POPOLO","SANDRO","PANE|QUOTIDIANO","ESTRAGONA","RICORDI?","IL CARRETTO","LIBERATA","MIMMA","FUTURI|MAESTRI"],MEMC=["#5ec8f0","#d8483a","#c89a5a","#f0c040","#a878d8","#e87aa0","#7ab85a","#f08a30","#f4ecd0","#4ac0a8"];
 const MCW=34,MCH=42,MGX=6,MGY=4,MX0=192-(5*MCW+4*MGX)/2,MY0=26;
 function startMem(){const a=[];for(let i=0;i<10;i++)a.push(i,i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   S.phase="memo";S.mem={c:a,up:[],ok:{},moves:0,lock:0,ft:{},win:0};sfx("start");render()}
@@ -2587,8 +2587,9 @@ function memIcon(id,x,y){const cx=x+MCW/2;
   else if(id===2){/* Sandro: la pipa */r(x+5,y+19,11,12,"#7a3e1c");r(x+5,y+19,2,12,"#a05a2c");r(x+4,y+17,13,3,"#94501f");r(x+6,y+16.5,9,1.5,"#ff9a3a");r(x+7,y+30,8,2,"#5a2a12");
     poly([[x+15,y+26],[x+24,y+19],[x+25.5,y+21.5],[x+15,y+31]],"#7a3e1c");r(x+23,y+18.5,2,3.5,"#e8c860");poly([[x+25,y+18.5],[x+31,y+16.5],[x+31,y+18.5],[x+25,y+21.5]],"#15151a");
     [[10,14,1.8],[12,11,2.4],[9.5,8,2],[13,6.5,1.6]].forEach(d=>disc(x+d[0],y+d[1],d[2],"#aab0c0"))}
-  else if(id===3){/* Pane quotidiano: pagnotta con l'elmetto */disc(x+9,y+25,5.5,"#b8702c");disc(x+25,y+25,5.5,"#b8702c");r(x+9,y+19.5,16,11,"#b8702c");r(x+9,y+19.5,16,3,"#d8964a");for(let k=0;k<3;k++)poly([[x+9+k*6,y+28],[x+12+k*6,y+21.5],[x+13.6+k*6,y+21.5],[x+10.6+k*6,y+28]],"#f0cc8a");
-    g.save();g.beginPath();g.rect(q(x),q(y),q(MCW),q(17.5));g.clip();disc(cx,y+17,8.5,"#f4c820");disc(cx-3,y+13,2,"#ffe880");g.restore();r(cx-1.5,y+7.5,3,10,"#d8a810");r(cx-11,y+17,22,2.5,"#e0b018")}
+  else if(id===3){/* Pane quotidiano: la pagnotta */const E=(X,Y,a,b,c)=>{g.fillStyle=c;for(let j=-b;j<b;j+=.5){const w=a*Math.sqrt(Math.max(0,1-(j/b)*(j/b)));r(X-w,Y+j,w*2,.5,c)}};
+    r(x+4,y+25.5,26,2.5,"#8a5a2a");r(x+4,y+25.5,26,.8,"#b07a3e");E(cx,y+17.5,12.5,8.5,"#a05c20");E(cx,y+16.5,12,7.5,"#c47c32");E(cx-1,y+14.5,9.5,4.5,"#dc9c50");
+    for(let k=0;k<3;k++){const X=cx-7.5+k*5.6;poly([[X,y+21],[X+3,y+11.5],[X+5.2,y+11.5],[X+2.2,y+21]],"#f6dca4");r(X+2.6,y+11.5,2.6,.8,"#fff0c8")}r(x+4,y+25.5,26,.8,"#b07a3e")}
   else if(id===4){/* Estragona: pentolone che trabocca e cappello */poly([[cx-6,y+15],[cx+6,y+15],[cx+2,y+9],[cx+4,y+5],[cx-1,y+6.5]],"#6a3a9a");r(cx-5.5,y+13,11,1.8,"#f0a030");r(cx-10,y+15,20,2,"#50287a");
     disc(cx,y+25,8.5,"#6a7084");disc(cx+1.5,y+26,6.5,"#565c70");r(cx-9,y+19,18,3,"#8a90a4");r(cx-8,y+17.5,16,2,"#7ae04a");r(cx-7,y+19,3,6,"#7ae04a");r(cx+3,y+19,3,9,"#7ae04a");r(cx+7,y+19,1.8,4,"#7ae04a");disc(cx-10,y+13,1.4,"#a8f07a");disc(cx+11,y+11,1.8,"#a8f07a");r(cx-7,y+31.5,2.5,1.5,"#6a7084");r(cx+4.5,y+31.5,2.5,1.5,"#6a7084")}
   else if(id===5){/* Ricordi?: sedia e, dietro, il tessuto aereo */poly([[cx-2,y+5],[cx+2,y+5],[cx+3,y+14],[cx+9,y+33],[cx+2,y+33],[cx,y+18],[cx-2,y+33],[cx-9,y+33],[cx-3,y+14]],"#c0283a");poly([[cx,y+5],[cx+2,y+5],[cx+3,y+14],[cx+9,y+33],[cx+6,y+33],[cx+.5,y+15]],"#e85a68");
