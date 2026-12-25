@@ -2077,7 +2077,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v493";
+const GAMEVER="v494";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3464,7 +3464,9 @@ function segBanner(t){if(!gameDone())return;const egg=t==="egg",tot=egg?EGGS.len
   d.innerHTML=`<b>OBIETTIVO RAGGIUNTO</b> ${egg?"Minigioco":"Luna"} ${n} ${egg?"trovato":"trovata"}! ${m===0?(egg?"Li hai trovati tutti!":"Le hai trovate tutte!"):m===1?"Ne manca 1":"Ne mancano "+m}`;
   $("screen").appendChild(d);setTimeout(()=>sfx("goal"),350);if(egg&&(GATED.has(S.phase)||S.phase==="brk"))d.dataset.hold=1;/* resta finché non si tocca START */else segBanner.h=setTimeout(()=>d.remove(),3400)}
 const EWK="witp_ewin_v1",EWL=["Bravu! Bravissimu!","Adesso è veramente finita.","Anzi, no. Chi trova tutto si merita un regalo: la modalità GOD.","Vai dove vuoi, quando vuoi, senza chiedere permesso a nessuno. Neanche il Presidente ci riesce.","Vado a letto. Buonanotte."],EWGOD=3,GODH="witp_godh_v1";const allEggs=()=>EGGS.every(e=>eggFound(e[0]))&&MOONS.every(moonFound);
-function startEwin(){lsSet(EWK,"1");/* premio: si sblocca la modalità GOD */DEVMEM=1;lsSet(DEVK,"1");lsSet(GODH,"1");S.ewG=0;S.menu=false;S.phase="ewin";S.ew=0;S.ewi=0;S.ewDark=0;S.ewD=0;theme(false);setTimeout(()=>{if(S.phase==="ewin")sfx("fanfare")},900);render()}
+/* premio: la modalità GOD si accende quando compare l'aureola; se era già attiva col trucco non si tocca niente. Solo da qui la festa vale come vista: chi chiude prima la ritrova */
+function godPremio(){lsSet(EWK,"1");if(devOn())return;DEVMEM=1;lsSet(DEVK,"1");lsSet(GODH,"1")}
+function startEwin(){S.ewG=0;S.menu=false;S.phase="ewin";S.ew=0;S.ewi=0;S.ewDark=0;S.ewD=0;theme(false);setTimeout(()=>{if(S.phase==="ewin")sfx("fanfare")},900);render()}
 function ewScene(){const e=S.ew,d=S.ewDark?S.ewD:0,k=S.ewDark?Math.max(0,1-d/30):Math.min(1,Math.max(0,(e-8)/3));r(0,0,384,216,"#000");if(S.ewDark&&d>=34){const z=Math.min(1,(d-34)/14);al(z,()=>txt("ZE END",192,116,28,"#f4f4ff"));return}
   if(k<=0)return;const X=270,bl0=Math.min(1,Math.max(0,(e-24)/14));
   const god=S.ewG===1;if(god){/* raggi dorati che girano dietro al Presidente */const q_=Math.min(1,(e-S.ewGt)/14);r(0,0,384,216,"#120c2a");for(let i=0;i<14;i++){const a=i*.4488+e*.012,b=a+.2;al((i%2?.2:.12)*q_,()=>poly([[X,96],[X+Math.cos(a)*330,96+Math.sin(a)*330],[X+Math.cos(b)*330,96+Math.sin(b)*330]],"#ffe08a"))}for(const[R_,A]of[[88,.08],[62,.1],[40,.14]])al(A*q_,()=>disc(X,100,R_,"#fff3c0"))}
@@ -4127,7 +4129,7 @@ $("screen").addEventListener("click",e=>{
   if(S.phase==="title"){if(SND&&!e.target.closest("#bstart")&&(!TA||!AC||AC.state!=="running")){titleAudio();if(AC)AC.resume();return}const b=$("bseg")?null:$("bstart");if(b)b.click();return}
   if(S.phase==="vint"){vintNext();return}
   if(S.phase==="cam"){camNext();return}
-  if(S.phase==="ewin"){if(S.ewG===1)return;if(!S.ewDark&&S.ew>=24&&S.ewi===EWGOD&&!S.ewG){S.ewG=1;S.ewGt=S.ew;theme(true,"celeste");render();return}if(S.ewDark){if(S.ewD>48){try{location.reload()}catch(_){nuova();render()}}return}if(S.ew<24){if(S.ew<12)return;S.ew=24;render();return}if(S.ewi<EWL.length-1){S.ewi++;sfx("blip");render();return}S.ewDark=1;S.ewD=0;render();return}
+  if(S.phase==="ewin"){if(S.ewG===1)return;if(!S.ewDark&&S.ew>=24&&S.ewi===EWGOD&&!S.ewG){S.ewG=1;S.ewGt=S.ew;godPremio();theme(true,"celeste");render();return}if(S.ewDark){if(S.ewD>48){try{location.reload()}catch(_){nuova();render()}}return}if(S.ew<24){if(S.ew<12)return;S.ew=24;render();return}if(S.ewi<EWL.length-1){S.ewi++;sfx("blip");render();return}S.ewDark=1;S.ewD=0;render();return}
   if(S.phase==="timmy"){const[x,y]=toLogic(e);timmyHit(x,y);return}
   if(S.phase==="seats"){seatClick(e);return}
   if(S.phase==="presepe"){presClick(e);return}
