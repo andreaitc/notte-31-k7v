@@ -2040,7 +2040,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v484";
+const GAMEVER="v485";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3628,7 +3628,7 @@ function bindGear(){const g_=$("bgear");if(g_)g_.onclick=e=>{e.stopPropagation()
     jumpTo(+b.dataset.j)});
   const m=$("menu");if(m)m.onclick=e=>e.stopPropagation()}
 /* NUMERI DI SERVIZIO: per indicare a Claude cosa correggere */
-const SERVICE=true;
+const SERVICE=false;
 const RC={fronte:"S0",organizzatrici:"S1",direzione:"S2",amministrazione:"S3",biglietteria:"S4",foyer:"S5",sala:"S6",camerini:"S7",magazzino:"S8",corridoi:"S9",cortile:"S10",lab:"S11",tin:"S12",bus:"S13",sfront:"S14",sa:"S15",sg:"S16",sb:"S17",sc:"S18",sd:"S19",se:"S20",sf:"S21",scaffe:"S22",sottoscala:"S23"};
 const SC=i=>4+i, PC=pid=>"P"+(PEOPLE.findIndex(p=>p.id===pid)+1);
 /* numerazione delle scene in ordine di gioco: 1 titolo, 2 crawl, 3 corridoio, 4-23 tappe, 24-32 finale, 33 festa dei minigiochi; E = easter egg */
