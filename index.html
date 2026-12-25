@@ -1829,7 +1829,7 @@ function draw(){
   if(ph==="play"&&S.cafCut&&!S.cafCut.done&&cafT()>=CAF.walk&&cafT()<CAF.pan){cafPan();return}
   if(ph==="play"){const k=S.loc,R=ROOMS[k];
     if(k==="cortile")cortileScene();
-    else if(k==="fronte")titleYard(true);
+    else if(k==="fronte"){layer("fronte",()=>titleYard(true));/* scena fissa disegnata una volta sola: si muovono solo le stelle */for(let i=0;i<12;i++)if((F+i*7)%19<3){const x=hs(i,7)*384,y=hs(i,8)*84;r(x-.5,y,1.5,.5,"#fff");r(x,y-.5,.5,1.5,"#fff")}}
     else if(k==="bus"&&S.seg){sky();ground();segPosto()}
     else if(k==="lab"){sky();ground();layer("tenda",tenda);tendaAnim()}
     else if(k==="bus"){sky();ground();const tt=(F%130)/130;SHX=tt<.5?-6+tt*2*96:-6+(1-tt)*2*96;bus(52,GY+16,2.7,S.found.length===3);SHX=null}
@@ -2001,7 +2001,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v467";
+const GAMEVER="v468";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3491,7 +3491,7 @@ function segHud(){const ne=EGGS.filter(e=>eggFound(e[0])).length,nl=MOONS.filter
   return `<div class="hud"><div class="chip">1° GENNAIO · ORE <b>01:00</b></div><div class="chip">MINIGIOCHI <b>${ne}/${EGGS.length}</b> · LUNE <b>${nl}/${MOONS.length}</b></div><div class="btns sb"><button class="hb" id="bfs" type="button">&#9974;</button></div></div>
     <div class="place">${S.loc==="bus"?"IL POSTO DEL TEATROBUS":ROOMS[S.loc].n.toUpperCase()}</div>${arriva||S.mode==="map"?"":`<button class="bico smap" id="bmap" type="button" aria-label="Apri la mappa" style="animation-delay:-5s">${SEGSVG}</button>`}`}
 function startSeg(){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();const V=segV();
-  Object.assign(S,{seg:1,phase:"play",menu:false,step:STEPS.length-1,t:60,jc:{done:1},catOk:1,sgcDone:1,segC:{},segE:{fronte:1},loc:"fronte",mode:"arrive",vx:-40,seqI:0,seqT:0});
+  Object.assign(S,{seg:1,phase:"play",menu:false,step:STEPS.length-1,t:60,jc:{done:1},catOk:1,sgcDone:1,segC:{},segE:{fronte:1},loc:"fronte",mode:"arrive",vx:108,seqI:0,seqT:0});
   if(V.i===3)S.seq=[{who:"val",txt:pick(SEGTORNA)}];else{V.i=3;segSalva();S.seq=SEGINIZIO.map(t=>({who:"val",txt:t})).concat({who:"val",txt:"",fx:"smap",now:1})}
   sfx("step");render()}
 /* il parcheggio vuoto del Teatrobus e quello che resta della festa nel sottoscala */
