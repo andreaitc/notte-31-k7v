@@ -538,6 +538,8 @@ const ROOMS = {
     ppl:[P("vittoriaA","Vittoria A.","capa dei soldi",{body:"#7a2a4a",hair:"#4a2a1a",long:1},148,{
       greet:["Valentino. Se sei qui per un rimborso, il modulo è quello giallo."],again:["Il modulo giallo, Valentino. Sempre quello."],
       divaga:"«Sparito? Il 31? Con la rendicontazione aperta? Non può sparire, deve firmare. Ti faccio vedere quante firme mancano...»",
+      scar:"«È una firma? Se è una firma me la prendo: me ne mancano tre.»",
+      radio:"«È lui? È vivo? Benissimo: allora può firmare.»",
       foto:"«Paolucci mi deve tre mandati di pagamento entro stasera. Se è sparito per non firmare, lo trovo io.»",
       strano:"«Una ricevuta per il noleggio di un impermeabile rosso. Nessun capitolo di spesa, nessuna firma. Queste cose io le vedo.»",
       aiuto:"«Se vuoi aiutare, guarda nei raccoglitori. C'è una cosa che non è una fattura, e io non l'ho registrata.»",
@@ -1985,7 +1987,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v454";
+const GAMEVER="v455";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3566,7 +3568,7 @@ function ask(kind){
   else if(isKey(p.id)&&!S.sub&&!s.final&&!s.lock&&trigOf(s).includes(kind)){a=s.say;th=s.th;sfx("talk");if(s.only)done0=true;code=SC(S.step)+".b";a2=s.say2||null;a3=s.say3||null;cut=s.cut||null;paper=s.paper||null;auto=s.cam?"cam":s.radio?"radio":s.call?"call":null;media=s.pics?"pics":null;if(s.give){S.found.push(s.give);media=s.media||null;sfx("clue")}
     resolveStep()}
   else if(isKey(p.id)&&!S.sub&&s.xa&&s.xa[kind]){a=s.xa[kind].a;th=s.xa[kind].th;code=SC(S.step)+"."+kind;sfx("talk")}
-  else if(C.divaga&&!S.wasted[p.id]){S.wasted[p.id]=true;code=PC(p.id)+".d";a=C.divaga;const h=hintTail(p.id);if(h)a=/»$/.test(a)?a.slice(0,-1)+" "+h+"»":a+" «"+h+"»";th="Cinque minutos perdidos. Ay.";sfx("nada")}
+  else if(C.divaga&&!S.wasted[p.id]&&!["scar","radio","brin"].includes(kind)){/* chi divaga lo fa sulle domande, non su scarabocchio, radiolina e brindisi */S.wasted[p.id]=true;code=PC(p.id)+".d";a=C.divaga;const h=hintTail(p.id);if(h)a=/»$/.test(a)?a.slice(0,-1)+" "+h+"»":a+" «"+h+"»";th="Cinque minutos perdidos. Ay.";sfx("nada")}
   else{
     if(kind==="scar"){a=S.found.includes("b3")?"«Un autobus! Ora che me l'hai detto, lo vedo anch'io.»":(C.scar||uq("SCAR",SCAR,p.id));th=S.found.includes("b3")?"Adesso sí, sí.":"Nadie lo capisce."}
     else if(kind==="wa")a=C.wa||uq("WAR",WAR,p.id);
