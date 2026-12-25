@@ -1985,7 +1985,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v451";
+const GAMEVER="v452";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2418,7 +2418,7 @@ const PRES_R={aurora:"Bambin Gesù",jessica:"Maria",belle:"tale e quale al bue",
  party:"festeggiano la Natività",gadda:"gestore della giostra: anche stanotte fa il business",eva:"venditrice di lime"};
 function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");render()}
 function presLook(id){if(id==="rossa")return Object.assign({},BON,{hair:"#c0602a",long:1,goatee:null});if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
-function presName(id){return id==="rossa"?"La signora in rosso":id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":id==="belle"?"Belle":id==="schizzo"?"Schizzo":id==="party"?"I pastori danzerini":PID[id].n}
+function presName(id){return id==="rossa"?"La signora in rosso":id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":id==="belle"?"Belle":id==="schizzo"?"Schizzo":id==="party"?"I pastori danzerini":id==="gadda"?"Gadda Italo":PID[id].n}
 function prFig(H,id,x,y,s,ex,pre,post){g.save();g.translate(x,y);g.scale(s,s);if(pre)pre();person(0,0,Object.assign({},presLook(id),ex||{}),false);if(post)post();g.restore();H.push({id,x:x-2*s,y:y-54*s,w:24*s,h:56*s})}
 const PRW=()=>{poly([[1,-24],[-9,-34],[-11,-20],[-3,-14]],"#f4f4ff");poly([[19,-24],[29,-34],[31,-20],[23,-14]],"#e4e4f4")};
 const PRH=()=>{al(.8,()=>{r(5,-43,10,1,"#ffd23c");r(4,-42,1,1,"#ffd23c");r(15,-42,1,1,"#ffd23c")})};
@@ -2435,6 +2435,13 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;r(0,0,384,2
   poly([[0,138],[80,124],[150,132],[240,122],[320,130],[384,120],[384,216],[0,216]],"#24493a");
   poly([[0,172],[120,160],[260,166],[384,158],[384,216],[0,216]],"#2e5a3c");
   r(0,196,384,30,"#3a6a44");for(let i=0;i<40;i++)r(hs(i,2)*384,150+hs(i,5)*64,2,1,"#4a7a4a");
+  let idaH;
+  /* Ida passa dietro alla giostra e alla biglietteria di Gadda */
+  /* Ida insegue le pecore sul crinale a destra: sparisce dietro la grotta e torna */
+  {const T=16,u=(t%T)/T,dir=u<.5?-1:1,k=u<.5?u*2:(u-.5)*2,x=dir<0?420-k*230:190+k*230,
+     ridge=X=>{const P=[[130,104],[200,88],[270,100],[330,86],[384,98],[440,104]];for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1];if(X<=c)return b+(d-b)*Math.max(0,(X-a)/(c-a))}return 102},
+     sx=x+dir*16;for(let n=0;n<2;n++){const X=sx+dir*n*8,Y=ridge(X)+1-Math.abs(Math.sin(t*12+n))*1.5;disc(X,Y-2.4,2.2,"#f4f4ee");r(X+dir*2-.6,Y-3.4,1.6,1.6,"#2a2a2a");r(X-1.5,Y-.6,.6,1.4,"#2a2a2a");r(X+1,Y-.6,.6,1.4,"#2a2a2a")}
+     const y=ridge(x)+1-Math.abs(Math.sin(t*12))*1.2;g.save();g.translate(x,y);g.scale(.3*dir,.3);g.translate(-10,0);person(0,0,PID.ida.c,true);g.restore();idaH={id:"ida",x:x-14,y:y-26,w:28,h:32}}
   /* luna park di Gadda sulla collina: ruota panoramica e biglietteria */
   {const cx=290,cy=73,R0=20,a0=t*.45,C=["#ff3b5c","#ffd23c","#3a8aff","#5ee68a","#ff8a2a","#c86aff","#5ee6ff","#ff7ab8"];
    for(const[x1,x2]of[[-13,-.8],[13,.8]])poly([[cx+x1-1,100],[cx+x1+1,100],[cx+x2+.7,cy],[cx+x2-.7,cy]],"#c8ccd8");
@@ -2443,12 +2450,7 @@ function presScene(){const H=[],t=(performance.now()-S.prs0.t0)/1000;r(0,0,384,2
    for(let k=0;k<24;k++){const a=a0+k*Math.PI/12;r(cx+Math.cos(a)*(R0-2.5)-.5,cy+Math.sin(a)*(R0-2.5)-.5,1,1,((F>>2)+k)%3?"#ffd23c":"#ffffff")}
    for(let k=0;k<8;k++){const a=a0+k*Math.PI/4,x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0;r(x-2.6,y,5.2,.9,sh(C[k],.7));r(x-2.4,y+.9,.5,2,"#e8e8f0");r(x+1.9,y+.9,.5,2,"#e8e8f0");r(x-2.8,y+2.8,5.6,2.6,C[k])}
    disc(cx,cy,2.4,"#ffd23c");disc(cx,cy,1.1,"#c0283a");
-   box(326,75,17,17,"#c0283a");for(let i=0;i<4;i++)r(328+i*4,79,2,13,"#f4f4ee");box(329,81,11,6,"#2a1a14");box(324,71,21,5,"#ffd23c");txt("GIOSTRA",334.5,74.8,2.8,"#c0283a");H.push({id:"gadda",x:cx-R0,y:cy-R0-2,w:R0*2,h:R0*2+4},{id:"gadda",x:324,y:71,w:21,h:22})}
-  /* Ida insegue le pecore sul crinale a destra: sparisce dietro la grotta e torna */
-  {const T=16,u=(t%T)/T,dir=u<.5?-1:1,k=u<.5?u*2:(u-.5)*2,x=dir<0?420-k*230:190+k*230,
-     ridge=X=>{const P=[[130,104],[200,88],[270,100],[330,86],[384,98],[440,104]];for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1];if(X<=c)return b+(d-b)*Math.max(0,(X-a)/(c-a))}return 102},
-     sx=x+dir*16;for(let n=0;n<2;n++){const X=sx+dir*n*8,Y=ridge(X)+1-Math.abs(Math.sin(t*12+n))*1.5;disc(X,Y-2.4,2.2,"#f4f4ee");r(X+dir*2-.6,Y-3.4,1.6,1.6,"#2a2a2a");r(X-1.5,Y-.6,.6,1.4,"#2a2a2a");r(X+1,Y-.6,.6,1.4,"#2a2a2a")}
-     const y=ridge(x)+1-Math.abs(Math.sin(t*12))*1.2;g.save();g.translate(x,y);g.scale(.3*dir,.3);g.translate(-10,0);person(0,0,PID.ida.c,true);g.restore();H.push({id:"ida",x:x-14,y:y-26,w:28,h:32})}
+   box(326,75,17,17,"#c0283a");for(let i=0;i<4;i++)r(328+i*4,79,2,13,"#f4f4ee");box(329,81,11,6,"#2a1a14");box(324,71,21,5,"#ffd23c");txt("GIOSTRA",334.5,74.8,2.8,"#c0283a");H.push({id:"gadda",x:cx-R0,y:cy-R0-2,w:R0*2,h:R0*2+4},idaH,{id:"gadda",x:324,y:71,w:21,h:22})}
   /* fiume a destra */
   poly([[240,188],[384,180],[384,192],[244,198]],"#2a5a8a");for(let i=0;i<8;i++)r(250+i*17+((F>>1)%6),187-i*.8,6,.6,"#8ac0e8");
   /* tessuti aerei */
