@@ -2077,7 +2077,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v492";
+const GAMEVER="v493";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2518,7 +2518,7 @@ function sgcScene(){const l=SGC[Math.min(S.ci,SGC.length-1)],fight=l[2],sk=(S.zT
 /* EASTER EGG: il presepe dell'Argine (tre tocchi sulla bandiera della Palestina nell'ufficio di Jessica) */
 const PRES_R={aurora:"Bambin Gesù",jessica:"Maria",belle:"tale e quale al bue",schizzo:"tale e quale all'asinello",ivo:"marito di Jessica. U else?",rossa:"Erode, affacciato al suo castello",valentino:"Bonazzi tierrà exames anche esta noche, ma Paolucci? No se vede. ¿Ma chi se crede de essere?",
  micaela:"l'angelo dell'annuncio",gloria:"regge lo striscione. Chi altri?",monia:"l'angelo che canta",stella:"angelo sui tessuti aerei",clio:"angelo sui tessuti aerei",gio:"dirige il coro degli angeli",
- vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",deca:"Re Magio: porta la mirra",tacconi:"segue la Natività in collegamento da Siena",
+ vittoriaA:"Re Magio: porta l'oro (e la ricevuta)",deca:"Re Magio: porta la mirra. Con la M.",tacconi:"segue la Natività in collegamento da Siena",
  igor:"pastore che guarda lontano",cavrini:"pastore che si scalda al fuoco",william:"pastore inglese che sta lontano dal fuoco",carlo:"il pastore dormiente tanto è in pensione",
  mario:"lo zampognaro, ma suona Marracash",martina:"fornaia",sonia:"la locandiera: «Non c'è posto. Però vi faccio fattura»",cristina:"Re Magio: porta l'incenso, da vicecapa presidenziale",
  giuliappi:"ufficio stampa della Natività",lea:"la filatrice",caterina:"una scribana del Nuovo Testamento",ida:"la braciaiola di arrosticini",izzo:"il ciabattino",mattia:"il pescatore",
