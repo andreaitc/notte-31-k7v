@@ -333,7 +333,7 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 .talk2 h3{font-size:.55em}
 .rev2.tm{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(60%,28em);text-align:center;align-items:center}.rev2.tm .big{font-size:1.5em;color:var(--giallo)}
 @keyframes gflash{0%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,210,60,0)}15%{transform:translateX(-50%) scale(1.12);background:var(--giallo);color:#111;box-shadow:0 0 0 .5em rgba(255,210,60,.5)}30%{transform:translateX(-50%) scale(1);background:rgba(11,15,42,.9);color:var(--bianco)}45%{transform:translateX(-50%) scale(1.07);background:var(--giallo);color:#111}60%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,210,60,0)}}
-.goal.flash{animation:gflash .9s ease-out 1}
+.goal.flash{animation:gflash .9s ease-out 1 both}
 .goal.new b,.goal.flash b{color:var(--rosso)}.sgate{inset:0;z-index:40;cursor:pointer}#layer .eggx,#layer .lunb{z-index:45}
 #segb{z-index:60;pointer-events:none;width:max-content;max-width:92%;white-space:nowrap;font-size:.9em}
 .note.big{width:min(84%,44em);flex-direction:row;text-align:left;align-items:center;gap:1.2em}
@@ -2104,7 +2104,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v522";
+const GAMEVER="v523";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2190,8 +2190,10 @@ function render(){try{eggMark();moonSync();mmUlt()}catch(_){}
   h+=gearHTML();
   /* se la schermata si ridisegna durante i titoli di coda, si riprende dal punto in cui si era */
   let ENDP=null;try{const c0=L().querySelector(".credits .cr"),a0=c0&&c0._S===S&&c0.getAnimations()[0];if(a0){ENDP=a0.currentTime/a0.effect.getTiming().duration;a0.cancel()}}catch(_){}
-  const KEEPA=[".crawl .ct",".credits .cr"],kt=KEEPA.map(q=>{try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];return a?a.currentTime:null}catch(_){return null}});
-  L().innerHTML=h;KEEPA.forEach((q,i)=>{if(kt[i]==null)return;try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];if(a)a.currentTime=kt[i]}catch(_){}});bindHud();bindGear();
+  /* ogni render ridisegna la pagina: chi era già entrato in scena non rifà l'animazione d'ingresso. Per il foglio degli indizi e per l'obiettivo vale solo se il contenuto è lo stesso */
+  const KEEPA=[".crawl .ct",".credits .cr",".sgbox",".scr.pop",".note.big .card",".gph",".gflash.out",".igbar i",".goal.flash"],kkey=(q,el)=>/scr|card/.test(q)?S.note:/goal/.test(q)?el.textContent.trim():1;
+  if(render.nota===undefined)render.nota=null;const kt=KEEPA.map(q=>{try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];return a?[a.currentTime,/scr|card/.test(q)?render.nota:kkey(q,el)]:null}catch(_){return null}});render.nota=S.note;
+  L().innerHTML=h;KEEPA.forEach((q,i)=>{if(kt[i]==null)return;try{const el=L().querySelector(q),a=el&&el.getAnimations&&el.getAnimations()[0];if(a&&kkey(q,el)===kt[i][1])a.currentTime=kt[i][0]}catch(_){}});bindHud();bindGear();
   if(S.goalNew&&ph==="play"&&S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)){S.goalNew=false;S.goalAt=S.loc;sfx("goal")}
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=ev=>{ev.stopPropagation();fn()}};
   {const ih=$("ioshint")||$("fshint");if(ih)ih.addEventListener("click",e=>e.stopPropagation())}
