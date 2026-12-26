@@ -2096,7 +2096,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v515";
+const GAMEVER="v516";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2963,7 +2963,8 @@ function brkScene(){const B=S.bk;r(0,0,384,216,"#4a4a5a");for(let y=0;y<216;y+=1
   for(const sh of B.shots)r(sh.x-.5,sh.y-3,1.5,5,"#ffd23c");if(B.gunT>0){r(B.px-B.pw+1,186,3,4,"#bbb");r(B.px+B.pw-4,186,3,4,"#bbb")}
   if(B.slowT>0)al(.12,()=>r(0,15,384,201,"#8a2a9a"));box(B.px-B.pw,190,B.pw*2,5,"#5a3418");r(B.px-B.pw,190,B.pw*2,1,"#8a5a2e");for(const b of B.balls){disc(b.x,b.y,3,"#f4f4ff");disc(b.x-1,b.y-1,1,"#fff")}
   if(B.msgT>0)txt(B.msg,192,130,8,"#ffd23c");
-  txt("FALDONI: "+B.br.filter(q=>q.on).length,8,10,6,"#f4f4ff","left");txt("PUNTI "+B.score,192,10,6,"#ffd23c");txt("VITE "+"♥".repeat(Math.max(0,B.lives)),354,10,5,"#ff3b5c","right");
+  txt("FALDONI: "+B.br.filter(q=>q.on).length,34,10,6,"#f4f4ff","left");txt("PUNTI "+B.score,192,10,6,"#ffd23c");txt("VITE "+"♥".repeat(Math.max(0,B.lives)),354,10,5,"#ff3b5c","right");
+  if(B.stuck&&!B.end&&!B.score&&B.lives===3)titoloGioco("FALDONI COLORATI",126);
   if(B.stuck&&!B.end&&(F>>2)%2)txt("TOCCA PER LANCIARE",192,150,7,"#f4f4ff")}
 /* EASTER EGG: CIRCUS VALENTINO (il vaso col fuoco nel tendone) */
 function firePot(x,y,sc){sc=sc||1;g.save();g.translate(x,y);g.scale(sc,sc);
@@ -3096,7 +3097,7 @@ function apeScene(){const A=S.ape;
   const bob=A.sp>1?((F>>1)%2):0,shake=A.crash>0?(Math.random()*4-2):0;apeSprite(192+shake,206-bob,1.15,A.steer);
   if(A.crash>0&&(F>>1)%2)txt("BONK!",192,140,10,"#ff3b5c");if(A.pen>0){A.pen-=.03;txt("-"+(A.pn||5)+(A.pn===1?" SECONDO":" SECONDI"),192,40,8,"#ff3b5c")}
   r(0,0,384,22,"#00000088");txt("TEMPO",192,8,5,"#ffd23c");txt(String(Math.ceil(A.time)).padStart(2,"0"),192,20,11,A.time<8&&(F>>2)%2?"#ff3b5c":"#ffd23c");
-  txt("PUNTI",8,8,5,"#ff7ad0","left");txt(String(A.score).padStart(6,"0"),8,18,6,"#f4f4f4","left");
+  txt("PUNTI",34,8,5,"#ff7ad0","left");txt(String(A.score).padStart(6,"0"),34,18,6,"#f4f4f4","left");
   txt("TAPPA "+Math.min(3,A.cp+1)+"/3",350,8,5,"#7ad8ff","right");txt(Math.round(A.sp*2.7)+" KM/H",350,18,6,"#f4f4f4","right");
   const prog=Math.min(1,A.pos/APE_N);
   if(A.cd>0){const n=Math.ceil(A.cd);if(n<=3)txt(String(n),192,120,22,"#ffd23c");if(A.cd>3&&!S.gate)txt("PRONTI?",192,120,12,"#ffd23c")}
@@ -3257,7 +3258,7 @@ function pacScene(){const A=S.pac;r(0,0,384,216,"#140a10");
   {const P=A.p,[x,y]=pacPos(P),dead=A.dead>0,m=dead?Math.min(3.1,(1.4-A.dead)*3):Math.abs(Math.sin(A.mouth))*.7+.05,a=[0,Math.PI/2,Math.PI,-Math.PI/2][P.d];
     g.save();g.translate(x,y);g.rotate(a);g.fillStyle="#ffd23c";g.beginPath();g.moveTo(0,0);g.arc(0,0,6.5,m,Math.PI*2-m);g.closePath();g.fill();g.fillStyle="#c9a020";g.beginPath();g.moveTo(0,0);g.arc(0,0,6.5,m,m+.35);g.closePath();g.fill();g.restore();
 }
-  txt("POLPETTA-MAN",192,15,7,"#ffd23c");txt("PUNTI "+A.score,10,15,5,"#f4f4ff","left");txt("VITE "+"♥".repeat(Math.max(0,A.lives)),354,15,5,"#ff3b5c","right");
+  txt("POLPETTA-MAN",192,15,7,"#ffd23c");txt("PUNTI "+A.score,34,15,5,"#f4f4ff","left");txt("VITE "+"♥".repeat(Math.max(0,A.lives)),354,15,5,"#ff3b5c","right");
   txt("POLPETTE: "+A.left,192,210,5,"#c08a5a");
   if(A.ready>0&&!S.gate&&!A.end){r(148,PY0+9*PT,88,14,"#12060a");txt("PRONTI!",192,PY0+9*PT+11,9,"#ffd23c")};
   if(A.fright>0&&!A.end)txt("PANETTONE!",330,210,5,"#e0a046");
@@ -3486,7 +3487,9 @@ function moonSync(){if(S&&S.looked)Object.keys(LUNE).forEach(k=>{const i=ROOMS[k
 const GATED=new Set(Object.keys(EGGPH).filter(k=>k!=="presepe"&&k!=="brk"));let PREVPH=null;
 /* partenza disegnata dentro il minigioco, come "TOCCA PER LANCIARE" del Breakout */
 const GATEY={timmy:128,op:194,ape:112,pac:112,bj:150,cc:120,lun:92,memo:112};
-function gateDraw(){if(!S.gate||!((F>>2)%2))return;const y=GATEY[S.phase]||150,t="TOCCA PER INIZIARE";if(S.phase==="lun"){vtx(t,192,y,8,"#eef2ff");return}
+/* dove in alto non c'è posto per il nome, lo si vede in grande solo prima di partire */
+function titoloGioco(t,y){[[-2,0],[2,0],[0,-2],[0,2],[2,2],[-2,2],[2,-2],[-2,-2]].forEach(([a,b])=>txt(t,192+a,y+b,16,"#0a0a14"));txt(t,192,y+1.5,16,"#ff3b5c");txt(t,192,y,16,"#ffd23c")}
+function gateDraw(){if(S.gate&&S.phase==="ape")titoloGioco("APEATRO RALLY",88);if(S.gate&&S.phase==="cc")titoloGioco("CIRCUS VALENTINO",96);if(!S.gate||!((F>>2)%2))return;const y=GATEY[S.phase]||150,t="TOCCA PER INIZIARE";if(S.phase==="lun"){vtx(t,192,y,8,"#eef2ff");return}
   if(S.phase==="pac"||S.phase==="memo")r(122,y-11,140,15,"#0a0a14");
   [[-1,0],[1,0],[0,-1],[0,1],[1,1]].forEach(([a,b])=>txt(t,192+a,y+b,7,"#0a0a14"));txt(t,192,y,7,"#f4f4ff")}
 function gateGo(){if(!S.gate)return;S.gate=0;const sb=$("segb");if(sb)sb.remove();sfx("start");render()}
