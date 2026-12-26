@@ -2092,7 +2092,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v508";
+const GAMEVER="v509";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3174,12 +3174,16 @@ const VF={A:"06 02 20 42 46|04 44",B:"06 00 30 41 42 33 03|33 44 45 36 06",C:"40
 function vtx(t,x,y,h,c,a){t=String(t).toUpperCase();const u=h/6,w=t.length*6*u-2*u;let X=a==="right"?x-w:a==="left"?x:x-w/2;for(const ch of t){const G=VF[ch];if(G)G.split("|").forEach(l=>lunLine(l.split(" ").map(q=>[X+q[0]*u,y+q[1]*u]),c,.6));X+=6*u}}
 const vcirc=(x,y,R,a,b)=>{const P=[];a=a==null?0:a;b=b==null?Math.PI*2:b;for(let i=0;i<=12;i++){const q=a+(b-a)*i/12;P.push([x+Math.cos(q)*R,y+Math.sin(q)*R])}return P};
 /* testa di Valentino nel casco da astronauta */
-function lunHelm(x,y,R,W){g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fillStyle="#000";g.fill();lunLine(vcirc(x,y,R),W,.7);const k=R/5;
-  lunLine([[x-2.6*k,y-1.2*k],[x-1.4*k,y-2.8*k],[x,y-2.1*k],[x+1.4*k,y-2.8*k],[x+2.6*k,y-1.2*k]],W,.5);lunLine([[x-1.4*k,y-.5*k],[x-1.4*k,y+.4*k]],W,.7);lunLine([[x+1.4*k,y-.5*k],[x+1.4*k,y+.4*k]],W,.7);lunLine([[x-1.4*k,y+2*k],[x,y+2.6*k],[x+1.4*k,y+2*k]],W,.5);
-  lunLine([[x+R*.72,y-R*.7],[x+R*1.05,y-R*1.25]],W,.5)}
-function lunVal(x,y,d,W){const m=q=>q.map(([a,b])=>[x+a*d,y+b]);/* piedi in x,y */
-  lunLine(m([[-3.4,-12],[3.4,-12],[3.8,-5],[-3.8,-5],[-3.4,-12]]),W,.7);lunLine(m([[-3.4,-11.5],[-6,-11.5],[-6,-6],[-3.7,-6]]),W,.6);
-  lunLine(m([[-2.6,-5],[-2.8,0],[-.6,0],[-.6,-5]]),W,.7);lunLine(m([[.6,-5],[.6,0],[3.2,0],[2.6,-5]]),W,.7);lunLine(m([[3.4,-11],[7.4,-12.5]]),W,.8);lunLine(m([[-1.5,-9],[1.5,-9],[1.5,-7],[-1.5,-7],[-1.5,-9]]),W,.4);lunHelm(x,y-16.6,5,W)}
+function lunHelm(x,y,R,W){g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fillStyle="#000";g.fill();const k=R/5;
+  /* la faccia di Valentino a colori: è l'unica cosa non bianca, così si riconosce */
+  g.save();g.beginPath();g.arc(x,y,R*.93,0,Math.PI*2);g.clip();const B=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a*k,y+b*k,w*k,h*k)};
+  B(-3.2,-2.4,6.4,6.6,"#a86c46");B(-3.2,-3.9,6.4,1.9,"#6a6870");B(-3.8,-3,1,2.6,"#6a6870");B(2.8,-3,1,2.6,"#6a6870");B(-2.6,-3.9,5.2,.6,"#8c8a94");
+  B(-2.1,-.7,1.5,1.4,"#fff");B(.6,-.7,1.5,1.4,"#fff");B(-1.6,-.6,.8,1.2,"#111");B(.9,-.6,.8,1.2,"#111");B(-.5,.6,1,1.1,"#8a5434");B(-1.4,2.4,2.8,.7,"#6a2a22");g.restore();
+  lunLine(vcirc(x,y,R),W,.7);lunLine([[x+R*.72,y-R*.7],[x+R*1.05,y-R*1.25]],W,.5)}
+function lunVal(x,y,d,W){const T=1.6,m=q=>q.map(([a,b])=>[x+a*d*T,y+b*T]),C="#5a94ff",F=(q,c)=>{g.beginPath();m(q).forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=c;g.fill()};/* piedi in x,y; la tuta è blu come la sua divisa */
+  const corpo=[[-3.4,-12],[3.4,-12],[3.8,-5],[-3.8,-5],[-3.4,-12]];F(corpo,"#16357e");lunLine(m(corpo),C,.8);lunLine(m([[-3.4,-11.5],[-6,-11.5],[-6,-6],[-3.7,-6]]),W,.6);
+  lunLine(m([[-2.6,-5],[-2.8,0],[-.6,0],[-.6,-5]]),C,.8);lunLine(m([[.6,-5],[.6,0],[3.2,0],[2.6,-5]]),C,.8);lunLine(m([[3.4,-11],[7.4,-12.5]]),C,1);lunLine(m([[-1.5,-9],[1.5,-9],[1.5,-7],[-1.5,-7],[-1.5,-9]]),W,.4);lunHelm(x,y-16.6*T,5*T,W);
+  vtx("VALENTINO",Math.max(34,Math.min(350,x)),y-28*T,6,"#ffd23c")}
 function lunScene(){const A=S.lun;if(!A)return;const W="#eef2ff",D="#9aa0b4";r(0,0,384,216,"#000");
   for(let i=0;i<14;i++)r(hs(i,7)*384,30+hs(7,i)*90,.5,.5,"#8a8a96");
   al(.22,()=>lunLine(A.P,W,2.2));lunLine(A.P,W,.7);
@@ -3192,15 +3196,16 @@ function lunScene(){const A=S.lun;if(!A)return;const W="#eef2ff",D="#9aa0b4";r(0
     lunLine([[-6,-4],[6,-4],[4,5],[-4,5],[-6,-4]],W,.7);lunLine([[-5.4,-1.6],[5.4,-1.6]],W,.4);if(land)lunLine(vcirc(0,-4,5.4,Math.PI,Math.PI*2),W,.5);
     lunLine([[-4,4],[-7,8]],W,.6);lunLine([[4,4],[7,8]],W,.6);lunLine([[-8.4,8],[-5.6,8]],W,.7);lunLine([[5.6,8],[8.4,8]],W,.7);g.restore()}
   A.bits.forEach(b=>{if(b[1]<216){g.save();g.translate(b[0],b[1]);g.rotate(b[4]);lunLine([[-2.8,0],[2.8,0]],W,.7);g.restore()}});
-  if(A.end===2){const u=Math.min(1,(A.t-(A.endT-2.8))/1.2),q=A.pads.find(z=>A.x>=z.x-1&&A.x<=z.x+z.w+1)||A.pads[0],d=A.x>q.x+q.w/2?-1:1,fx=A.x+d*(10+u*5),st=u<1?-Math.abs(Math.sin(u*9))*1.5:0;lunVal(fx,A.y+8+st,d,W);
-    if(u>=1){const px=fx+d*8;lunLine([[px,A.y+8],[px,A.y-15]],W,.7);lunLine([[px,A.y-15],[px+d*15,A.y-15],[px+d*15,A.y-6],[px,A.y-6]],W,.7);vtx("TDA",px+d*7.6,A.y-12.6,4.4,W)}}
+  if(A.end===2){const u=Math.min(1,(A.t-(A.endT-2.8))/1.2),q=A.pads.find(z=>A.x>=z.x-1&&A.x<=z.x+z.w+1)||A.pads[0],d=A.x>q.x+q.w/2?-1:1,fx=A.x+d*(14+u*7),st=u<1?-Math.abs(Math.sin(u*9))*1.5:0;lunVal(fx,A.y+8+st,d,W);
+    if(u>=1){/* la bandiera è attaccata al manico del mocio, con le frange in su */const px=fx+d*12.500,top=A.y-24;lunLine([[px,A.y+8],[px,top]],"#c8a070",1);lunLine([[px-3,top],[px+3,top]],W,.9);for(let i=0;i<5;i++)lunLine([[px-3+i*1.5,top],[px-3.8+i*1.9,top-5+Math.abs(i-2)*.8]],W,.6);
+      r(Math.min(px,px+d*17),top+4,17,10,"#000");lunLine([[px,top+4],[px+d*17,top+4],[px+d*17,top+14],[px,top+14]],W,.7);vtx("TDA",px+d*8.6,top+6.6,4.8,W)}}
   const bl=(F>>1)%2,alt=Math.max(0,Math.round(lunY(A,A.x)-A.y-8)),mm=Math.floor(A.t/60),ss=Math.floor(A.t%60),z=(n,k)=>String(n).padStart(k,"0");
   const L=(a,b,y,c)=>{vtx(a,30,y,4.6,W,"left");vtx(b,112,y,4.6,c||W,"right")},Q=(a,b,y,c)=>{vtx(a,248,y,4.6,W,"left");vtx(b,344,y,4.6,c||W,"right")};
   L("PUNTI",z(A.score,4),28);L("TEMPO",z(mm,2)+":"+z(ss,2),37);L("CARBURANTE",z(Math.round(A.fuel),3),46,A.fuel<25&&bl&&!A.end?"#333":W);
   const vh=Math.round(Math.abs(A.vx)),vv=Math.round(Math.abs(A.vy));Q("QUOTA",alt,28);Q("DI LATO",vh,37,vh>LU.vx&&bl&&!A.end?"#333":W);Q("DISCESA",vv,46,A.vy>LU.vy&&bl&&!A.end?"#333":W);
   if(vh){const s1=A.vx<0?-1:1;lunLine([[354-4*s1,39.3],[354+4*s1,39.3]],W,.6);lunLine([[354+1.5*s1,37.3],[354+4*s1,39.3],[354+1.5*s1,41.3]],W,.6)}
   if(vv){const s2=A.vy<0?-1:1;lunLine([[354,48.3-3.5*s2],[354,48.3+3.5*s2]],W,.6);lunLine([[352,48.3+1.2*s2],[354,48.3+3.5*s2],[356,48.3+1.2*s2]],W,.6)}
-  if(A.ready>0&&!S.gate){vtx("ALLUNAGGIO",192,72,15,W);vtx("SCENDI PIANO SU UNA BASE",192,96,5.4,W)}
+  if(A.ready>0&&!S.gate){vtx("ALLUNAGGIO",192,72,15,W);vtx("VALENTINO VA SULLA LUNA COL SECCHIO",192,96,5.4,"#ffd23c");vtx("SCENDI PIANO SU UNA BASE",192,107,5.4,W)}
   if(BJ_PC&&!A.end)vtx("FRECCE: INCLINA    SPAZIO: MOTORE",192,208,4.2,D)}
 /* EASTER EGG: POLPETTA-MAN (buffet del tendone) */
 const PAC_MAP=["###################","#o.......#.......o#","#.##.###.#.###.##.#","#.................#","#.##.#.#####.#.##.#","#....#...#...#....#","####.###.#.###.####","#.......GGGG......#","#.##.#.#####.#.##.#","#o.#...........#.o#","#.##.##.###.##.##.#","#........P........#","###################"];
@@ -3489,7 +3494,10 @@ document.addEventListener("keydown",e=>{if(S&&S.gate&&!S.menu&&(e.key==="Enter"|
 function segBanner(t){if(!gameDone())return;const egg=t==="egg",tot=egg?EGGS.length:MOONS.length,n=egg?EGGS.filter(e=>eggFound(e[0])).length:MOONS.filter(moonFound).length,m=tot-n;
   const old=$("segb");if(old)old.remove();clearTimeout(segBanner.h);const d=document.createElement("div");d.id="segb";d.className="goal new flash";
   d.innerHTML=`<b>OBIETTIVO RAGGIUNTO</b> ${egg?"Minigioco":"Luna"} ${n} ${egg?"trovato":"trovata"}! ${m===0?(egg?"Li hai trovati tutti!":"Le hai trovate tutte!"):m===1?"Ne manca 1":"Ne mancano "+m}`;
-  $("screen").appendChild(d);setTimeout(()=>sfx("goal"),350);if(egg&&(GATED.has(S.phase)||S.phase==="brk"))d.dataset.hold=1;/* resta finché non si tocca START */else segBanner.h=setTimeout(()=>d.remove(),3400)}
+  $("screen").appendChild(d);setTimeout(()=>sfx("goal"),350);if(egg&&(GATED.has(S.phase)||S.phase==="brk"))d.dataset.hold=1;/* resta finché non si tocca START */else if(!egg){/* la luna: il segnale resta mentre si legge la citazione e, quando si chiude, lampeggia di nuovo */
+    const apre=Date.now(),S0=S,leggo=()=>S===S0&&(S.phase==="lun"?!!(S.lun&&S.lun.end&&(S.lun.t<=S.lun.endT||S.lun.cit)):S.mode==="look"&&!!S.note);let letta=0;const giro=()=>{if(!d.isConnected)return;if(leggo()){letta=1;segBanner.h=setTimeout(giro,120);return}if(!letta&&Date.now()-apre<900){segBanner.h=setTimeout(giro,120);return}
+      if(S===S0){d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");sfx("goal")}segBanner.h=setTimeout(()=>d.remove(),3400)};giro()}
+  else segBanner.h=setTimeout(()=>d.remove(),3400)}
 const EWK="witp_ewin_v1",EWL=["Bravu! Bravissimu!","Adesso è veramente finita.","Anzi, no. Chi trova tutto si merita un regalo: la modalità GOD.","Vai dove vuoi, quando vuoi, senza chiedere permesso a nessuno. Neanche il Presidente ci riesce.","Vado a letto. Buonanotte."],EWGOD=3,GODH="witp_godh_v1";const allEggs=()=>EGGS.every(e=>eggFound(e[0]))&&MOONS.every(moonFound);
 /* premio: la modalità GOD si accende quando compare l'aureola; se era già attiva col trucco non si tocca niente. Solo da qui la festa vale come vista: chi chiude prima la ritrova */
 function godPremio(){/* chi ci arriva dall'elenco delle scene non consuma la festa vera */if(!S.ewJ)lsSet(EWK,"1");if(devOn())return;DEVMEM=1;lsSet(DEVK,"1");lsSet(GODH,"1")}
