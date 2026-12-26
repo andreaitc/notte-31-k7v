@@ -2092,7 +2092,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v510";
+const GAMEVER="v511";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3153,9 +3153,9 @@ function startLun(){theme(false);sfx("start");$("screen").style.touchAction="non
 function lunCita(A){const N=A.cit={t1:"LA LUNA",txt:"«Un piccolo passo per l'uomo, un grande passo per l'umanità»",th:"¡La luna! ¿Y aquí chi pulisce?",shown:0};N.len=N.txt.length;clearInterval(lunCita.h);if(calmo){N.shown=N.len;return}let n=0;
   lunCita.h=setInterval(()=>{if(S.lun!==A||A.cit!==N||N.shown>=N.len){clearInterval(lunCita.h);return}if(S.menu)return;n++;N.shown=Math.min(N.len,N.shown+2);if(n%2)sfx("type");if(N.shown>=N.len){clearInterval(lunCita.h);render()}else{const e=$("ntx");if(e)e.textContent=N.txt.slice(0,N.shown)}},34)}
 function lunTocco(){const A=S.lun,N=A&&A.cit;if(!N)return false;if(N.shown<N.len)N.shown=N.len;else{A.cit=null;sfx("blip")}render();return true}
-function lunEnd(A,k,why){A.end=k;A.why=why||"";A.J=0;A.endT=A.t+(k===2?2.8:1.5);if(k===2){A.an=0;A.vx=A.vy=0;moonMark("lun");sfx("fanfare")}else{sfx("tbc");for(let i=0;i<16;i++)A.bits.push([A.x,A.y,(Math.random()-.5)*70,-Math.random()*60,Math.random()*3])}render()}
+function lunEnd(A,k,why){A.end=k;A.why=why||"";A.J=0;A.endT=A.t+(k===2?2.8:1.5);if(k===2){A.an=0;A.vx=A.vy=0;A.gia=moonFound("lun");moonMark("lun",1);sfx("fanfare")}else{sfx("tbc");for(let i=0;i<16;i++)A.bits.push([A.x,A.y,(Math.random()-.5)*70,-Math.random()*60,Math.random()*3])}render()}
 function lunLoop(now,lp){const A=S.lun;if(S.phase!=="lun"||!A)return;const dt=Math.min(.04,(now-A.last)/1000);A.last=now;if(S.gate){draw();requestAnimationFrame(lp);return}
-  const was=A.t;A.t+=dt;if(A.end&&was<=A.endT&&A.t>A.endT){if(A.end===2)lunCita(A);render()}
+  const was=A.t;A.t+=dt;if(A.end&&was<=A.endT&&A.t>A.endT){if(A.end===2){lunCita(A);segBanner(A.gia?"gia":"luna")}render()}
   if(S.menu){draw();requestAnimationFrame(lp);return}
   if(!A.end){if(A.ready>0)A.ready-=dt;else{
     const tu=(A.R?1:0)-(A.L?1:0);if(tu)A.an=Math.max(-80,Math.min(80,A.an+tu*LU.rot*dt));else A.an*=Math.pow(.35,dt);/* da solo si raddrizza piano */
@@ -3488,12 +3488,12 @@ function gateDraw(){if(!S.gate||!((F>>2)%2))return;const y=GATEY[S.phase]||150,t
 function gateGo(){if(!S.gate)return;S.gate=0;const sb=$("segb");if(sb)sb.remove();sfx("start");render()}
 document.addEventListener("keydown",e=>{if(S&&S.gate&&!S.menu&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();gateGo()}},true);
 /* modalità Segugio: "OBIETTIVO RAGGIUNTO" quando si trova un minigioco o una luna; sta fuori dal layer, così resta anche sopra i minigiochi */
-function segBanner(t){if(!gameDone())return;const egg=t==="egg",tot=egg?EGGS.length:MOONS.length,n=egg?EGGS.filter(e=>eggFound(e[0])).length:MOONS.filter(moonFound).length,m=tot-n;
-  const old=$("segb");if(old)old.remove();clearTimeout(segBanner.h);const d=document.createElement("div");d.id="segb";d.className="goal new flash";
-  d.innerHTML=`<b>OBIETTIVO RAGGIUNTO</b> ${egg?"Minigioco":"Luna"} ${n} ${egg?"trovato":"trovata"}! ${m===0?(egg?"Li hai trovati tutti!":"Le hai trovate tutte!"):m===1?"Ne manca 1":"Ne mancano "+m}`;
-  $("screen").appendChild(d);setTimeout(()=>sfx("goal"),350);if(egg&&(GATED.has(S.phase)||S.phase==="brk"))d.dataset.hold=1;/* resta finché non si tocca START */else if(!egg){/* la luna: il segnale resta mentre si legge la citazione e, quando si chiude, lampeggia di nuovo */
+function segBanner(t){if(!gameDone())return;const egg=t==="egg",gia=t==="gia",/* luna già presa: stesso box, senza lampeggio e senza suono */tot=egg?EGGS.length:MOONS.length,n=egg?EGGS.filter(e=>eggFound(e[0])).length:MOONS.filter(moonFound).length,m=tot-n;
+  const old=$("segb");if(old)old.remove();clearTimeout(segBanner.h);const d=document.createElement("div");d.id="segb";d.className=gia?"goal":"goal new flash";
+  d.innerHTML=`${gia?"<b>LUNA GIÀ TROVATA</b>":`<b>OBIETTIVO RAGGIUNTO</b> ${egg?"Minigioco":"Luna"} ${n} ${egg?"trovato":"trovata"}!`} ${m===0?(egg?"Li hai trovati tutti!":"Le hai trovate tutte!"):m===1?"Ne manca 1":"Ne mancano "+m}`;
+  $("screen").appendChild(d);if(!gia)setTimeout(()=>sfx("goal"),350);if(egg&&(GATED.has(S.phase)||S.phase==="brk"))d.dataset.hold=1;/* resta finché non si tocca START */else if(!egg){/* la luna: il segnale resta mentre si legge la citazione e, quando si chiude, lampeggia di nuovo */
     const apre=Date.now(),S0=S,leggo=()=>S===S0&&(S.phase==="lun"?!!(S.lun&&S.lun.end&&(S.lun.t<=S.lun.endT||S.lun.cit)):S.mode==="look"&&!!S.note);let letta=0;const giro=()=>{if(!d.isConnected)return;if(leggo()){letta=1;segBanner.h=setTimeout(giro,120);return}if(!letta&&Date.now()-apre<900){segBanner.h=setTimeout(giro,120);return}
-      if(S===S0){d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");sfx("goal")}segBanner.h=setTimeout(()=>d.remove(),3400)};giro()}
+      if(S===S0&&!gia){d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");sfx("goal")}segBanner.h=setTimeout(()=>d.remove(),3400)};giro()}
   else segBanner.h=setTimeout(()=>d.remove(),3400)}
 const EWK="witp_ewin_v1",EWL=["Bravu! Bravissimu!","Adesso è veramente finita.","Anzi, no. Chi trova tutto si merita un regalo: la modalità GOD.","Vai dove vuoi, quando vuoi, senza chiedere permesso a nessuno. Neanche il Presidente ci riesce.","Vado a letto. Buonanotte."],EWGOD=3,GODH="witp_godh_v1";const allEggs=()=>EGGS.every(e=>eggFound(e[0]))&&MOONS.every(moonFound);
 /* premio: la modalità GOD si accende quando compare l'aureola; se era già attiva col trucco non si tocca niente. Solo da qui la festa vale come vista: chi chiude prima la ritrova */
@@ -4047,7 +4047,7 @@ let NZ=null;function noise(on){try{if(!SND&&on)return;AC=AC||new (window.AudioCo
 
 /* OGGETTI */
 function look(i){
-  const k=S.loc,R=ROOMS[k],o=R.objs[i],s=cur();S.looked[k+i]=true;if(o.n==="la luna")moonMark(k);if(S.seg&&segLook(k,o))return;
+  const k=S.loc,R=ROOMS[k],o=R.objs[i],s=cur();S.looked[k+i]=true;if(o.n==="la luna"){if(moonFound(k)){if(S.seg)segBanner("gia")}else moonMark(k)}if(S.seg&&segLook(k,o))return;
   if(o.knock){
     if(s.final){S.t=END;S.phase="win";S.wf=0;S.wv=0;sfx("clue");theme(true,"tension");render();return}
     spend(2);sfx("nada");S.note={t1:"LA PORTA DEL TEATROBUS",txt:"Chiusa a chiave. Da dentro, una risata soffocata e una voce con un accento stranissimo.",th:S.found.includes("b3")?"Mi servono le chiavi. Forse i tecnici sanno dove trovarle.":"¿Chi c'è lì adentro?"};
