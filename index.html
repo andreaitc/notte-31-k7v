@@ -2077,7 +2077,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v500";
+const GAMEVER="v501";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2839,7 +2839,7 @@ function balloon(pid,txt,extra,cls){
   const gl=S.mode==="say"&&S.say&&S.say.glitch&&pid===S.say.pid;
   return `<div class="pres ${isV?"val":""} ${gl?"glitch":""} ${cls||""}" style="left:calc(var(--cx) + var(--cw) * ${left/100})"><img src="${isV?VALIMG():portraitSrc(p)}" alt=""><div><b>${isV?"VALENTINO":esc(p.n.toUpperCase())}</b><span>${esc(txt)}</span>${extra||""}</div></div>`}
 function presHTML(){
-  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino"||b.fx==="rise"||b.fx==="res")return"";if(b.fx==="bach")return binHTML();if(b.fx==="smap")return segFlyHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.length}</div>`}
+  if(S.mode==="arrive"&&S.seq.length&&presReady()){const b=S.seq[S.seqI];if(!b)return"";if(b.fx==="aur"||b.fx==="bino"||b.fx==="rise"||b.fx==="res")return"";if(b.fx==="bach")return binHTML();if(b.fx==="smap")return segFlyHTML();if(b.fx)return gphHTML();return balloon(b.who,b.txt,"",b.urlo?(b.sm?"urlo sm":"urlo"):"")+(b.dove?"":`<div class="tap">TOCCA PER CONTINUARE · ${S.seqI+1}/${S.seq.filter(z=>!z.dove&&z.fx!=="smap").length}</div>`)}
   if(S.mode==="say"&&S.say)return balloon(S.say.pid,S.say.txt,(PID[S.say.pid]&&PID[S.say.pid].hang)||/^5[23]/.test(S.say.code||"")?"":`<button class="hb" id="bask" type="button">FAI UNA DOMANDA</button>`.repeat(S.seg?0:1))+`<div class="tap">TOCCA LA SCENA PER CHIUDERE</div>`;
   return"";
 }
@@ -3531,7 +3531,7 @@ function loadGame(){const t=lsGet(SVK);if(!t)return false;try{const d=JSON.parse
 setInterval(saveGame,2000);
 /* ---------- MODALITÀ SEGUGIO ---------- */
 const SGK="witp_seg_v1";let SGMEM=null;const segV=()=>{if(!SGMEM){try{SGMEM=JSON.parse(lsGet(SGK)||"{}")}catch(_){SGMEM={}}if(!SGMEM.v)SGMEM.v=[]}return SGMEM},segSalva=()=>lsSet(SGK,JSON.stringify(SGMEM));
-const SEGINIZIO=["Primero de enero, l'una de noce. Todos a casa a dormire.","Y io qui, solo soletto, con el mocio.","El teatro de noce es otra cosa. Scricchiola tutto. Anche io.","Dopo tutto el trambusto de stasera, me tocca ripassare tutte le stanze, una per una, a controllare che sia tutto pronto.","Se te perdi, toccame. Qualcosa me viene in mente.","¿Da dove comincio?"],
+const SEGINIZIO=["Primero de enero, l'una de noce. Todos a casa a dormire.","Y io qui, solo soletto, con el mocio.","El teatro de noce es otra cosa. Scricchiola tutto. Anche io.","Dopo tutto el trambusto de stasera, me tocca ripassare tutte le stanze, una per una, a controllare che sia tutto pronto.","Se te perdi, toccame. Qualcosa me viene in mente."],SEGDOVE={who:"val",txt:"¿Y adesso, dove andiamo?",dove:1,now:1},
  SEGTORNA=["Eccome ancora qui. Io e el mocio, inseparabili.","Avevo quasi finito. Quasi.","Un altro giro. El teatro no se pulisce da solo."];
 /* commenti d'ingresso: il teatro di notte, le pulizie, la fame, il sonno. Nessun indizio su cosa cercare */
 const SEGENTRA={foyer:"Coriandolos dappertutto. Li troverò fino a Pasqua.",biglietteria:"«Tutto esaurito». Anche io sono esaurito.",organizzatrici:"Che ordine, qui. Quasi me dispiace pulire.",amministrazione:"Qui se contano i soldi. Faccio presto: sono poquitos.",direzione:"L'ufficio de la direzione. Qui me pulisco le scarpe prima de entrare.",
@@ -3646,7 +3646,7 @@ function segHud(){const ne=EGGS.filter(e=>eggFound(e[0])).length,nl=MOONS.filter
     <div class="place">${S.loc==="bus"?"IL POSTO DEL TEATROBUS":ROOMS[S.loc].n.toUpperCase()}</div>${arriva||S.mode==="map"?"":`<button class="bico smap" id="bmap" type="button" aria-label="Apri la mappa" style="animation-delay:-5s">${SEGSVG}</button>`}`}
 function startSeg(){theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();const V=segV();
   Object.assign(S,{seg:1,phase:"play",menu:false,step:STEPS.length-1,t:60,jc:{done:1},catOk:1,sgcDone:1,segC:{},segE:{fronte:1},loc:"fronte",mode:"arrive",vx:108,seqI:0,seqT:0});
-  if(V.i===3)S.seq=[{who:"val",txt:pick(SEGTORNA)}];else{V.i=3;segSalva();S.seq=SEGINIZIO.map(t=>({who:"val",txt:t})).concat({who:"val",txt:"",fx:"smap",now:1})}
+  if(V.i===3)S.seq=[{who:"val",txt:pick(SEGTORNA)},Object.assign({},SEGDOVE)];else{V.i=3;segSalva();S.seq=SEGINIZIO.map(t=>({who:"val",txt:t})).concat({who:"val",txt:"",fx:"smap",now:1},Object.assign({},SEGDOVE))}
   sfx("step");render()}
 /* il parcheggio vuoto del Teatrobus e quello che resta della festa nel sottoscala */
 function reteBus(){/* la stessa rete col muretto della schermata iniziale, più vicina: chiude il parcheggio del Teatrobus */g.save();g.translate(0,188);g.scale(1.7,1.7);g.translate(0,-188);fenceWall(0);g.restore()}
@@ -3959,7 +3959,9 @@ setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performa
   if(MAPTUT&&S&&S.mode==="map"&&S.phase==="play"&&dh){const e4=performance.now()-MAPTUT,c=document.querySelector('.plan2 .rm[data-k="direzione"]');on=false;
     if(c&&e4>1000&&(e4-1000)%6000<4000){const sr=$("screen").getBoundingClientRect(),br=c.getBoundingClientRect();dh.className="v2 mr"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",(br.width+14)+"px");dh.style.setProperty("--h",(br.height+14)+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
   else if(MAPTUT&&S&&S.mode!=="map")MAPTUT=0;
-  if(S&&S.seg&&S.loc==="fronte"&&S.phase==="play"&&S.mode==="explore"&&!S.menu&&dh){const b=$("bmap"),e5=performance.now()-IDLE;on=false;if(b&&e5>1500&&(e5-1500)%6000<4000){const sr=$("screen").getBoundingClientRect(),br=b.getBoundingClientRect();dh.className="v2 mp"+(dh.classList.contains("on")?" on":"");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
+  /* davanti all'ITC: «¿Y adesso, dove andiamo?» e, dopo 3 secondi, il dito sulla mappa */
+  const dov=S&&S.seg&&S.mode==="arrive"&&S.seq[S.seqI]&&S.seq[S.seqI].dove&&presReady()?S.seq[S.seqI]:null;if(dov&&!dov.t0)dov.t0=performance.now();
+  if(S&&S.seg&&S.loc==="fronte"&&S.phase==="play"&&(S.mode==="explore"||dov)&&!S.menu&&dh){const b=$("bmap"),e5=performance.now()-Math.max(IDLE,dov?dov.t0:0);on=false;if(b&&e5>3000&&(e5-3000)%6000<4000){const sr=$("screen").getBoundingClientRect(),br=b.getBoundingClientRect();dh.className="v2 mp"+(dh.classList.contains("on")?" on":"");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
   if(S&&(S.phase==="tbc"||(S.phase==="ewin"&&S.ewG===1)||(S.phase==="title"&&lsGet(GODH)&&!document.getElementById("boot")))&&!S.menu&&dh){TBC0=S.phase==="tbc"?1:0;const c=$("bgear");on=false;
     if(c){const sr=$("screen").getBoundingClientRect(),br=c.getBoundingClientRect(),d=Math.hypot(br.width,br.height)+12;dh.className="v2 mr"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",d+"px");dh.style.setProperty("--h",d+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
   else if(TBC0&&!(S&&S.phase==="tbc"))TBC0=0;
