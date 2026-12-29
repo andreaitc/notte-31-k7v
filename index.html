@@ -2104,7 +2104,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v527";
+const GAMEVER="v528";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3731,7 +3731,9 @@ function ewFolla(q){const L=PEOPLE.filter(p=>p.id!=="paolucci"&&p.id!=="bonazzi"
   g.save();g.translate(228,214-Math.abs(Math.sin(F*.35+1))*4);g.scale(1.200,1.200);person(-10,0,VAL,false);if(S.ewG){g.translate(-10,0);aureola(1)}g.restore()}
 /* CAMBIO DI DISPOSITIVO: la partita viaggia dentro un link (dopo il #, quindi non arriva a nessun server). Compressione LZW, controllo d'integrità davanti e una lettera in fondo, perché le chat tagliano i segni finali */
 const TRCASA="https://andreaitc.github.io/notte-31-k7v/",B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-let TR={o:"",msg:"",url:""},RIC=null;const trZero=()=>{TR={o:"",msg:"",url:""};RIC=null;return 0};
+let TR={o:"",msg:"",url:""},RIC=null;const trZero=()=>{if(RIC)trPulisci();TR={o:"",msg:"",url:""};RIC=null;return 0};
+/* l'indirizzo si pulisce solo dopo la risposta: così chi passa da WhatsApp a Safari o Chrome si porta dietro la partita */
+function trPulisci(){if(/^#p=/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
 const trSum=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))&0xffffff;return[18,12,6,0].map(k=>B64[h>>k&63]).join("")};
 function trPack(o){const by=new TextEncoder().encode(JSON.stringify(o)),D=new Map();let nx=256,w=9,acc=0,nb=0,out="",cur="";const put=c=>{acc=acc<<w|c;nb+=w;while(nb>=6){nb-=6;out+=B64[acc>>nb&63]}acc&=(1<<nb)-1},cod=k=>k.length===1?k.charCodeAt(0):D.get(k);
   for(const b of by){const c=String.fromCharCode(b),k=cur+c;if(k.length===1||D.has(k)){cur=k;continue}put(cod(cur));if(nx<16384){D.set(k,nx++);if(nx>1<<w&&w<14)w++}cur=c}
@@ -3765,7 +3767,7 @@ function bindTrasloco(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=e=>{e.sto
   on("trsi",trApplica);on("trno",()=>{trZero();S.menu=false;sfx("blip");godChiuso();render()});
   const t=$("trin"),u=$("trurl");[t,u].forEach(x=>{if(x)["click","pointerdown","pointerup","keydown","keyup","touchstart"].forEach(k=>x.addEventListener(k,e=>e.stopPropagation()))});if(t)t.addEventListener("input",()=>{if(t.value.trim().length>20)trRicevi(t.value)})}
 /* chi apre il link: si legge la partita, si pulisce l'indirizzo e si chiede conferma */
-function trHash(){if(!/^#p=/.test(location.hash))return;const h=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}if(!trRicevi(h)){TR.o="incolla";MM.tab=null;S.menu=true;render();const m=$("menu"),b=$("trp");if(m&&b)m.scrollTop=b.offsetTop}}
+function trHash(){if(!/^#p=/.test(location.hash))return;if(!trRicevi(location.hash)){trPulisci();TR.o="incolla";MM.tab=null;S.menu=true;render();const m=$("menu"),b=$("trp");if(m&&b)m.scrollTop=b.offsetTop}}
 addEventListener("hashchange",()=>trHash());
 /* MENU IMPOSTAZIONI (ingranaggio) */
 function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-label="Impostazioni">&#9881;</button>`;if(!S.menu)return h;
