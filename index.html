@@ -423,7 +423,7 @@ html.fsm .hud{top:calc(2% + 90px)}html.fsm .gear{top:calc(.4em + 90px)}html.fsm 
 .menu>*{flex:none}.menu{scrollbar-width:none;padding-right:2.6em}.menu::-webkit-scrollbar{display:none}
 #mbar{position:absolute;top:calc(4% + 10px);bottom:calc(4% + 10px);right:calc(6% + 10px);width:16px;z-index:70;background:#0a0a14;border:2px solid #6c6a88;touch-action:none;cursor:pointer}#mbar i{position:absolute;left:1px;right:1px;top:0;height:40px;background:#ffd23c}
 .menu .mh{display:flex;justify-content:space-between;align-items:center;font-family:var(--pix);font-size:.7em;color:var(--giallo)}
-.menu .go{align-self:flex-start}.trs textarea{width:100%;box-sizing:border-box;background:#0b0f2a;color:#f4f4ff;border:2px solid var(--linea);font:16px/1.2 monospace;padding:.35em .5em;resize:none;user-select:text;-webkit-user-select:text;word-break:break-all}.trs p b{color:#ffd23c}.go .ico{width:2em;height:2em;margin-top:-.4em;margin-bottom:-.4em;vertical-align:-.35em;margin-right:.55em}
+.menu .go{align-self:flex-start}.trs textarea{width:100%;box-sizing:border-box;background:#0b0f2a;color:#f4f4ff;border:2px solid var(--linea);font:16px/1.2 monospace;padding:.35em .5em;resize:none;user-select:text;-webkit-user-select:text;word-break:break-all}.trs p b{color:#ffd23c}.trs a.go{text-decoration:none;display:inline-block}.go .ico{width:2em;height:2em;margin-top:-.4em;margin-bottom:-.4em;vertical-align:-.35em;margin-right:.55em}
 .menu .ml{margin:.3em 0 0;font-family:var(--pix);font-size:.5em;color:var(--ciano)}.menu .ml i{font-family:var(--txt);font-style:normal;font-size:1.8em;color:var(--tenue)}
 .mlist{flex:none;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em .8em;align-content:start}
 .mj{text-align:left;padding:.25em .45em;border:2px solid var(--linea);background:rgba(20,26,68,.9);font-size:.82em;line-height:1.05}
@@ -2104,7 +2104,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v529";
+const GAMEVER="v530";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3731,7 +3731,9 @@ function ewFolla(q){const L=PEOPLE.filter(p=>p.id!=="paolucci"&&p.id!=="bonazzi"
   g.save();g.translate(228,214-Math.abs(Math.sin(F*.35+1))*4);g.scale(1.200,1.200);person(-10,0,VAL,false);if(S.ewG){g.translate(-10,0);aureola(1)}g.restore()}
 /* CAMBIO DI DISPOSITIVO: la partita diventa un codice di sole lettere e numeri, che comincia con MOCIO. Compressione LZ con un vocabolario di partenza (com'è fatta di solito una partita), perché il codice resti corto; dentro c'è un controllo che scopre i codici copiati a metà */
 const TRCASA="https://andreaitc.github.io/notte-31-k7v/",B62="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",TRK="MOCIO";
-let TR={o:"",msg:"",cod:""},RIC=null;const trZero=()=>{TR={o:"",msg:"",cod:""};RIC=null;return 0};
+let TR={o:"",msg:"",cod:""},RIC=null;/* il link condiviso contiene il codice: chi lo apre trova subito la domanda. L'indirizzo si pulisce solo dopo la risposta, così la partita segue chi passa da WhatsApp a Safari o Chrome */
+function trPulisci(){if(/^#MOCIO/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
+const trZero=()=>{if(RIC)trPulisci();TR={o:"",msg:"",cod:""};RIC=null;return 0};
 const trDiz=()=>{const w=STEPS.map(x=>x.who).filter((x,i,A)=>x&&A.indexOf(x)===i),t=k=>`"${k}":true,`,R_=Object.keys(ROOMS);
   return "x0123456789abcdefghijklmnopqrstuvwxyzàèéìòù"+R_.map(k=>[0,1,2,3,4,5,6,7,8,9].map(n=>t(k+n)).join("")).join("")+PEOPLE.map(p=>[0,1,2,3].map(n=>t(p.id+n)+t(p.id+"x"+n)).join("")).join("")+R_.map(t).join("")+R_.map(k=>`"loc":"${k}",`).join("")+JSON.stringify(EGGS.map(e=>e[0]))+JSON.stringify(MOONS)+JSON.stringify(R_)
   +'{"v":1,"d":0,"o":0,"w":0,"u":0,"p":0,"e":[],"l":[],"g":null,"s":null}{"v":1,"d":1,"o":1,"w":1,"u":1,"p":80,"e":[],"l":[],"g":{"v":[],"i":3},"s":{"phase":"play","mode":"explore","t":1392,"loc":"foyer","step":16,"sub":false,"heard":{'+STEPS.map((_,k)=>t(k)).join("")+'},"rev":0,"found":["b1","b2","b3"],"asked":{'+'},"wasted":{},"met":{'+w.map(t).join("")+'},"visited":{'+'},"looked":{},"vx":-40,"called":{"stella":30,"clio":30},"keyDone":{'+w.map(k=>`"${k}":1,`).join("")+'},"bachT0":0,"catVia":0,"goalAt":null,"gate":0,"bicoT0":0,"bagSaid":1,"prova":0}}'};
@@ -3744,7 +3746,7 @@ function trUnpack(q){try{let n=0n;for(const c of q)n=n*62n+BigInt(B62.indexOf(c)
     while(A.length<D.length+N){if(get(1)){const at=get(Math.ceil(Math.log2(A.length)));let z=0;while(!get(1)){if(++z>12)throw 0}let L=1;for(let y=0;y<z;y++)L=L*2+get(1);L+=2;for(let y=0;y<L;y++)A+=A[at+y]}else A+=String.fromCharCode(get(8))}
     const J=decodeURIComponent(escape(A.slice(D.length)));return k===b.length&&trSum(D+J)===sum?JSON.parse(J):null}catch(_){return null}}
 /* va bene incollare il codice da solo, tutto il messaggio condiviso o un codice spezzato su più righe */
-function trOpen(t){t=String(t);if(t.length>20000)return null;for(const x of [t,t.replace(/\s+/g,"")]){const m=/MOCIO([0-9A-Za-z]{10,4000})/.exec(x);const o=m&&trCheck(trUnpack(m[1]));if(o)return o}return null}
+function trOpen(t){t=String(t);if(t.length>20000)return null;for(const x of [t,t.replace(/\s+/g,""),t.slice(Math.max(0,t.indexOf("MOCIO"))).replace(/[^0-9A-Za-z]+/g,"")]){const m=/MOCIO([0-9A-Za-z]{10,4000})/.exec(x);const o=m&&trCheck(trUnpack(m[1]));if(o)return o}return null}
 /* da un codice si accettano solo dati che il gioco conosce */
 function trCheck(o){if(!o||o.v!==1)return null;const a=(x,ok)=>Array.isArray(x)?[...new Set(x.filter(ok))]:[],r_={v:1,d:o.d?1:0,o:o.o?1:0,w:o.w?1:0,u:o.u?1:0,p:Math.max(0,Math.min(100,o.p|0)),e:a(o.e,c=>EGGS.some(x=>x[0]===c)),l:a(o.l,k=>MOONS.includes(k)),g:null,s:null};
   if(o.g)r_.g={v:a(o.g.v,k=>!!ROOMS[k]),i:o.g.i===3?3:0};if(o.s){const t=JSON.stringify(o.s);if(/[<>]/.test(t)||!ROOMS[o.s.loc]||!(o.s.step>=0&&o.s.step<STEPS.length))return null;r_.s=o.s}return r_}
@@ -3753,8 +3755,15 @@ function trDati(){const V=segV();let q=null;try{q=JSON.parse(lsGet(SVK)||"null")
 const trVuota=o=>!o.s&&!o.d&&!o.o&&!o.e.length&&!o.l.length&&!o.g;
 function trCopia(){const u=TR.cod,vecchio=()=>{const t=$("trurl");if(!t)return false;t.focus();t.select();try{t.setSelectionRange(0,u.length);return document.execCommand("copy")}catch(_){return false}},esito=ok=>{TR.cop=ok?1:0;TR.msg=ok?"":"Qui non riesco a copiare da solo: tieni premuto sul codice e scegli Copia.";sfx(ok?"clue":"nada");render();if(ok){const T=TR;setTimeout(()=>{if(TR===T&&T.cop){T.cop=0;if(S.menu)render()}},2500)}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>esito(true),()=>esito(vecchio()));else esito(vecchio())}
-function trCondividi(){const T="La mia partita di «Where in the World Is the President?»\n\nPer riprenderla: copia questo messaggio, apri il gioco, poi Impostazioni, HO UN CODICE, INCOLLA.\n"+TRCASA+"\n\n"+TR.cod;navigator.share({text:T}).catch(e=>{if(e&&e.name==="AbortError")return;TR.msg="Qui la condivisione non si apre: usa COPIA.";sfx("nada");render()})}
-function trRicevi(t){const o=trOpen(t);if(!o||trVuota(o)){TR.msg="Questo codice non va bene: forse è stato copiato a metà.";sfx("nada");render();return false}TR={o:"",msg:"",cod:""};RIC=o;S.menu=true;MM.top=0;sfx("clue");render();return true}
+/* si condivide un link e non un testo: così il sistema propone anche AirDrop */
+const trLink=()=>TRCASA+"#"+TR.cod;
+function trCondividi(){navigator.share({title:"La mia partita",url:trLink()}).catch(e=>{if(e&&e.name==="AbortError")return;TR.msg="Qui la condivisione non si apre: usa COPIA o WHATSAPP.";sfx("nada");render()})}
+const trWa=()=>"https://wa.me/?text="+encodeURIComponent("La mia partita: apri il link sull'altro dispositivo e riparti da lì.\n"+trLink());
+function trHash(){if(!/^#MOCIO/.test(location.hash))return;if(!trRicevi(location.hash)){trPulisci();TR.o="incolla";S.menu=true;render();trVista()}}
+addEventListener("hashchange",()=>trHash());
+/* con la casella aperta si può incollare anche senza averla toccata */
+document.addEventListener("paste",e=>{if(!S||!S.menu||TR.o!=="incolla")return;const t=e.clipboardData&&(e.clipboardData.getData("text/plain")||e.clipboardData.getData("text"));if(!t)return;e.preventDefault();e.stopPropagation();trRicevi(t)},true);
+function trRicevi(t){const o=trOpen(t);if(!o||trVuota(o)){t=String(t||"").trim();TR.val=t.slice(0,3000);TR.msg=!t?"Non c'è niente da incollare: prima copia il codice.":!/MOCIO/.test(t)?"Quello che hai copiato non è un codice: i codici cominciano con MOCIO.":"Il codice è incompleto: copialo di nuovo per intero.";sfx("nada");render();return false}TR={o:"",msg:"",cod:""};RIC=o;S.menu=true;MM.top=0;sfx("clue");render();return true}
 function trApplica(){const o=RIC;trZero();theme(false);noise(false);clearInterval(typeOn.h);clearInterval(typeNote.h);clearInterval(startRadio.h);nuova();
   lsSet(SVK,o.s?JSON.stringify(o.s):null);lsSet(DNK,o.d?"1":null);lsSet(DEVK,o.o?"1":null);lsSet(EWK,o.w?"1":null);lsSet(EGGK,JSON.stringify(o.e));lsSet(MOONK,JSON.stringify(o.l));lsSet(SGK,o.g?JSON.stringify(o.g):null);lsSet(GODH,null);if(o.g)lsSet(SEGN,"1");
   DONEMEM=o.d;DEVMEM=o.o;EGGMEM=o.e.slice();MOONMEM=o.l.slice();SGMEM=o.g?{v:o.g.v.slice(),i:o.g.i}:{v:[]};MM.tab=null;MM.ult=o.u;MM.top=0;MM.gs="";mmSalva();S.menu=false;sfx("start");
@@ -3764,8 +3773,8 @@ function trArrivo(){const o=RIC,qui=!trVuota(trDati()),L=[o.s?"Storia"+(o.p?" al
 const TRI=d=>`<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}" fill="currentColor"/></svg>`,
   TRCOP=TRI("M1 1h9v2H3v7H1zM5 5h10v10H5zM7 7v6h6V7z"),TRINC=TRI("M2 2h3V1h6v1h3v13H2zM4 4v9h8V4h-1v2H5V4zM6 8h4v1H6zM6 10h4v1H6z"),TRCON=TRI("M7 1h2v1h1v1h1v1h1v1h-2V4H9v6H7V4H6v1H4V4h1V3h1V2h1zM2 7h3v2H4v4h8V9h-1V7h3v8H2z");
 function menuTrasloco(){const c=TR.o==="copia",i=TR.o==="incolla";return `<section class="blk trs"><h4>CAMBIA DISPOSITIVO</h4><div class="mrow"><button type="button" class="go" id="trc">CONTINUA SU UN ALTRO DISPOSITIVO</button><button type="button" class="go" id="tri">HO UN CODICE</button></div>
-  ${c&&!TR.cod?`<p class="seg">${TR.msg}</p>`:c?`<p class="seg">Questo codice è la tua partita. Portalo sull'altro dispositivo, apri il gioco e scegli HO UN CODICE. ${TR.msg?`<b>${TR.msg}</b>`:""}</p><div class="mrow"><button type="button" class="go gold" id="trr">${TR.cop?"✓ COPIATO":TRCOP+"COPIA"}</button>${navigator.share?`<button type="button" class="go gold" id="trm">${TRCON}CONDIVIDI</button>`:""}</div><textarea id="trurl" readonly rows="2" aria-label="Codice della partita">${TR.cod}</textarea>`:""}
-  ${i?`<p class="seg">Copia il codice, poi tocca INCOLLA. ${TR.msg?`<b>${TR.msg}</b>`:""}</p><div class="mrow"><button type="button" class="go gold" id="trp">${TRINC}INCOLLA</button></div><textarea id="trin" rows="2" placeholder="oppure incollalo qui" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Incolla qui il codice"></textarea>`:""}</section>`}
+  ${c&&!TR.cod?`<p class="seg">${TR.msg}</p>`:c?`<p class="seg">Questo codice è la tua partita. Portalo sull'altro dispositivo, apri il gioco e scegli HO UN CODICE. ${TR.msg?`<b>${TR.msg}</b>`:""}</p><div class="mrow"><button type="button" class="go gold" id="trr">${TR.cop?"✓ COPIATO":TRCOP+"COPIA"}</button><a class="go gold" id="trw" href="${esc(trWa())}" target="_blank" rel="noopener">WHATSAPP</a>${navigator.share?`<button type="button" class="go gold" id="trm">${TRCON}CONDIVIDI</button>`:""}</div><textarea id="trurl" readonly rows="2" aria-label="Codice della partita">${TR.cod}</textarea>`:""}
+  ${i?`<p class="seg">Copia il codice, poi tocca INCOLLA. ${TR.msg?`<b>${TR.msg}</b>`:""}</p><div class="mrow"><button type="button" class="go gold" id="trp">${TRINC}INCOLLA</button></div><textarea id="trin" rows="2" placeholder="oppure incollalo qui" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Incolla qui il codice">${esc(TR.val||"")}</textarea>`:""}</section>`}
 /* il pannello aperto si porta in vista: sui telefoni piccoli starebbe sotto il bordo */
 function trVista(){const m=$("menu"),b=$("trr")||$("trp")||$("trc");if(m&&b){m.scrollTop+=b.closest(".trs").getBoundingClientRect().top-m.getBoundingClientRect().top-8;MM.top=m.scrollTop}}
 function bindTrasloco(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();f()}};
@@ -3773,7 +3782,7 @@ function bindTrasloco(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=e=>{e.sto
   on("trr",trCopia);on("trm",trCondividi);on("tri",()=>{TR={o:TR.o==="incolla"?"":"incolla",msg:"",cod:""};sfx("blip");render();trVista()});
   on("trp",()=>{const no=()=>{TR.msg="Qui non riesco a incollare da solo: tieni premuto nel riquadro qui sotto e scegli Incolla.";render()};if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(trRicevi,no);else no()});
   on("trsi",trApplica);on("trno",()=>{trZero();S.menu=false;sfx("blip");godChiuso();render()});
-  const t=$("trin"),u=$("trurl");[t,u].forEach(x=>{if(x)["click","pointerdown","pointerup","keydown","keyup","touchstart"].forEach(k=>x.addEventListener(k,e=>e.stopPropagation()))});if(t)t.addEventListener("input",()=>{if(t.value.trim().length>15)trRicevi(t.value)})}
+  const t=$("trin"),u=$("trurl");[t,u].forEach(x=>{if(x)["click","pointerdown","pointerup","keydown","keyup","touchstart"].forEach(k=>x.addEventListener(k,e=>e.stopPropagation()))});{const a=$("trw");if(a)a.addEventListener("click",e=>e.stopPropagation())}if(t)t.addEventListener("input",()=>{if(t.value.trim().length>15)trRicevi(t.value)})}
 /* MENU IMPOSTAZIONI (ingranaggio) */
 function gearHTML(){let h=`<button class="gear" id="bgear" type="button" aria-label="Impostazioni">&#9881;</button>`;if(!S.menu)return h;
   return h+`<div id="mbar"><i id="mthumb"></i></div><div class="ov menu" id="menu"><div class="mh"><span>IMPOSTAZIONI <small id="bver" style="opacity:.6;cursor:pointer">${GAMEVER}</small>${devOn()?` <small id="mgod" style="color:#ff3b5c;display:inline-block">MODALITÀ GOD</small>`:""}</span><span class="mhb"><button class="hb" id="bsnd2" type="button">${SND?"SUONO: ACCESO":"SUONO: SPENTO"}</button><button class="hb xb" id="bmclose" type="button" aria-label="Chiudi" title="Chiudi">✕</button></span></div>
@@ -4368,7 +4377,7 @@ function start(d){fitScreen();Object.assign(PAO,{hair:"#3a2a1a",body:"#8a8a8a",s
   document.addEventListener("pointerdown",e=>{const b=btnAt(e);if(!b){downId=null;return}if(e.pointerType!=="mouse"&&!inMenu(b)){downId=null;return}downId=keyOf(b)},true);
   document.addEventListener("pointerup",e=>{if(!downId)return;const b=btnAt(e);const id=downId;downId=null;if(!b||keyOf(b)!==id)return;const r=b.getBoundingClientRect();if(e.clientX<r.left-4||e.clientX>r.right+4||e.clientY<r.top-4||e.clientY>r.bottom+4)return;fired=Date.now();b.click()},true);
   document.addEventListener("click",e=>{if(e.isTrusted&&Date.now()-fired<500){const b=e.target&&e.target.closest&&e.target.closest("button");if(ok(b)||!b){e.stopImmediatePropagation();e.preventDefault()}}},true)})();
-pulisciProve();start({});
+pulisciProve();start({});trHash();
 
 </script>
 
