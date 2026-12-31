@@ -756,7 +756,7 @@ const LOOK={
  carlo:{bald:1,hair:"#9a9a9a",gl:1,body:"#1c1c22"}, caterina:{f:1,hl:"long",long:1,hair:"#3a1c16",body:"#1a1a1e",dress:"#1a1a1e",legs:"#141418"},
  clio:{f:1,hl:"bob",hair:"#1a1414",body:"#e8e8ee",jacket:"#18181c"}, cristina:{f:1,hl:"short",hair:"#6a3a1a",body:"#4a7ab0",collar:1,skirt:"#1a1a1e"},
  deca:{f:1,hl:"bob",curly:1,hair:"#d8b060",body:"#2a2a2a",scarf:"#d0306a"}, gio:{beard:0,bald:1,gl:0,hair:"#5a4a3a",handle:"#3a2414",body:"#16161a",jacket:"#7a7a84"},
- giulia:{f:1,hl:"pony",hair:"#4a3020",body:"#1a1a1a",skirt:"#0e0e12",legs:"#d8a488"}, giuliappi:{f:1,hl:"short",bangs:1,hair:"#1a1a14",body:"#5a2a2a",jacket:"#b0a08a",dress:"#8a2a3a"},
+ giulia:{f:1,hl:"pony",hair:"#4a3020",body:"#1a1a1a",dress:"#1a1a1e",legs:"#141418"}, giuliappi:{f:1,hl:"short",bangs:1,hair:"#1a1a14",body:"#5a2a2a",jacket:"#b0a08a",dress:"#8a2a3a"},
  gloria:{f:1,hl:"long",curly:1,hair:"#5a3418",body:"#e8c46a"}, ida:{f:1,hl:"long",curly:1,hair:"#1a1414",body:"#1a1a1a"},
  irene:{f:1,hl:"long",hair:"#3a2010",gl:1,body:"#7a1a2a"}, izzo:{hl:"short",hair:"#4a4446",grey:1,stub:1,body:"#1a1a1a",legs:"#2a2a30"},
  jack:{beard:0,hl:"short",hair:"#141414",beard2:"#1a1a1a",body:"#3a3a3e"}, jessichina:{f:1,hl:"long",bangs:1,hair:"#c8b8a8",body:"#e8d4c4",jacket:"#18181c"},
@@ -2105,7 +2105,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v539";
+const GAMEVER="v540";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
