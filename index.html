@@ -2105,7 +2105,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v550";
+const GAMEVER="v551";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2292,8 +2292,8 @@ let THK=null;function theme(on,kind){THK=on?kind||"tema":null;clearTimeout(PMT);
     const M=n=>440*Math.pow(2,(n-69)/12),G0=THG,e=.32,
       MEL=[67,3,69,1,67,2,64,6,67,3,69,1,67,2,64,6,74,4,74,2,71,6,72,4,72,2,67,6,69,4,69,2,72,3,71,1,69,2,67,3,69,1,67,2,64,6,69,4,69,2,72,3,71,1,69,2,67,3,69,1,67,2,64,6,74,4,74,2,77,3,74,1,71,2,72,6,76,6,72,2,67,2,64,2,67,3,65,1,62,2,60,12],
       AC_={C:[48,55,60,64],G:[43,50,59,65],F:[41,53,57,60]},AR=[..."CCCCGGCCFFCCFFCCGGCCCGCC"];
-    let t=AC.currentTime+.7;
-    const giro=()=>{t=Math.max(t,AC.currentTime+.05);let q=t;for(let i=0;i<MEL.length;i+=2){const f=M(MEL[i]+12),d=MEL[i+1]*e;nt(f,q,Math.min(d+.5,2.4),"triangle",.06);nt(f*2,q,.7,"sine",.02);nt(f*4,q,.18,"sine",.007);q+=d}
+    try{if(AC.state!=="running")AC.resume()}catch(e){}let t=AC.currentTime+.03;
+    const giro=()=>{t=Math.max(t,AC.currentTime+.03);let q=t;for(let i=0;i<MEL.length;i+=2){const f=M(MEL[i]+12),d=MEL[i+1]*e;nt(f,q,Math.min(d+.5,2.4),"triangle",.06);nt(f*2,q,.7,"sine",.02);nt(f*4,q,.18,"sine",.007);q+=d}
       AR.forEach((c,b)=>{const a=AC_[c],T=t+b*6*e;nt(M(a[0]),T,6*e,"sine",.045);[0,1,2,3,2,1].forEach((k,i)=>nt(M(a[k]+(k?0:12)),T+i*e,.8,"sine",.02))});
       t+=AR.length*6*e+e*2;PMT=setTimeout(()=>{if(THG===G0){THEME=THEME.slice(-400);giro()}},Math.max(200,(t-AC.currentTime-3)*1000))};giro();return}
   if(kind==="tension"){let t=AC.currentTime+.05;const bt=.18,hi=[659,698,659,622,587,622,659,740,784,740,698,659];
@@ -2572,7 +2572,7 @@ const PRES_R={aurora:"Bambin Gesù",jessica:"Maria",belle:"tale e quale al bue",
  laura:"riporta le pecore all'ovile, con la frusta",giulia:"la pastora scout",patty:"saltinbanco danzerina",irene:"impagliatrice di sedie",
  veronica:"porta i bambini a vedere la Natività",gadda:"gestore della giostra: anche stanotte fa il business",eva:"venditrice di lime"};
 PRES_R.party=PARTY.map(id=>PID[id].n).join(", ").replace(/, ([^,]*)$/," e $1")+" festeggiano la Natività";
-function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};sfx("start");theme(true,"natale");render()}
+function startPresepe(){S.phase="presepe";S.prs0={t0:performance.now(),sel:null};theme(true,"natale");render()}
 function presLook(id){if(id==="rossa")return Object.assign({},BON,{hair:"#c0602a",long:1,goatee:null});if(id==="valentino")return VAL;if(id==="bonazzi")return BON;if(id==="paolucci")return Object.assign({},PAO,{gag:0,rope:0});return (PID[id]||{}).c||{body:"#888"}}
 function presName(id){return id==="rossa"?"La signora in rosso":id==="valentino"?"Valentino":id==="bonazzi"?"Bonazzi":id==="paolucci"?"Paolucci":id==="aurora"?"Aurora":id==="ivo"?"Ivo":id==="belle"?"Belle":id==="schizzo"?"Skizzo":id==="party"?"I pastori danzerini":id==="gadda"?"Gadda Italo":PID[id].n}
 function prFig(H,id,x,y,s,ex,pre,post){g.save();g.translate(x,y);g.scale(s,s);if(pre)pre();person(0,0,Object.assign({},presLook(id),ex||{}),false);if(post)post();g.restore();H.push({id,x:x-2*s,y:y-54*s,w:24*s,h:56*s})}
