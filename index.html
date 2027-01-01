@@ -2111,7 +2111,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v556";
+const GAMEVER="v557";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3946,7 +3946,7 @@ function questions(){const s=cur(),T=S.talk;if(T&&T.auto)return[];if(T&&isKey(T.
   out.push(radOn()?{k:"radio",l:"Fai sentire la radiolina"}:{k:"strano",l:"Hai visto qualcosa di strano?"});
   out.push(scarOn()?{k:"scar",l:"Mostra lo scarabocchio"}:{k:"brin",l:"Fai un brindisi di buon anno"});
   if(T&&T.pid==="giuliappi"&&S.found.includes("b3"))out.push({k:"foto",l:"Rivedi la foto e lo scarabocchio"});
-  return out.filter(o=>!T||["si","wa","pao","foto"].includes(o.k)||!S.asked[T.pid+o.k]).slice(0,4)}/* mai più di quattro domande */
+  return out.filter(o=>!T||["si","wa","pao","foto"].includes(o.k)||tr.includes(o.k)/* la domanda che fa avanzare la storia resta sempre, anche se fatta prima del tempo */||!S.asked[T.pid+o.k]).slice(0,4)}/* mai più di quattro domande */
 function mviewHTML(T){if(!T.mview)return"";let c="";
   if(T.media==="photo")c=`<img class="phot v" src="${photoSrc()}" alt="La storia di Giuliappi"><div class="mvcol"><span class="mvth ${T.turned>=1?"on":""}" id="mvth"><img src="${VALIMG()}" alt=""><span id="mvtx">${T.turned>=5?MVT[2]:T.turned>=2?MVT[1]:MVT[0]}</span></span><span class="scrbox ${T.turned>=3?"in":""}" id="scrb"><img class="scr ${T.turned>=4?"turned":""}" id="scr" src="${scribSrc()}" alt="Lo scarabocchio"></span></div>`;
   else if(T.media==="pics")c=`<img class="phot k" src="${kidsSrc()}" alt="I disegni dei bambini">`;
