@@ -391,7 +391,8 @@ canvas.clvimg{width:70%;height:auto;aspect-ratio:1}
 #dhint.mr{z-index:400}
 #dhint.mr .dc,#dhint.mr .dr{left:calc(var(--w) / -2);top:calc(var(--h) / -2);width:var(--w);height:var(--h)}
 #dhint.v2.mr .dw{left:calc(var(--w) / 2 + .2em);top:-1.2em}
-#dhint.v2.mr.gd .dw{left:0;top:calc(var(--h) / 2 + .1em);transform:translateX(-50%);background:#14141c;border:.15em solid #ffd23c;border-radius:.35em;padding:.1em .6em;flex-direction:row;gap:.5em;white-space:nowrap}#dhint.v2.mr.gd .tf{font-size:1.5em}#dhint.v2.mr.gd .tt{margin:0}#dhint.v2.mr.gd .tf{animation:dhy .7s ease-in-out infinite alternate}#dhint.gd .dc,#dhint.gd .dr{border-radius:.35em}
+.gdw{position:relative;text-decoration:none;display:inline-block}.gdd{position:absolute;top:50%;quotes:none;width:3.9em;height:3.2em;margin-top:-1.6em;box-sizing:border-box;border-radius:.35em;background:#0c0c16;border:.12em solid #ffd23c;color:#ffd23c;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;animation:gddl 2s linear 5 both}.gdd.l{right:100%;margin-right:.6em}.gdd.r{left:100%;margin-left:.6em}.gdd::before,.gdd::after{content:none}.gdd b{font-size:2.7em;line-height:1;font-weight:400;animation:gddx .33s ease-in-out infinite alternate}.gdd.r b{animation-name:gddy}
+@keyframes gddl{0%{opacity:0}2%,44%{opacity:1}48%,100%{opacity:0}}@keyframes gddx{from{transform:rotate(90deg) translateY(.16em)}to{transform:rotate(90deg) translateY(-.06em)}}@keyframes gddy{from{transform:rotate(-90deg) translateY(.16em)}to{transform:rotate(-90deg) translateY(-.06em)}}
 #dhint.v3 .dw{left:-1.5em;bottom:1.4em;flex-direction:column-reverse}#dhint.v3 .tf{display:none}#dhint.v3 .da{display:block;animation:dhy3 .6s ease-in-out infinite alternate}#dhint.v3 .tt{margin:0 0 .2em}
 @keyframes dhx{from{transform:rotate(-90deg) translateY(0)}to{transform:rotate(-90deg) translateY(-.35em)}}@keyframes dhy{from{transform:translateY(.35em)}to{transform:translateY(0)}}@keyframes dhy3{from{transform:translateY(-.4em)}to{transform:translateY(0)}}#thint .tf{font-size:2.4em;line-height:1;filter:drop-shadow(0 .12em 0 #000);animation:thf 1s ease-in-out infinite}
 #thint .tt{font-size:.8em;margin-top:1em;text-shadow:0 .15em 0 #000;animation:tht 1s steps(2) infinite}
@@ -2112,7 +2113,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v559";
+const GAMEVER="v560";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -3811,7 +3812,10 @@ function mmUlt(){if(!S)return;const q=S.phase==="play"?(S.seg?1:0):S.phase==="ew
 function menuTab(){const b=mmBase();return MM.tab!=null&&MM.seg===b?MM.tab:b}
 /* appena la Segugio si sblocca: il lato del cursore pulsa e un dito lo indica, finché non lo si tocca o non si entra in Segugio */
 const SEGN="witp_segn_v1";
-function menuCursore(){const m=menuTab(),lock=!gameDone()&&!devOn(),nov=!m&&!lock&&!S.seg&&!lsGet(SEGN);return `<button type="button" class="curs ${m?"on":""}${nov?" nov":""}" id="bcurs" role="switch" aria-checked="${!!m}" aria-label="Modalità Segugio"><u></u><span>PARTITA NORMALE</span><span>SEGUGIO${lock?" 🔒":""}</span>${nov?`<em aria-hidden="true"><b>☝</b>NUOVA!</em>`:""}</button>`}
+/* GOD appena conquistata: un dito prima di PARTITA NORMALE e uno dopo SEGUGIO, a turno, 5 lampeggi a testa; finisce lì o al primo tocco */
+function ditoGod(d,t){if(!S.godDito)return t;const el=performance.now()-S.godDito-(calmo?400:3100);if(el>10000){S.godDito=0;return t}return `<s class="gdw">${t}<q class="gdd ${d?"r":"l"}" aria-hidden="true" style="animation-delay:${Math.round(d*1000-el)}ms"><b>☝</b></q></s>`}
+document.addEventListener("pointerdown",()=>{if(S&&S.godDito){S.godDito=0;document.querySelectorAll(".gdd").forEach(e=>e.remove())}},{capture:true,passive:true});
+function menuCursore(){const m=menuTab(),lock=!gameDone()&&!devOn(),nov=!m&&!lock&&!S.seg&&!lsGet(SEGN);return `<button type="button" class="curs ${m?"on":""}${nov?" nov":""}" id="bcurs" role="switch" aria-checked="${!!m}" aria-label="Modalità Segugio"><u></u><span>${ditoGod(0,"PARTITA NORMALE")}</span><span>${ditoGod(1,"SEGUGIO"+(lock?" 🔒":""))}</span>${nov?`<em aria-hidden="true"><b>☝</b>NUOVA!</em>`:""}</button>`}
 const mAcc=(k,t,n,h)=>{const on=MM.gs===k;return `<button type="button" class="acc ${on?"on":""}" id="ac_${k}" aria-expanded="${on}"><b>${on?"▼":"►"}</b> ${t} <i>${n}</i></button>${on?h():""}`};
 const SEGSTANZE=["fronte","foyer","biglietteria","organizzatrici","amministrazione","direzione","sala","sottoscala","camerini","magazzino","corridoi","cortile","lab","tin","bus","sfront","sa","sb","sc","sd","se","sf","sg"];
 function segStanza(k){DONEMEM=1;lsSet(DNK,"1");const V=segV();V.i=3;segSalva();startSeg();S.segBox=0;if(k!=="fronte")enter(k)}
@@ -4141,10 +4145,6 @@ setInterval(()=>{const h=$("thint"),dh=$("dhint");if(!h)return;const el=performa
   if(S&&(S.phase==="tbc"||(S.phase==="ewin"&&S.ewG===1&&S.ewB)||(S.phase==="title"&&lsGet(GODH)&&!document.getElementById("boot")))&&!S.menu&&dh){TBC0=S.phase==="tbc"?1:0;const c=$("bgear");on=false;
     if(c){const sr=$("screen").getBoundingClientRect(),br=c.getBoundingClientRect(),d=Math.hypot(br.width,br.height)+12;dh.className="v2 mr"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",d+"px");dh.style.setProperty("--h",d+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(br.top+br.height/2-sr.top)+"px";don=true}}
   else if(TBC0&&!(S&&S.phase==="tbc"))TBC0=0;
-  /* GOD appena conquistata: nelle impostazioni il dito indica a turno SEGUGIO e PARTITA NORMALE, finché non si tocca il cursore */
-  if(S&&S.menu&&S.godPoi&&S.godDito&&dh){const m=$("menu"),c=$("bcurs"),e6=performance.now()-S.godDito-(calmo?500:3100);on=false;
-    if(m&&c&&e6>0&&e6%3000<2600){const sr=$("screen").getBoundingClientRect(),mr=m.getBoundingClientRect(),br=c.querySelectorAll("span")[Math.floor(e6/3000)%2?0:1].getBoundingClientRect(),cr=c.getBoundingClientRect();
-      if(cr.top>=mr.top-2){dh.className="v2 mr gd"+(dh.classList.contains("on")?" on":"");dh.style.setProperty("--w",br.width+"px");dh.style.setProperty("--h",cr.height+"px");dh.style.left=(br.left+br.width/2-sr.left)+"px";dh.style.top=(cr.top+cr.height/2-sr.top)+"px";don=true}}}
   if(dh&&don!==dh.classList.contains("on"))dh.classList.toggle("on",don);{const oh=$("ohint");if(oh&&oon!==oh.classList.contains("on"))oh.classList.toggle("on",oon)}if(on!==h.classList.contains("on"))h.classList.toggle("on",on)},300);
 /* pagina d'avvio: barra che si riempie, poi PRESS OK; il tocco sblocca l'audio */
 {const bt=$("boot"),f=$("bfill"),pc=$("bpc"),ok=$("bok"),D=2000,MQ=matchMedia("(orientation:portrait) and (max-width:900px)");let T0=null;
