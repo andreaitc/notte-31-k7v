@@ -2105,7 +2105,7 @@ function hud(){
     <div class="place">${ROOMS[S.loc].n.toUpperCase()}</div>${S.clv?clvHTML():""}${bicoHTML()}
     ${S.mode==="explore"&&!jcPend()&&!(S.cafCut&&!S.cafCut.done)&&!(S.backCut&&!S.backCut.done)&&!(cur().who==="patty"&&S.pattyAt)?`<div class="goal ${S.loc==="sottoscala"?"giu":""} ${goalIsNew()||S.mFoundT?"new":""} ${S.goalNew||S.mFoundT?"flash":""}">${S.mFoundT?"<b>OBIETTIVO RAGGIUNTO</b> Hai trovato Marianna!":`<b>${goalIsNew()?"NUOVO OBIETTIVO":"OBIETTIVO"}</b> ${esc(goalText())}`}${bachecaOn()||curRoom()!==S.loc&&mapRoom(curRoom())!==S.loc&&!(cur().room==="tin"&&S.loc==="lab")&&!(cur().room==="lab"&&S.loc==="tin")&&!(curRoom()==="scaffe"&&S.loc==="scaffe")?` <button type="button" class="gm" id="bgoalmap">${bachecaOn()?"APRI LA BACHECA":"APRI LA MAPPA"}</button>`:stepObjIndex(S.loc)>=0?" · <i>TOCCA CIÒ CHE BRILLA</i>":cur().room==="tin"&&S.loc==="lab"?" · <i>ENTRA DALLA PORTA DEL TENDONE</i>":""}</div>`:""}`;
 }
-const GAMEVER="v551";
+const GAMEVER="v552";
 function bicoHTML(){const vis=S.phase==="play"&&bachecaOn()&&(S.mode==="explore"||S.mode==="say");if(!vis){S.bicoT0=0;return""}if(!S.bicoT0){S.bicoT0=Date.now()-(S.binSkip?5000:0);S.binSkip=0}
   const C=BSALE.map(x=>x[3]||"#d8d4c8");return `<button class="bico" id="bico" type="button" aria-label="Apri la bacheca" style="animation-delay:-${Date.now()-S.bicoT0}ms"><span class="pp"><b></b>${C.map(c=>`<i style="background:${c}"></i>`).join("")}</span></button>`}
 function bachOpen(){S.bach=1;S.bachT0=Date.now();openMap()}
@@ -2289,13 +2289,18 @@ let THK=null;function theme(on,kind){THK=on?kind||"tema":null;clearTimeout(PMT);
     const AK=[[60,64,67,72],[65,69,72,77],[62,67,71,74],[60,64,67,76],[57,64,69,72],[65,69,72,81],[67,71,74,79],[60,67,72,84]];let t=AC.currentTime+.8;
     const giro=()=>{t=Math.max(t,AC.currentTime+.05);AK.forEach(a=>{const D=2.2;a.forEach(n=>coro(n,t,D,.022));for(let i=0;i<8;i++)arpa(a[[0,1,2,3,2,1,2,3][i]]+12,t+i*D/8,.028);nt(M(a[3]+24),t,1.6,"sine",.012);t+=D});PMT=setTimeout(()=>{if(THG===G0){THEME=THEME.slice(-500);giro()}},Math.max(200,(t-AC.currentTime-3)*1000))};giro();return}
   if(kind==="natale"){/* presepe: Astro del ciel (F. X. Gruber, 1818) da carillon, con un arpeggio e un bordone leggero; gira finché non si chiude. Coppie nota,durata in ottavi */
-    const M=n=>440*Math.pow(2,(n-69)/12),G0=THG,e=.32,
+    const M=n=>440*Math.pow(2,(n-69)/12),e=.32,
       MEL=[67,3,69,1,67,2,64,6,67,3,69,1,67,2,64,6,74,4,74,2,71,6,72,4,72,2,67,6,69,4,69,2,72,3,71,1,69,2,67,3,69,1,67,2,64,6,69,4,69,2,72,3,71,1,69,2,67,3,69,1,67,2,64,6,74,4,74,2,77,3,74,1,71,2,72,6,76,6,72,2,67,2,64,2,67,3,65,1,62,2,60,12],
       AC_={C:[48,55,60,64],G:[43,50,59,65],F:[41,53,57,60]},AR=[..."CCCCGGCCFFCCFFCCGGCCCGCC"];
-    try{if(AC.state!=="running")AC.resume()}catch(e){}let t=AC.currentTime+.03;
-    const giro=()=>{t=Math.max(t,AC.currentTime+.03);let q=t;for(let i=0;i<MEL.length;i+=2){const f=M(MEL[i]+12),d=MEL[i+1]*e;nt(f,q,Math.min(d+.5,2.4),"triangle",.06);nt(f*2,q,.7,"sine",.02);nt(f*4,q,.18,"sine",.007);q+=d}
-      AR.forEach((c,b)=>{const a=AC_[c],T=t+b*6*e;nt(M(a[0]),T,6*e,"sine",.045);[0,1,2,3,2,1].forEach((k,i)=>nt(M(a[k]+(k?0:12)),T+i*e,.8,"sine",.02))});
-      t+=AR.length*6*e+e*2;PMT=setTimeout(()=>{if(THG===G0){THEME=THEME.slice(-400);giro()}},Math.max(200,(t-AC.currentTime-3)*1000))};giro();return}
+    /* un solo suono già pronto, in giro continuo: su iPhone le centinaia di note programmate partivano con molti secondi di ritardo */
+    try{if(AC.state!=="running")AC.resume()}catch(x){}
+    if(!theme.nat){const SR=22050,N=Math.round((AR.length*6*e+e*2)*SR),D=new Float32Array(N),
+        nota=(f,q,d,tri,v)=>{const a=Math.round(q*SR),L=Math.round(d*.95*SR),w=2*Math.PI*f/SR,k=2*Math.cos(w),dp=f/SR;let y1=-Math.sin(w),y2=-Math.sin(2*w),ph=.25;
+          for(let i=0;i<L;i++){let y;if(tri){y=1-4*Math.abs(ph-.5);ph+=dp;if(ph>=1)ph-=1}else{y=k*y1-y2;y2=y1;y1=y}D[(a+i)%N]+=y*v*(1-i/L)*(i<90?i/90:1)}};
+      let q=0;for(let i=0;i<MEL.length;i+=2){const f=M(MEL[i]+12),d=MEL[i+1]*e;nota(f,q,Math.min(d+.5,2.4),1,.06);nota(f*2,q,.7,0,.02);nota(f*4,q,.18,0,.007);q+=d}
+      AR.forEach((c,b)=>{const a=AC_[c],T=b*6*e;nota(M(a[0]),T,6*e,0,.045);[0,1,2,3,2,1].forEach((k,i)=>nota(M(a[k]+(k?0:12)),T+i*e,.8,0,.02))});
+      theme.nat=AC.createBuffer(1,N,SR);theme.nat.getChannelData(0).set(D)}
+    const src=AC.createBufferSource();src.buffer=theme.nat;src.loop=true;src.connect(THG);src.start(0);THEME.push(src);return}
   if(kind==="tension"){let t=AC.currentTime+.05;const bt=.18,hi=[659,698,659,622,587,622,659,740,784,740,698,659];
     for(let i=0;i<120;i++){nt([82,82,87,82][i%4],t,.15,"triangle",.09);if(i%8===0)nt(hi[(i>>3)%hi.length],t,1.3,"square",.022);if(i%8===4){nt(55,t,.1,"square",.08);nt(55,t+.12,.08,"square",.06)}t+=bt}return}
   const M=n=>440*Math.pow(2,(n-69)/12);
